@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ExternalLink, Star, Check, ChevronRight } from 'lucide-react';
+import { ExternalLink, Star, Check, ChevronRight, Youtube } from 'lucide-react';
 import { Movie } from '../contexts/DataContext';
 import { useData } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
 import { useTheme, useThemeText } from '../contexts/ThemeContext';
 import { isCouchModeEnabled } from '../utils/isCouchMode';
+import { useTrailerModal } from '../contexts/TrailerModalContext';
 
 interface MovieListRowProps {
     movie: Movie;
@@ -22,6 +23,7 @@ interface MovieListRowInnerProps {
 
 const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, getThemeText, isCouchMode }: MovieListRowInnerProps) => {
     const navigate = useNavigate();
+    const { openTrailer } = useTrailerModal();
     const profile = profiles.find(p => p.id === movie.pickedBy);
     const pickerColor = profile?.color || 'currentColor';
 
@@ -74,41 +76,61 @@ const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, get
                         </h3>
                     </Link>
                     <div className="flex items-center gap-2 flex-wrap">
-                        {movie.date && movie.date !== 'Unknown' && (
-                            <span className={`${isCouchMode ? 'text-lg' : 'text-[10px]'} text-theme-muted font-mono`}>{movie.date.split('-')[0]}</span>
-                        )}
-                        <span className={`font-black uppercase tracking-widest ${isCouchMode ? 'text-lg' : 'text-[10px]'}`} style={{ color: pickerColor }}>
+                        <span 
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-black uppercase tracking-wider ${isCouchMode ? 'text-lg' : 'text-[8px] md:text-[9px]'}`}
+                            style={{ 
+                                backgroundColor: `${pickerColor}15`, 
+                                color: pickerColor,
+                                border: `1px solid ${pickerColor}30` 
+                            }}
+                        >
+                            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: pickerColor }} />
                             {profile?.name || movie.pickedBy}
                         </span>
+
+                        <span className={`${isCouchMode ? 'text-lg' : 'text-[9px]'} text-theme-muted font-mono uppercase tracking-wider`}>
+                            {movie.releaseYear || (movie.date && movie.date !== 'Unknown' ? movie.date.split('-')[0] : '')}
+                        </span>
+
                         {avgRating > 0 && (
-                            <span className={`${isCouchMode ? 'text-lg' : 'text-[10px]'} text-theme-muted font-mono text-theme-primary flex items-center gap-1`}>
+                            <span className={`${isCouchMode ? 'text-lg' : 'text-[10px]'} font-mono font-bold text-amber-400 flex items-center gap-1`}>
                                 <Star 
                                     size={isCouchMode ? 18 : 10} 
-                                    className="text-amber-400" 
-                                    fill={avgRating % 1 !== 0 ? 'url(#halfStarDetail)' : 'currentColor'} 
+                                    className="text-amber-400 fill-amber-400" 
                                 />
                                 {avgRating}
                             </span>
                         )}
+
                         {movie.status === 'wishlist' && (
-                            <span className={`${isCouchMode ? 'text-sm px-3 py-1' : 'text-[9px] px-1.5 py-0.5'} font-black uppercase tracking-widest rounded border border-theme-primary/30 text-theme-primary bg-theme-primary/10`}>
-                                Pending
+                            <span className={`${isCouchMode ? 'text-sm px-3 py-1' : 'text-[8px] px-1.5 py-0.5'} font-black uppercase tracking-wider rounded border border-amber-500/30 text-amber-400 bg-amber-500/10`}>
+                                Queue
                             </span>
                         )}
                     </div>
                 </div>
 
-                {/* Actions */}
+                {/* Trailer Button */}
+                {movie.trailerKey && !isCouchMode && (
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            hapticFeedback.medium();
+                            openTrailer(movie);
+                        }}
+                        className="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-600/10 hover:bg-red-600/20 text-red-500 hover:text-red-400 text-[10px] font-black uppercase tracking-wider transition-colors touch-manipulation"
+                        title="Watch Trailer"
+                    >
+                        <Youtube size={12} className="fill-current" />
+                        <span className="hidden sm:inline">Trailer</span>
+                    </button>
+                )}
+
+                {/* Subtle right chevron on hover */}
                 {!isCouchMode && (
-                    <div className="shrink-0 flex items-center gap-2 pr-2" onClick={(e) => e.stopPropagation()}>
-                        <Link 
-                            to={`/movie/${movie.id}`} 
-                            onClick={(e) => e.stopPropagation()}
-                            className="px-2.5 py-1.5 bg-theme-primary/10 text-theme-primary rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-theme-primary hover:text-theme-base transition-all flex items-center gap-1"
-                        >
-                            <span>{getThemeText('viewDetails')}</span>
-                            <ChevronRight size={12} />
-                        </Link>
+                    <div className="shrink-0 text-theme-muted group-hover:text-theme-primary group-hover:translate-x-0.5 transition-all pr-2">
+                        <ChevronRight size={16} />
                     </div>
                 )}
             </div>

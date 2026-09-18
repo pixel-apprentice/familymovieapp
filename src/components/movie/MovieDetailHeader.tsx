@@ -87,23 +87,35 @@ export function MovieDetailHeader({
                   {isGeneratingPack ? 'Thinking...' : 'Party Pack'}
                 </button>
                 <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
-                {movie.date && <span className="text-xs font-mono text-theme-muted uppercase tracking-widest">{movie.date}</span>}
+                <span className="text-xs font-mono text-theme-muted uppercase tracking-widest">
+                  {movie.releaseYear || (movie.date && movie.date !== 'Unknown' ? movie.date.split('-')[0] : '')}
+                </span>
                 <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
                 <span 
-                  className="text-xs font-black uppercase tracking-widest" 
-                  style={{ color: pickedByProfile?.color || 'inherit' }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-black uppercase tracking-wider" 
+                  style={{ 
+                    backgroundColor: `${pickedByProfile?.color || 'currentColor'}15`, 
+                    color: pickedByProfile?.color || 'inherit',
+                    border: `1px solid ${pickedByProfile?.color || 'currentColor'}30` 
+                  }}
                 >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: pickedByProfile?.color || 'currentColor' }} />
                   {pickedByProfile?.name || movie.pickedBy}
                 </span>
                 <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
-                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border transition-all ${movie.status === 'watched' ? 'border-emerald-500/50 text-emerald-400 bg-emerald-500/10 backdrop-blur-md' : 'border-amber-500/50 text-amber-400 bg-amber-500/10 backdrop-blur-md'}`}>
-                  {movie.status === 'watched' ? 'Watched' : 'Wishlist'}
+                <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md border transition-all ${
+                  movie.status === 'watched' 
+                    ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10' 
+                    : 'border-amber-500/40 text-amber-400 bg-amber-500/10'
+                }`}>
+                  {movie.status === 'watched' ? 'Watched' : 'In Queue'}
                 </span>
                 <button 
                   onClick={() => setIsEditing(true)} 
-                  className="ml-2 text-theme-muted hover:text-theme-primary transition-colors opacity-50 hover:opacity-100"
+                  className="ml-2 text-theme-muted hover:text-theme-primary transition-colors opacity-60 hover:opacity-100"
+                  title="Edit movie"
                 >
-                  <Edit2 size={14} />
+                  <Edit2 size={13} />
                 </button>
               </>
             )}

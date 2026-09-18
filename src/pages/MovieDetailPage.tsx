@@ -217,15 +217,6 @@ export function MovieDetailPage() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 py-2 md:py-4">
-      <AnimatePresence>
-        {isCouchMode && couchState?.activeTrailer === movie.trailerKey && (
-          <motion.div initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="fixed inset-0 z-[100] bg-black flex items-center justify-center p-[5vw]">
-            <iframe src={`https://www.youtube.com/embed/${movie.trailerKey}?autoplay=1&controls=0&modestbranding=1&rel=0`} className="w-full h-full rounded-3xl shadow-2xl border-4 border-white/10" allow="autoplay; encrypted-media" allowFullScreen />
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 bg-black/60 backdrop-blur-xl rounded-full border border-white/20 text-white/60 text-sm font-black uppercase tracking-widest animate-pulse">Playing Trailer on TV</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       <div className="flex items-center justify-between mb-4">
         <button onClick={() => navigate('/')} className="flex items-center gap-2 text-theme-muted hover:text-theme-primary transition-colors group">
           <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform" />

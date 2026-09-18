@@ -8,6 +8,8 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ModalProvider } from './contexts/ModalContext';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { Modal } from './components/Modal';
+import { TrailerModal } from './components/TrailerModal';
+import { TrailerModalProvider } from './contexts/TrailerModalContext';
 import { Layout } from './components/Layout';
 import { logger } from './utils/logger';
 import { HomePage } from './pages/HomePage';
@@ -229,6 +231,7 @@ function AppContent() {
         </div>
       </AnimatePresence>
       <Modal />
+      <TrailerModal />
     </Layout>
   );
 }
@@ -244,8 +247,10 @@ export default function App() {
             <ModalProvider>
               <SettingsProvider>
                 <DataProvider>
-                  <AppContent />
-                  {!isCouchMode && <Toaster position="top-center" richColors />}
+                  <TrailerModalProvider>
+                    <AppContent />
+                    {!isCouchMode && <Toaster position="top-center" richColors />}
+                  </TrailerModalProvider>
                 </DataProvider>
               </SettingsProvider>
             </ModalProvider>

@@ -6,6 +6,7 @@ import { Trash2, Youtube, ExternalLink, Star } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { hapticFeedback } from '../utils/haptics';
 import { isCouchModeEnabled } from '../utils/isCouchMode';
+import { useTrailerModal } from '../contexts/TrailerModalContext';
 
 interface MovieCardInnerProps {
   movie: Movie;
@@ -19,6 +20,7 @@ interface MovieCardInnerProps {
 
 const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, theme, getThemeText, isCouchMode }: MovieCardInnerProps) => {
   const navigate = useNavigate();
+  const { openTrailer } = useTrailerModal();
   const [imageError, setImageError] = React.useState(false);
   const [loaded, setLoaded] = React.useState(false);
 
@@ -74,17 +76,20 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
             {/* Hover Actions: Play Trailer Overlay */}
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/poster:opacity-100 transition-opacity bg-black/50 backdrop-blur-[2px] z-30">
               {movie.trailerKey ? (
-                <a
-                  href={trailerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => { e.stopPropagation(); hapticFeedback.medium(); }}
+                <button
+                  type="button"
+                  onClick={(e) => { 
+                    e.preventDefault(); 
+                    e.stopPropagation(); 
+                    hapticFeedback.medium(); 
+                    openTrailer(movie); 
+                  }}
                   className="flex items-center gap-1.5 px-3 py-1.5 bg-red-600/90 hover:bg-red-600 text-white rounded-full font-black text-[10px] uppercase tracking-wider shadow-2xl transition-all transform hover:scale-105 active:scale-95"
                   title="Watch Trailer"
                 >
                   <Youtube size={14} className="fill-current" />
                   <span>Trailer</span>
-                </a>
+                </button>
               ) : (
                 <div className="bg-white/90 text-black p-2.5 rounded-full shadow-2xl transform scale-75 group-hover/poster:scale-100 transition-transform duration-300">
                   <ExternalLink size={18} />

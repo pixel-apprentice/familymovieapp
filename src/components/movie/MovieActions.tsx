@@ -2,6 +2,8 @@ import React from 'react';
 import { Youtube, Mail } from 'lucide-react';
 import { Movie } from '../../contexts/DataContext';
 import { useTheme, useThemeText } from '../../contexts/ThemeContext';
+import { useTrailerModal } from '../../contexts/TrailerModalContext';
+import { hapticFeedback } from '../../utils/haptics';
 
 interface MovieActionsProps {
   movie: Movie;
@@ -26,26 +28,23 @@ export function MovieActions({
 }: MovieActionsProps) {
   const { theme } = useTheme();
   const getThemeText = useThemeText();
+  const { openTrailer } = useTrailerModal();
   
   const isTrailerPlayingOnTV = couchState?.activeTrailer === movie.trailerKey && movie.trailerKey;
 
-  const handleTrailerAction = (e: React.MouseEvent) => {
-    if (movie.trailerKey) {
-      e.preventDefault();
-      if (isTrailerPlayingOnTV) {
-        pushCouchState({ activeTrailer: '' });
-      } else {
-        pushCouchState({ activeTrailer: movie.trailerKey });
-      }
+  const handleTrailerAction = () => {
+    hapticFeedback.medium();
+    if (isTrailerPlayingOnTV) {
+      pushCouchState({ activeTrailer: '' });
+    } else {
+      openTrailer(movie);
     }
   };
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <a 
-        href={trailerUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+      <button 
+        type="button"
         onClick={handleTrailerAction}
         className={`flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-black uppercase text-xs tracking-widest transition-all shadow-lg ${
           isTrailerPlayingOnTV 
@@ -54,8 +53,8 @@ export function MovieActions({
         }`}
       >
         <Youtube size={20} />
-        {isTrailerPlayingOnTV ? 'Stop Trailer' : 'Watch on TV'}
-      </a>
+        {isTrailerPlayingOnTV ? 'Stop TV Trailer' : 'Watch Trailer'}
+      </button>
 
       {movie.status === 'wishlist' && (
         <button 
