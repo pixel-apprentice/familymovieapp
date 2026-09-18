@@ -32,7 +32,7 @@ export function IOSInstallPrompt() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.95 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed bottom-6 left-4 right-4 md:left-auto md:right-6 md:w-96 z-50 bg-theme-surface/95 border border-theme-border/60 shadow-2xl rounded-2xl p-4 backdrop-blur-xl font-['Outfit'] select-none"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-4 right-4 md:left-auto md:right-6 md:w-96 z-50 bg-theme-surface/95 border border-theme-border/60 shadow-2xl rounded-2xl p-4 backdrop-blur-xl font-['Outfit'] select-none"
         >
           <div className="flex gap-3 relative">
             <div className="flex-shrink-0 w-12 h-12 bg-theme-primary/10 rounded-xl flex items-center justify-center text-2xl border border-theme-primary/15 shadow-inner">

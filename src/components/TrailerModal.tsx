@@ -50,7 +50,7 @@ export function TrailerModal() {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 md:p-10">
+      <div className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 md:p-10 pt-safe pb-safe pl-safe pr-safe">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}

@@ -53,7 +53,7 @@ export function SearchForms({
               e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 300);
           }}
-          className={`w-full bg-theme-base/80 border border-theme-border/70 rounded-xl pl-10 ${query ? 'pr-20' : 'pr-3'} py-2.5 text-sm text-theme-text placeholder:text-theme-muted/60 focus:outline-none focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/20 transition-all shadow-inner`}
+          className={`w-full bg-theme-base/80 border border-theme-border/70 rounded-xl pl-10 ${query ? 'pr-20' : 'pr-3'} py-2.5 text-base sm:text-sm text-theme-text placeholder:text-theme-muted/60 focus:outline-none focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/20 transition-all shadow-inner`}
         />
         
         <div className="absolute right-2 flex items-center gap-1">

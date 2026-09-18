@@ -80,7 +80,7 @@ export function MovieList() {
             transition={{ duration: 0.25 }}
             onClick={scrollToTop}
             aria-label="Back to top"
-            style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 9999 }}
+            style={{ position: 'fixed', bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))', right: 'calc(1.5rem + env(safe-area-inset-right, 0px))', zIndex: 9999 }}
             className="flex items-center gap-2 px-4 py-3 bg-theme-primary text-theme-base rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-2xl active:scale-95 touch-manipulation"
           >
             <ChevronUp size={14} /><span>Top</span>
