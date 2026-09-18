@@ -22,7 +22,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isCouchMode = isCouchModeEnabled();
 
   return (
-    <div className={`min-h-screen flex flex-col relative overflow-hidden transition-colors duration-700 ${isCouchMode ? `couch-mode-active couch-theme-${theme}` : ''}`} data-testid="app-ready">
+    <div className={`min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-700 ${isCouchMode ? `couch-mode-active couch-theme-${theme}` : ''}`} data-testid="app-ready">
       {/* Global SVG Gradients */}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
         <defs>
