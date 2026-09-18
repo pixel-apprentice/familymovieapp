@@ -186,19 +186,23 @@ export function useSearch() {
     }
   };
 
-  const handleQuickAdd = async (movie: TMDBMovie) => {
+  const handleQuickAdd = async (movie: TMDBMovie, targetPickerId?: string) => {
     try {
       hapticFeedback.success();
-      const currentUserProfile = profiles[currentTurnIndex]?.id || 'Family';
-      const currentUserName = profiles[currentTurnIndex]?.name || 'Family';
+      const profile = targetPickerId ? profiles.find(p => p.id === targetPickerId) : profiles[currentTurnIndex];
+      const targetId = profile?.id || 'Family';
+      const targetName = profile?.name || 'Family';
+
+      const releaseYear = movie.release_date ? parseInt(movie.release_date.split('-')[0], 10) : undefined;
 
       const movieToAdd = {
         tmdbId: String(movie.id),
         title: movie.title,
         status: 'wishlist' as const,
-        pickedBy: currentUserProfile,
+        pickedBy: targetId,
         poster_url: movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : '',
         summary: movie.overview,
+        releaseYear: releaseYear && !isNaN(releaseYear) ? releaseYear : undefined,
         genres: movie.genre_ids?.map(id => GENRE_MAP[id]).filter(Boolean),
         ratings: {}
       };
@@ -209,14 +213,14 @@ export function useSearch() {
       await pushPulseEvent({
         type: 'added',
         target: 'tv',
-        userName: currentUserName,
+        userName: targetName,
         movieTitle: movie.title,
       });
       setResults(prev => prev.filter(r => r.id !== movie.id));
-      toast.success(`"${movie.title}" added to wishlist!`);
+      toast.success(`Added "${movie.title}" for ${targetName}!`);
     } catch (e) {
       console.error('Quick add failed:', e);
-      toast.error('Failed to add movie quickly.');
+      toast.error('Failed to add movie.');
     }
   };
 
@@ -229,6 +233,7 @@ export function useSearch() {
     handleRecommend,
     handleAdd,
     handleMovieAdded,
-    handleQuickAdd
+    handleQuickAdd,
+    profiles
   };
 }

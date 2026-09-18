@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { SearchPanel } from '../components/SearchPanel';
+import { PendingRatingShelf } from '../components/PendingRatingShelf';
 import { MovieList } from '../components/MovieList';
 import { isCouchModeEnabled } from '../utils/isCouchMode';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -29,7 +30,12 @@ export function HomePage() {
 
   return (
     <>
-      {!isCouchMode && <SearchPanel />}
+      {!isCouchMode && (
+        <>
+          <SearchPanel />
+          <PendingRatingShelf />
+        </>
+      )}
       <MovieList />
     </>
   );

@@ -15,11 +15,16 @@ export function HistorySection({ watchedMovies, profiles, viewMode }: HistorySec
   const { theme } = useTheme();
   const getThemeText = useThemeText();
   return (
-    <section className="space-y-6">
+    <section className="space-y-4">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-2xl md:text-3xl font-black text-theme-text uppercase tracking-tighter opacity-30">
-          {getThemeText('historyTitle')}
-        </h2>
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-xl md:text-2xl font-black text-theme-text uppercase tracking-tight opacity-70">
+            {getThemeText('historyTitle')}
+          </h2>
+          <span className="px-2 py-0.5 rounded-full bg-theme-border/50 text-theme-muted font-mono text-xs font-black">
+            {watchedMovies.length}
+          </span>
+        </div>
       </div>
 
       {watchedMovies.length === 0 ? (
@@ -29,7 +34,7 @@ export function HistorySection({ watchedMovies, profiles, viewMode }: HistorySec
           </p>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3 sm:gap-4 opacity-80 hover:opacity-100 transition-opacity duration-500">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 opacity-90 hover:opacity-100 transition-opacity duration-300">
           {watchedMovies.map(movie => (
             <MovieCard key={movie.id} movie={movie} />
           ))}

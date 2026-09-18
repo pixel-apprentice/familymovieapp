@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { hapticFeedback } from '../../utils/haptics';
+import { Search, Sparkles, X } from 'lucide-react';
 
 interface SearchFormsProps {
   query: string;
@@ -38,65 +39,57 @@ export function SearchForms({
   }, []);
 
   return (
-    <div className="flex flex-row items-stretch gap-2 w-full">
-      <form onSubmit={handleSearch} className="flex-[3] flex gap-2">
-        <div className="flex-1 relative">
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder={
-              theme === 'mooooovies' ? 'Title, genre, or vibe...' :
-                theme === 'drive-in' ? 'Tune to title...' :
-                  theme === 'blockbuster' ? 'Scan title...' :
-                    theme === 'sci-fi-hologram' ? 'Query...' :
-                      theme === 'golden-age' ? 'Script title...' :
-                        'Search title, actor, or vibe...'
-            }
-            onFocus={(e) => {
-              // Ensure the search bar is at the top of the viewport when focused (good for mobile keyboard)
-              setTimeout(() => {
-                e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 300); // Small delay for keyboard animation
-            }}
-            className="w-full bg-theme-base border border-theme-border rounded-xl px-4 py-3 text-sm text-theme-text focus:outline-none focus:border-theme-primary focus:ring-1 focus:ring-theme-primary transition-all shadow-inner placeholder:opacity-50"
-          />
+    <div className="flex items-center gap-2 w-full">
+      <form onSubmit={handleSearch} className="flex-1 flex relative items-center">
+        <Search size={16} className="absolute left-3.5 text-theme-muted pointer-events-none" />
+        <input
+          ref={inputRef}
+          type="text"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          placeholder="Add a movie or search inspiration..."
+          onFocus={(e) => {
+            setTimeout(() => {
+              e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+          }}
+          className="w-full bg-theme-base/80 border border-theme-border/70 rounded-xl pl-10 pr-20 py-2.5 text-sm text-theme-text placeholder:text-theme-muted/60 focus:outline-none focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/20 transition-all shadow-inner"
+        />
+        
+        <div className="absolute right-2 flex items-center gap-1">
+          {query && (
+            <button
+              type="button"
+              onClick={() => { setQuery(''); inputRef.current?.focus(); }}
+              className="p-1 text-theme-muted hover:text-theme-text rounded-md"
+              title="Clear text"
+            >
+              <X size={14} />
+            </button>
+          )}
+
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            type="submit"
+            disabled={loading || !query.trim()}
+            onClick={() => hapticFeedback.light()}
+            className="px-2.5 py-1 bg-theme-primary text-theme-base font-black rounded-lg hover:opacity-90 transition-opacity disabled:opacity-30 uppercase text-[9px] tracking-wider shrink-0"
+          >
+            Find
+          </motion.button>
         </div>
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          type="submit"
-          disabled={loading || !query.trim()}
-          onClick={() => hapticFeedback.light()}
-          className="px-4 py-3 bg-theme-primary text-theme-base font-black rounded-xl hover:scale-105 transition-transform disabled:opacity-30 shadow-lg uppercase text-[10px] tracking-widest shrink-0"
-        >
-          {theme === 'mooooovies' ? 'Search' :
-            theme === 'drive-in' ? 'Tune' :
-              theme === 'blockbuster' ? 'Find' :
-                theme === 'sci-fi-hologram' ? 'Scan' :
-                  theme === 'golden-age' ? 'Run' :
-                    'Search'}
-        </motion.button>
       </form>
 
-      <div className="flex-1 shrink-0">
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          onClick={() => { hapticFeedback.medium(); handleRecommend(); }}
-          disabled={loading}
-          className="w-full h-full px-4 bg-theme-accent text-theme-base font-black rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-30 shadow-xl uppercase text-[10px] tracking-widest flex items-center justify-center gap-2"
-        >
-          <span className="text-sm animate-pulse">✨</span>
-          <span className="truncate">
-            {theme === 'mooooovies' ? 'Surprise!' :
-              theme === 'drive-in' ? 'Random!' :
-                theme === 'blockbuster' ? 'Mystery!' :
-                  theme === 'sci-fi-hologram' ? 'Transcribe!' :
-                    theme === 'golden-age' ? 'Director\'s!' :
-                      'Surprise!'}
-          </span>
-        </motion.button>
-      </div>
+      <motion.button
+        whileTap={{ scale: 0.95 }}
+        onClick={() => { hapticFeedback.medium(); handleRecommend(); }}
+        disabled={loading}
+        className="px-3.5 py-2.5 bg-theme-surface hover:bg-theme-base border border-theme-border/70 text-theme-text font-black rounded-xl hover:border-theme-primary/40 transition-all disabled:opacity-30 shadow-sm uppercase text-[10px] tracking-wider flex items-center justify-center gap-1.5 shrink-0"
+        title="Get Gemini recommendations"
+      >
+        <Sparkles size={13} className="text-amber-400" />
+        <span className="hidden sm:inline">AI Ideas</span>
+      </motion.button>
     </div>
   );
 }

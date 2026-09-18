@@ -22,7 +22,8 @@ export function SearchPanel() {
     handleRecommend,
     handleAdd,
     handleMovieAdded,
-    handleQuickAdd
+    handleQuickAdd,
+    profiles
   } = useSearch();
 
   return (
@@ -58,6 +59,7 @@ export function SearchPanel() {
           setResults={setResults}
           handleAdd={handleAdd}
           handleQuickAdd={handleQuickAdd}
+          profiles={profiles}
         />
       </div>
 

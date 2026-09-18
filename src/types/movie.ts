@@ -14,6 +14,7 @@ export interface Movie {
   status: 'wishlist' | 'watched';
   pickedBy: string;
   date?: string;
+  releaseYear?: number;
   genres?: string[];
   ratings: Record<string, number>;
 }

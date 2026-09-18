@@ -71,11 +71,25 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
 
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/poster:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px] z-30">
-              <div className="bg-white text-black p-2 rounded-full shadow-2xl transform scale-50 group-hover/poster:scale-100 transition-transform duration-300">
-                <ExternalLink size={18} />
-              </div>
+            {/* Hover Actions: Play Trailer Overlay */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/poster:opacity-100 transition-opacity bg-black/50 backdrop-blur-[2px] z-30">
+              {movie.trailerKey ? (
+                <a
+                  href={trailerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => { e.stopPropagation(); hapticFeedback.medium(); }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-red-600/90 hover:bg-red-600 text-white rounded-full font-black text-[10px] uppercase tracking-wider shadow-2xl transition-all transform hover:scale-105 active:scale-95"
+                  title="Watch Trailer"
+                >
+                  <Youtube size={14} className="fill-current" />
+                  <span>Trailer</span>
+                </a>
+              ) : (
+                <div className="bg-white/90 text-black p-2.5 rounded-full shadow-2xl transform scale-75 group-hover/poster:scale-100 transition-transform duration-300">
+                  <ExternalLink size={18} />
+                </div>
+              )}
             </div>
 
             {/* Top Right Actions / Rating */}
@@ -83,15 +97,15 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
               {movie.status === 'wishlist' && !isCouchMode && (
                 <button
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); hapticFeedback.medium(); removeMovie(movie.id); }}
-                  className="p-1.5 bg-red-500/80 hover:bg-red-600 rounded-full transition-colors shadow-lg"
-                  title="Remove"
+                  className="p-1.5 bg-black/60 hover:bg-red-600 text-white/70 hover:text-white rounded-full transition-all shadow-lg opacity-0 group-hover:opacity-100"
+                  title="Remove from queue"
                 >
                   <Trash2 size={12} />
                 </button>
               )}
 
               {movie.status === 'watched' && Number(familyRating) > 0 && (
-                <div className="bg-black/60 backdrop-blur-md text-white border border-white/20 px-2 py-1 rounded-lg flex items-center gap-1.5 shadow-xl">
+                <div className="bg-black/70 backdrop-blur-md text-white border border-white/20 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-xl">
                   <Star 
                     size={10} 
                     className="text-amber-400" 
@@ -111,47 +125,33 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
         )}
       </Link>
 
-      <div className="p-2 md:p-3 flex-1 flex flex-col relative z-10">
-        <div className="flex flex-col gap-1 mb-2">
+      <div className="p-2.5 md:p-3 flex-1 flex flex-col justify-between relative z-10">
+        <div className="flex flex-col gap-1">
           <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()} className="hover:underline">
-            <h3 className={`text-xs md:text-base font-black leading-tight text-theme-text group-hover:text-theme-primary transition-colors line-clamp-2 ${theme === 'vintage-ticket' ? 'font-serif italic text-sm' : ''
+            <h3 className={`text-xs md:text-sm font-black leading-snug text-theme-text group-hover:text-theme-primary transition-colors line-clamp-2 ${theme === 'vintage-ticket' ? 'font-serif italic text-sm' : ''
               } ${isCouchMode ? 'text-2xl' : ''}`}>
               {movie.title}
             </h3>
           </Link>
-          <div className="flex items-center justify-between gap-2">
-            <span className={`font-black uppercase ${isCouchMode ? 'text-lg' : 'text-[9px] md:text-xs'}`} style={{ color: pickerColor }}>{pickerName}</span>
-            {movie.date && (
-              <span className={`text-theme-muted font-mono uppercase tracking-widest ${isCouchMode ? 'text-sm' : 'text-[7px] md:text-[9px]'}`}>
-                {movie.date.split('-')[0]}
-              </span>
-            )}
-          </div>
         </div>
 
-        {movie.status === 'wishlist' && !isCouchMode && (
-          <div className="mt-auto space-y-1">
-            <Link
-              to={`/movie/${movie.id}`}
-              onClick={(e) => { e.stopPropagation(); hapticFeedback.light(); }}
-              className="w-full py-1.5 rounded-lg bg-theme-primary text-theme-base font-black uppercase tracking-widest text-[8px] flex items-center justify-center gap-1 transition-all hover:shadow-lg relative overflow-hidden group/btn touch-manipulation"
-            >
-              <span className="relative z-10">{getThemeText('viewDetails')}</span>
-              <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-500 skew-x-12" />
-            </Link>
-
-            <a
-              href={trailerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => { e.stopPropagation(); hapticFeedback.light(); }}
-              className="w-full flex items-center justify-center gap-1 py-1 rounded-lg border border-theme-border text-[8px] font-black uppercase tracking-widest hover:bg-theme-base transition-all text-theme-muted"
-            >
-              <Youtube size={10} className="text-red-600" />
-              Trailer
-            </a>
-          </div>
-        )}
+        <div className="flex items-center justify-between gap-1.5 mt-2 pt-1 border-t border-theme-border/30">
+          <span 
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-black uppercase text-[8px] md:text-[9px] tracking-wider ${isCouchMode ? 'text-lg' : ''}`} 
+            style={{ 
+              backgroundColor: `${pickerColor}15`, 
+              color: pickerColor,
+              border: `1px solid ${pickerColor}30` 
+            }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: pickerColor }} />
+            {pickerName}
+          </span>
+          
+          <span className={`text-theme-muted font-mono uppercase tracking-widest text-[8px] md:text-[9px]`}>
+            {movie.releaseYear || (movie.date && movie.date !== 'Unknown' ? movie.date.split('-')[0] : '')}
+          </span>
+        </div>
       </div>
     </motion.div>
   );
