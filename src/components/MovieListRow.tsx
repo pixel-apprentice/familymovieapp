@@ -45,7 +45,7 @@ const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, get
     return (
         <div 
             onClick={() => { hapticFeedback.light(); navigate(`/movie/${movie.id}`); }}
-            className="py-3 bg-transparent border-b border-theme-border group hover:bg-theme-surface/30 transition-colors first:border-t-0 last:border-b-0 px-2 sm:px-4 cursor-pointer" 
+            className="py-2.5 sm:py-3 bg-transparent border-b border-theme-border/30 group hover:bg-theme-surface/50 rounded-2xl transition-all first:border-t-0 last:border-b-0 px-2.5 sm:px-4 cursor-pointer" 
             data-testid="movie-card"
         >
             <div className="flex gap-4 items-center">

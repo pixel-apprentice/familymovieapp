@@ -75,17 +75,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </span>
             </div>
 
-            <nav className="flex items-center gap-2">
+            <nav className="flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
                 onClick={() => hapticFeedback.light()}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${location.pathname === '/'
-                  ? 'bg-theme-primary text-theme-base shadow-lg shadow-theme-primary/10'
-                  : 'text-theme-muted hover:text-theme-primary hover:bg-theme-primary/5'
-                  }`}
+                className={`flex items-center gap-2 px-3 py-2 md:px-4 md:py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border ${
+                  location.pathname === '/'
+                    ? 'bg-theme-primary/15 text-theme-primary border-theme-primary/30 shadow-sm'
+                    : 'border-transparent text-theme-muted hover:text-theme-text hover:bg-theme-surface/80'
+                }`}
                 title="Home"
               >
-                <Home size={18} />
+                <Home size={16} />
                 <span className="hidden md:inline">Home</span>
               </Link>
               <PizzaButton />
@@ -93,13 +94,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 to="/stats"
                 onClick={() => hapticFeedback.light()}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${location.pathname === '/stats'
-                  ? 'bg-theme-primary text-theme-base shadow-lg shadow-theme-primary/10'
-                  : 'text-theme-muted hover:text-theme-primary hover:bg-theme-primary/5'
-                  }`}
+                className={`flex items-center gap-2 px-3 py-2 md:px-4 md:py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all border ${
+                  location.pathname === '/stats'
+                    ? 'bg-theme-primary/15 text-theme-primary border-theme-primary/30 shadow-sm'
+                    : 'border-transparent text-theme-muted hover:text-theme-text hover:bg-theme-surface/80'
+                }`}
                 title="Settings"
               >
-                <Settings size={18} />
+                <Settings size={16} />
                 <span className="hidden md:inline">Settings</span>
               </Link>
             </nav>

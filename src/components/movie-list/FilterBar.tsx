@@ -34,25 +34,40 @@ export function FilterBar({
 
         <div className="w-[1px] h-6 bg-theme-border mx-1 shrink-0" />
 
-        {profiles.map(p => (
-          <button
-            key={p.id}
-            onClick={() => togglePicker(p.id)}
-            className={`relative flex items-center justify-center transition-all shrink-0 border h-9 w-9 md:h-10 md:w-auto md:px-5 rounded-full md:rounded-xl ${
-              pickerFilter === p.id
-                ? 'scale-110 shadow-lg z-10'
-                : 'bg-theme-base text-theme-muted hover:text-theme-text border-theme-border'
-            }`}
-            style={pickerFilter === p.id ? { backgroundColor: p.color, borderColor: p.color, color: '#fff' } : {}}
-            title={p.name}
-          >
-            <span className="hidden md:inline text-[10px] font-black uppercase tracking-widest">{p.name}</span>
-            <span className="md:hidden text-xs font-black uppercase">{p.name.charAt(0)}</span>
-            {pickerFilter === p.id && (
-              <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full md:hidden" />
-            )}
-          </button>
-        ))}
+        {profiles.map(p => {
+          const isSelected = pickerFilter === p.id;
+          return (
+            <button
+              key={p.id}
+              onClick={() => togglePicker(p.id)}
+              className={`relative flex items-center justify-center gap-1.5 transition-all shrink-0 border h-9 w-9 md:h-10 md:w-auto md:px-4 rounded-full md:rounded-xl text-[10px] font-black uppercase tracking-wider ${
+                isSelected
+                  ? 'scale-105 shadow-md z-10 text-white font-black'
+                  : 'hover:scale-105 transition-transform'
+              }`}
+              style={
+                isSelected
+                  ? { backgroundColor: p.color, borderColor: p.color, color: '#fff' }
+                  : { 
+                      backgroundColor: `${p.color}15`, 
+                      borderColor: `${p.color}40`, 
+                      color: p.color 
+                    }
+              }
+              title={p.name}
+            >
+              <span 
+                className="w-1.5 h-1.5 rounded-full hidden md:inline-block shrink-0" 
+                style={{ backgroundColor: isSelected ? '#fff' : p.color }} 
+              />
+              <span className="hidden md:inline">{p.name}</span>
+              <span className="md:hidden text-xs font-black">{p.name.charAt(0)}</span>
+              {isSelected && (
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-white rounded-full md:hidden" />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Fixed Controls */}

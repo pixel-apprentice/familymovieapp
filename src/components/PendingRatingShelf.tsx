@@ -52,8 +52,21 @@ export function PendingRatingShelf() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-3.5 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="relative w-full max-w-4xl mx-auto p-3.5 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
+      {/* Top right close button */}
+      <button
+        onClick={() => {
+          hapticFeedback.light();
+          localStorage.setItem(dismissedKey, 'true');
+          setIsDismissed(true);
+        }}
+        className="absolute top-2.5 right-2.5 p-1.5 rounded-lg text-theme-muted hover:text-theme-text hover:bg-theme-base/80 transition-colors z-10"
+        title="Dismiss rating banner"
+      >
+        <X size={14} />
+      </button>
+
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pr-7 md:pr-8">
         <div className="flex items-center gap-3">
           {recentWatched.poster_url ? (
             <img 
@@ -83,56 +96,46 @@ export function PendingRatingShelf() {
         </div>
 
         {/* Member Star Selectors */}
-        <div className="flex items-center gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {profiles.map(p => {
-              const score = currentRatings[p.id] || 0;
-              return (
-                <div 
-                  key={p.id} 
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
+        <div className="flex flex-wrap items-center gap-2">
+          {profiles.map(p => {
+            const score = currentRatings[p.id] || 0;
+            return (
+              <div 
+                key={p.id} 
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
+              >
+                <span 
+                  className="w-1.5 h-1.5 rounded-full mr-1 shrink-0" 
+                  style={{ backgroundColor: p.color }} 
+                />
+                <span 
+                  className="text-[9px] font-black uppercase tracking-wider mr-1"
+                  style={{ color: p.color }}
                 >
-                  <span 
-                    className="text-[9px] font-black uppercase tracking-wider mr-1"
-                    style={{ color: p.color }}
-                  >
-                    {p.name}:
-                  </span>
-                  <div className="flex items-center gap-0.5">
-                    {[1, 2, 3, 4, 5].map(star => {
-                      const filled = score >= star;
-                      return (
-                        <button
-                          key={star}
-                          disabled={isSubmitting}
-                          onClick={() => handleRate(p.id, score === star ? 0 : star)}
-                          className="p-0.5 hover:scale-125 active:scale-95 transition-all text-amber-400/30 hover:text-amber-400"
-                          title={`Rate ${star} star${star > 1 ? 's' : ''}`}
-                        >
-                          <Star 
-                            size={12} 
-                            className={filled ? 'text-amber-400 fill-amber-400' : 'currentColor'} 
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {p.name}:
+                </span>
+                <div className="flex items-center gap-0.5">
+                  {[1, 2, 3, 4, 5].map(star => {
+                    const filled = score >= star;
+                    return (
+                      <button
+                        key={star}
+                        disabled={isSubmitting}
+                        onClick={() => handleRate(p.id, score === star ? 0 : star)}
+                        className="p-1 hover:scale-125 active:scale-95 transition-all text-amber-400/30 hover:text-amber-400 touch-manipulation"
+                        title={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                      >
+                        <Star 
+                          size={13} 
+                          className={filled ? 'text-amber-400 fill-amber-400' : 'currentColor'} 
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
-              );
-            })}
-          </div>
-
-          <button
-            onClick={() => {
-              hapticFeedback.light();
-              localStorage.setItem(dismissedKey, 'true');
-              setIsDismissed(true);
-            }}
-            className="p-1.5 rounded-lg text-theme-muted hover:text-theme-text hover:bg-theme-base/80 transition-colors ml-1"
-            title="Dismiss rating banner"
-          >
-            <X size={14} />
-          </button>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

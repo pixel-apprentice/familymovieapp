@@ -47,36 +47,40 @@ export function SearchForms({
           type="text"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Add a movie or search inspiration..."
+          placeholder="Search movies..."
           onFocus={(e) => {
             setTimeout(() => {
               e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 300);
           }}
-          className="w-full bg-theme-base/80 border border-theme-border/70 rounded-xl pl-10 pr-20 py-2.5 text-sm text-theme-text placeholder:text-theme-muted/60 focus:outline-none focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/20 transition-all shadow-inner"
+          className={`w-full bg-theme-base/80 border border-theme-border/70 rounded-xl pl-10 ${query ? 'pr-20' : 'pr-3'} py-2.5 text-sm text-theme-text placeholder:text-theme-muted/60 focus:outline-none focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/20 transition-all shadow-inner`}
         />
         
         <div className="absolute right-2 flex items-center gap-1">
           {query && (
-            <button
-              type="button"
-              onClick={() => { setQuery(''); inputRef.current?.focus(); }}
-              className="p-1 text-theme-muted hover:text-theme-text rounded-md"
-              title="Clear text"
-            >
-              <X size={14} />
-            </button>
-          )}
+            <>
+              <button
+                type="button"
+                onClick={() => { setQuery(''); inputRef.current?.focus(); }}
+                className="p-1 text-theme-muted hover:text-theme-text rounded-md"
+                title="Clear text"
+              >
+                <X size={14} />
+              </button>
 
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            type="submit"
-            disabled={loading || !query.trim()}
-            onClick={() => hapticFeedback.light()}
-            className="px-2.5 py-1 bg-theme-primary text-theme-base font-black rounded-lg hover:opacity-90 transition-opacity disabled:opacity-30 uppercase text-[9px] tracking-wider shrink-0"
-          >
-            Find
-          </motion.button>
+              <motion.button
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                whileTap={{ scale: 0.95 }}
+                type="submit"
+                disabled={loading || !query.trim()}
+                onClick={() => hapticFeedback.light()}
+                className="px-2.5 py-1 bg-theme-primary text-theme-base font-black rounded-lg hover:opacity-90 transition-opacity disabled:opacity-30 uppercase text-[9px] tracking-wider shrink-0"
+              >
+                Find
+              </motion.button>
+            </>
+          )}
         </div>
       </form>
 

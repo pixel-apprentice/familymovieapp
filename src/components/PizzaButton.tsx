@@ -50,11 +50,11 @@ export function PizzaButton() {
       whileTap={{ scale: 0.95 }}
       onClick={() => { hapticFeedback.light(); handlePizzaRequest(); }}
       disabled={isSending}
-      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all text-theme-muted hover:text-amber-500 hover:bg-amber-500/10 disabled:opacity-50`}
+      className="flex items-center gap-1.5 px-3 py-2 md:px-3.5 md:py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all text-theme-muted hover:text-amber-400 hover:bg-amber-400/10 border border-transparent hover:border-amber-400/20 disabled:opacity-50"
       title="Request Pizza"
     >
-      <span className="text-base leading-none">🍕</span>
-      <span className="hidden sm:inline">Pizza</span>
+      <span className="text-sm leading-none">🍕</span>
+      <span className="hidden md:inline">Pizza</span>
     </motion.button>
   );
 }

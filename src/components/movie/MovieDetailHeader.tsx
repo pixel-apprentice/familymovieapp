@@ -1,7 +1,7 @@
 import React from 'react';
 import { Movie, FamilyProfile } from '../../types/movie';
 import { motion } from 'motion/react';
-import { RefreshCw, Edit2 } from 'lucide-react';
+import { RefreshCw, Edit2, Star } from 'lucide-react';
 import { MovieEditForm } from './MovieEditForm';
 import { getPosterUrl } from '../../constants/movies';
 
@@ -36,10 +36,21 @@ export function MovieDetailHeader({
 }: MovieDetailHeaderProps) {
   const pickedByProfile = profiles.find(p => p.id === movie.pickedBy);
 
+  const avgRating = (() => {
+    const values = Object.values(movie.ratings || {}).filter((r): r is number => typeof r === 'number' && r > 0);
+    return values.length > 0
+      ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1)
+      : null;
+  })();
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8">
-      {/* Poster Section */}
-      <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="space-y-6 flex flex-col items-center md:items-start">
+      {/* Poster Section with Ambient Glow */}
+      <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="space-y-6 flex flex-col items-center md:items-start relative">
+        <div 
+          className="absolute inset-0 w-full h-full max-w-[260px] blur-3xl opacity-25 -z-10 rounded-full pointer-events-none scale-110"
+          style={{ backgroundColor: pickedByProfile?.color || 'currentColor' }}
+        />
         <div className="aspect-[2/3] w-[50%] md:w-full max-h-[75vh] rounded-2xl overflow-hidden border border-theme-border shadow-xl relative group flex items-center justify-center">
           {movie.poster_url ? (
             <img 
@@ -110,6 +121,17 @@ export function MovieDetailHeader({
                 }`}>
                   {movie.status === 'watched' ? 'Watched' : 'In Queue'}
                 </span>
+
+                {avgRating && (
+                  <>
+                    <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30">
+                      <Star size={10} className="text-amber-400 fill-amber-400" />
+                      {avgRating} / 5
+                    </span>
+                  </>
+                )}
+
                 <button 
                   onClick={() => setIsEditing(true)} 
                   className="ml-2 text-theme-muted hover:text-theme-primary transition-colors opacity-60 hover:opacity-100"
