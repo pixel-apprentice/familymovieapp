@@ -22,38 +22,30 @@ export function CurrentTurn() {
   const daysAgo = lastWatched?.date ? Math.floor((new Date().getTime() - new Date(lastWatched.date).getTime()) / (1000 * 3600 * 24)) : null;
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-theme-surface/70 backdrop-blur-md rounded-2xl border border-theme-border/60 shadow-sm text-sm">
-      {/* Top on mobile / Left on desktop: Active picker notification & Skip */}
-      <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5 w-full sm:w-auto">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full animate-pulse shrink-0" style={{ backgroundColor: currentColor }} />
-          <span className="text-xs font-medium text-theme-muted">
-            Next Movie Night:
-          </span>
-          <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0" style={{ backgroundColor: `${currentColor}15`, color: currentColor, border: `1px solid ${currentColor}30` }}>
-            {currentPicker}'s Turn
-          </span>
-        </div>
-
-        {/* Skip Turn button on mobile */}
-        <button
-          onClick={() => { hapticFeedback.medium(); skipTurn(); }}
-          className="sm:hidden text-[10px] font-black uppercase tracking-wider text-theme-muted hover:text-theme-primary px-2 py-1 rounded-lg hover:bg-theme-base/80 transition-all shrink-0"
-          title="Pass to next person"
+    <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-theme-surface/50 backdrop-blur-md rounded-xl sm:rounded-2xl border border-theme-border/40 text-xs">
+      {/* Left: Active picker notification & Days ago */}
+      <div className="flex items-center gap-2 min-w-0">
+        <span className="w-2 h-2 rounded-full animate-pulse shrink-0" style={{ backgroundColor: currentColor }} />
+        <span className="text-[11px] font-medium text-theme-muted hidden sm:inline shrink-0">
+          Next Turn:
+        </span>
+        <span 
+          className="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0 truncate" 
+          style={{ backgroundColor: `${currentColor}15`, color: currentColor, border: `1px solid ${currentColor}30` }}
         >
-          Skip →
-        </button>
+          {currentPicker}'s Turn
+        </span>
 
         {lastWatched && (
-          <span className="hidden sm:inline text-[11px] text-theme-muted/70 font-mono">
+          <span className="hidden md:inline text-[10px] text-theme-muted/60 font-mono truncate">
             (Last: {profiles.find(p => p.id === lastWatched.pickedBy)?.name || lastWatched.pickedBy} {daysAgo === 0 ? 'today' : `${daysAgo}d ago`})
           </span>
         )}
       </div>
 
-      {/* Bottom on mobile / Right on desktop: Quick member switcher & Skip */}
-      <div className="flex items-center justify-center sm:justify-end gap-1.5 w-full sm:w-auto pt-1 sm:pt-0 border-t sm:border-t-0 border-theme-border/30">
-        <div className="flex items-center gap-1 bg-theme-base/60 p-1 rounded-xl border border-theme-border/50 w-full sm:w-auto justify-around sm:justify-start">
+      {/* Right: Compact member dots & Skip */}
+      <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 bg-theme-base/40 p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-theme-border/40">
           {profiles.map((profile, index) => {
             const isActive = index === currentTurnIndex;
             return (
@@ -61,10 +53,10 @@ export function CurrentTurn() {
                 key={profile.id}
                 onClick={() => { hapticFeedback.light(); setTurn(index); }}
                 title={`Pass turn to ${profile.name}`}
-                className={`flex-1 sm:flex-initial h-7 sm:w-7 rounded-lg text-xs font-black transition-all flex items-center justify-center ${
+                className={`w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg text-[10px] font-black transition-all flex items-center justify-center ${
                   isActive
-                    ? 'text-white shadow-md scale-105'
-                    : 'text-theme-muted hover:text-theme-text hover:bg-theme-surface/80 opacity-70'
+                    ? 'text-white shadow-sm scale-105'
+                    : 'text-theme-muted hover:text-theme-text hover:bg-theme-surface/80 opacity-60'
                 }`}
                 style={isActive ? { backgroundColor: profile.color } : {}}
               >
@@ -76,10 +68,10 @@ export function CurrentTurn() {
 
         <button
           onClick={() => { hapticFeedback.medium(); skipTurn(); }}
-          className="hidden sm:inline-block text-[10px] font-black uppercase tracking-wider text-theme-muted hover:text-theme-primary px-2.5 py-1 rounded-lg hover:bg-theme-base/80 transition-all ml-1"
-          title="Pass to next person"
+          className="text-[10px] font-black uppercase tracking-wider text-theme-muted hover:text-theme-primary px-2 py-1 rounded-lg hover:bg-theme-base/80 transition-all shrink-0"
+          title="Pass turn to next member"
         >
-          Skip Turn →
+          Skip →
         </button>
       </div>
     </div>

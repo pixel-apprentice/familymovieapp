@@ -58,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {!isCouchMode && (
         <header className="sticky top-0 z-40 bg-theme-base/95 backdrop-blur-xl border-b-2 border-theme-border/10">
-          <div className="max-w-7xl mx-auto flex items-center justify-between p-4 md:p-6">
+          <div className="max-w-6xl mx-auto flex items-center justify-between p-3.5 sm:p-5">
             <Link to="/" className="flex items-center group">
               <h1 className="text-xl md:text-2xl font-black tracking-tighter text-theme-primary transition-transform group-hover:scale-[1.01]">
                 {getThemeText(theme, 'appTitle')}
@@ -109,14 +109,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </header>
       )}
 
-      <main className={`flex-1 w-full transition-all duration-1000 ${isCouchMode ? 'p-0 overscan-safe min-h-screen justify-center' : 'max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 md:py-6 flex flex-col gap-3 md:gap-4'}`}>
+      <main className={`flex-1 w-full transition-all duration-1000 ${isCouchMode ? 'p-0 overscan-safe min-h-screen justify-center' : 'max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 md:py-5 flex flex-col gap-2.5 md:gap-3.5'}`}>
         {location.pathname === '/' && !isCouchMode && (
           <section className="w-full flex justify-center">
             <CurrentTurn />
           </section>
         )}
 
-        <div className={`space-y-4 md:space-y-6 ${isCouchMode ? 'mt-0' : ''}`}>
+        <div className={`space-y-2.5 md:space-y-3.5 ${isCouchMode ? 'mt-0' : ''}`}>
           {children}
         </div>
       </main>

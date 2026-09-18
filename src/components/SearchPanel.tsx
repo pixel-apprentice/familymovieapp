@@ -27,8 +27,8 @@ export function SearchPanel() {
   } = useSearch();
 
   return (
-    <div className={`w-full max-w-4xl mx-auto px-4 py-2 sm:px-6 bg-theme-surface/70 backdrop-blur-md rounded-2xl border border-theme-border/60 shadow-sm relative overflow-hidden ${theme === 'modern-pinnacle' ? 'rounded-2xl border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl bg-white/[0.02]' : ''
-      } ${theme === 'modern-luminous' ? 'rounded-2xl border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl bg-black/[0.02]' : ''
+    <div className={`w-full max-w-6xl mx-auto p-1.5 sm:p-2 bg-theme-surface/60 backdrop-blur-md rounded-2xl border border-theme-border/50 shadow-sm relative overflow-hidden ${theme === 'modern-pinnacle' ? 'border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl bg-white/[0.02]' : ''
+      } ${theme === 'modern-luminous' ? 'border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl bg-black/[0.02]' : ''
       }`}>
       {theme === 'neon-cyberpunk' && (
         <>

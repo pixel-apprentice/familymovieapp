@@ -18,9 +18,9 @@ export function FilterBar({
   setViewMode
 }: FilterBarProps) {
   return (
-    <div className="flex items-center gap-2 bg-theme-surface/60 backdrop-blur-xl border border-theme-border p-1 md:p-1.5 rounded-2xl sticky top-2 z-40 shadow-xl mx-auto w-full max-w-4xl">
+    <div className="flex items-center gap-2 bg-theme-surface/60 backdrop-blur-xl border border-theme-border/60 p-1 md:p-1.5 rounded-2xl sticky top-2 z-30 shadow-lg mx-auto w-full max-w-6xl">
       {/* Scrollable Filters */}
-      <div className="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-1">
+      <div className="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1">
         <button
           onClick={() => togglePicker('all')}
           className={`flex items-center justify-center transition-all whitespace-nowrap h-9 px-3 md:h-10 md:px-4 rounded-xl text-[10px] font-black uppercase tracking-widest shrink-0 ${

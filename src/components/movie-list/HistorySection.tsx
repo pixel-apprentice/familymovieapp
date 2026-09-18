@@ -15,7 +15,7 @@ export function HistorySection({ watchedMovies, profiles, viewMode }: HistorySec
   const { theme } = useTheme();
   const getThemeText = useThemeText();
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 pt-4 sm:pt-6 border-t border-theme-border/40">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <h2 className="text-xl md:text-2xl font-black text-theme-text uppercase tracking-tight opacity-70">

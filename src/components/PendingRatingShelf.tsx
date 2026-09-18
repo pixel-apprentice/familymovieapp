@@ -52,7 +52,7 @@ export function PendingRatingShelf() {
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto p-3.5 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
+    <div className="relative w-full max-w-6xl mx-auto p-3 sm:p-3.5 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
       {/* Top right close button */}
       <button
         onClick={() => {
@@ -66,7 +66,7 @@ export function PendingRatingShelf() {
         <X size={14} />
       </button>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pr-7 md:pr-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 pr-7 lg:pr-8">
         <div className="flex items-center gap-3">
           {recentWatched.poster_url ? (
             <img 
@@ -95,14 +95,14 @@ export function PendingRatingShelf() {
           </div>
         </div>
 
-        {/* Member Star Selectors */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Member Star Selectors: Neat 2x2 grid on mobile, inline wrap on desktop */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
           {profiles.map(p => {
             const score = currentRatings[p.id] || 0;
             return (
               <div 
                 key={p.id} 
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
+                className="flex items-center justify-between sm:justify-start gap-1 px-2 py-1 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
               >
                 <span 
                   className="w-1.5 h-1.5 rounded-full mr-1 shrink-0" 
