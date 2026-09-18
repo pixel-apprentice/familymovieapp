@@ -4,6 +4,7 @@ export const THEME_TEXT = {
     appTitle: 'Pizza Movie Night',
     watched: 'Watched',
     wishlist: 'Wishlist',
+    viewDetails: 'Details',
     statsTitle: 'Advanced Family Stats',
     topCritic: 'Master Critic',
     insightsTitle: 'Movie Night Insights',

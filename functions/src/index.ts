@@ -4,8 +4,17 @@ import cors from "cors";
 import { GoogleGenAI, Type } from "@google/genai";
 
 const app = express();
+// Build timestamp: 2026-09-18T11:43:00Z
 app.use(cors({ origin: true }));
 app.use(express.json());
+
+// Strip /api prefix if present (compat for Firebase Hosting rewrites)
+app.use((req, res, next) => {
+    if (req.url.startsWith("/api")) {
+        req.url = req.url.substring(4) || "/";
+    }
+    next();
+});
 
 // --- Helpers ---
 function cleanJson(text: string | null | undefined): string {
@@ -474,4 +483,4 @@ Return ONLY a JSON object (no markdown) with these exact fields:
 
 // Use secrets array directly for Firebase deployment if they use Secret Manager.
 // But we fallback to env variables since that's what's currently configured.
-export const api = onRequest({ region: "us-central1", invoker: "public" }, app);
+export const api = onRequest({ region: "us-east1", invoker: "public" }, app);

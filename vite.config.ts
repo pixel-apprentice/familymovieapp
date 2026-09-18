@@ -68,6 +68,9 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           // Cache all static assets (JS, CSS, HTML, SVG, fonts)
           globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2,ttf,eot}'],
 

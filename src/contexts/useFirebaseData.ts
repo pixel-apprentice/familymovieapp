@@ -47,70 +47,46 @@ export function useFirebaseData() {
   }, [movies]);
 
   useEffect(() => {
-    // Don't do anything while Firebase Auth is still initializing
-    if (authLoading) return;
-
-    if (!user) {
+    // If db is not initialized, fall back to local mode
+    if (!db) {
       if (localMovies.length > 0) setMovies(localMovies);
       setCurrentTurnIndex(localTurn);
       setIsInitializing(false);
-
-      if (!isCouchModeEnabled()) {
-        setIsLocalMode(true);
-        setSyncStatus('local-only');
-        return;
-      }
+      setIsLocalMode(true);
+      setSyncStatus('local-only');
+      return;
     }
 
     setIsLocalMode(false);
     setSyncStatus(navigator.onLine ? 'synced' : 'offline');
 
-    // These listeners require a user session for standard users, 
-    // but the TV receiver (Couch Mode) must be able to see them even if unauthenticated
-    // assuming Firestore Security Rules allow global read for metadata/couch.
-    let unsubscribeMovies = () => {};
-    let unsubscribeConfig = () => {};
+    const unsubscribeMovies = onSnapshot(collection(db, 'movies'), (snapshot) => {
+      const moviesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Movie));
+      setMovies(moviesData);
+      setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+      setIsInitializing(false);
+    }, (error) => {
+      logger.error('Firestore movies sync failed:', error);
+      if (localMovies.length > 0) setMovies(localMovies);
+      setSyncStatus('offline');
+      setIsInitializing(false);
+    });
 
-    if (user) {
-      unsubscribeMovies = onSnapshot(collection(db, 'movies'), (snapshot) => {
-        const moviesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Movie));
-        setMovies(moviesData);
-        setSyncStatus(navigator.onLine ? 'synced' : 'offline');
-        setIsInitializing(false);
-      }, (error) => {
-        logger.error('Firestore movies sync failed:', error);
-        setSyncStatus('offline');
-        setIsInitializing(false);
-      });
-
-      unsubscribeConfig = onSnapshot(doc(db, 'metadata', 'config'), (docSnap) => {
-        if (docSnap.exists()) {
-          const data = docSnap.data();
-          if (data.currentTurnIndex !== undefined) {
-            setCurrentTurnIndex(data.currentTurnIndex);
-          }
-          if (data.profiles) {
-            setProfiles(data.profiles);
-          }
+    const unsubscribeConfig = onSnapshot(doc(db, 'metadata', 'config'), (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        if (data.currentTurnIndex !== undefined) {
+          setCurrentTurnIndex(data.currentTurnIndex);
         }
-      }, (error) => {
-        logger.error('Firestore config sync failed:', error);
-      });
-    } else if (isCouchModeEnabled()) {
-      // TV (unauthenticated couch mode) still needs live movie data so that
-      // rating updates (avg ★ pill) reflect immediately when a family member
-      // rates a movie from their phone.
-      unsubscribeMovies = onSnapshot(collection(db, 'movies'), (snapshot) => {
-        const moviesData = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Movie));
-        setMovies(moviesData);
-        setIsInitializing(false);
-      }, (error) => {
-        logger.error('Firestore movies sync (couch) failed:', error);
-        setIsInitializing(false);
-      });
-    }
+        if (data.profiles) {
+          setProfiles(data.profiles);
+        }
+      }
+    }, (error) => {
+      logger.error('Firestore config sync failed:', error);
+    });
 
-    // Couch and Pulse listeners are ALWAYS active in Couch Mode or for logged in users
+    // Couch and Pulse listeners are ALWAYS active
     const unsubscribeCouch = onSnapshot(doc(db, 'metadata', 'couch'), (docSnap) => {
       if (docSnap.exists()) {
         setCouchState(docSnap.data() as CouchState);

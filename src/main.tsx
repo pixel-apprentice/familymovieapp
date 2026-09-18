@@ -10,8 +10,11 @@ let updateSW: any;
 if (!isTV) {
   updateSW = registerSW({
     onNeedRefresh() {
+      console.log('[PWA] New content available. Refreshing automatically...');
       window.dispatchEvent(new CustomEvent('fmn:pwa-update-available', { detail: updateSW }));
-      console.log('[PWA] New content available.');
+      if (typeof updateSW === 'function') {
+        updateSW(true);
+      }
     },
     onOfflineReady() {
       console.log('[PWA] App is ready to work offline!');

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ExternalLink, Star } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ExternalLink, Star, Check, ChevronRight } from 'lucide-react';
 import { Movie } from '../contexts/DataContext';
 import { useData } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
@@ -21,6 +21,7 @@ interface MovieListRowInnerProps {
 }
 
 const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, getThemeText, isCouchMode }: MovieListRowInnerProps) => {
+    const navigate = useNavigate();
     const profile = profiles.find(p => p.id === movie.pickedBy);
     const pickerColor = profile?.color || 'currentColor';
 
@@ -40,10 +41,14 @@ const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, get
     const posterSrc = movie.poster_url ? getPosterSrc(movie.poster_url) : null;
 
     return (
-        <div className="py-3 bg-transparent border-b border-theme-border group hover:bg-theme-surface/30 transition-colors first:border-t-0 last:border-b-0 px-2 sm:px-4" data-testid="movie-card">
+        <div 
+            onClick={() => { hapticFeedback.light(); navigate(`/movie/${movie.id}`); }}
+            className="py-3 bg-transparent border-b border-theme-border group hover:bg-theme-surface/30 transition-colors first:border-t-0 last:border-b-0 px-2 sm:px-4 cursor-pointer" 
+            data-testid="movie-card"
+        >
             <div className="flex gap-4 items-center">
-                {/* Poster - Kept at 64px tall (h-16) as requested */}
-                <Link to={`/movie/${movie.id}`} className="shrink-0 block">
+                {/* Poster */}
+                <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()} className="shrink-0 block">
                     {posterSrc ? (
                         <img
                             src={posterSrc}
@@ -63,7 +68,7 @@ const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, get
 
                 {/* Info */}
                 <div className="flex-1 min-w-0 flex flex-col gap-1">
-                    <Link to={`/movie/${movie.id}`}>
+                    <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()}>
                         <h3 className={`font-black text-theme-text leading-tight line-clamp-2 hover:text-theme-primary transition-colors ${isCouchMode ? 'text-2xl' : 'text-sm'}`}>
                             {movie.title}
                         </h3>
@@ -95,17 +100,14 @@ const MovieListRowInner = React.memo(({ movie, profiles, markWatched, theme, get
 
                 {/* Actions */}
                 {!isCouchMode && (
-                    <div className="shrink-0 flex items-center gap-3 pr-2">
-                        {movie.status === 'wishlist' && (
-                            <button
-                                onClick={() => { hapticFeedback.success(); markWatched(movie.id); }}
-                                className="px-2.5 py-1.5 bg-theme-primary/10 text-theme-primary rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-theme-primary hover:text-theme-base transition-all active:scale-95 touch-manipulation opacity-0 group-hover:opacity-100 focus:opacity-100 sm:opacity-100"
-                            >
-                                {getThemeText('watched')}
-                            </button>
-                        )}
-                        <Link to={`/movie/${movie.id}`} className="text-theme-muted hover:text-theme-primary transition-colors p-2 -mr-2">
-                            <ExternalLink size={15} />
+                    <div className="shrink-0 flex items-center gap-2 pr-2" onClick={(e) => e.stopPropagation()}>
+                        <Link 
+                            to={`/movie/${movie.id}`} 
+                            onClick={(e) => e.stopPropagation()}
+                            className="px-2.5 py-1.5 bg-theme-primary/10 text-theme-primary rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-theme-primary hover:text-theme-base transition-all flex items-center gap-1"
+                        >
+                            <span>{getThemeText('viewDetails')}</span>
+                            <ChevronRight size={12} />
                         </Link>
                     </div>
                 )}

@@ -74,8 +74,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         navigate('/');
         setTimeout(() => window.location.reload(), 100); // Small fallback for local storage sync
       } else {
-        if (!user) {
-          throw new Error("User not authenticated. Please wait for connection or switch to local mode.");
+        if (!db) {
+          throw new Error("Database not connected. Please wait for connection or switch to local mode.");
         }
 
         const moviesSnap = await getDocs(collection(db, 'movies'));

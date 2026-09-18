@@ -21,6 +21,29 @@
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>" />
 
   <title>Pizza Movie Night</title>
+  <script type="text/javascript">
+    (function() {
+      var BUILD_VER = '0.9.4';
+      var saved = localStorage.getItem('fmn_app_build_ver');
+      if (saved !== BUILD_VER) {
+        localStorage.setItem('fmn_app_build_ver', BUILD_VER);
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for (var i = 0; i < registrations.length; i++) {
+              registrations[i].unregister();
+            }
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(names) {
+            for (var i = 0; i < names.length; i++) {
+              caches.delete(names[i]);
+            }
+          });
+        }
+      }
+    })();
+  </script>
   <style id="fmn-safety-css">
     /* Bulletproof TV Fallbacks: Injected directly to prevent white screens */
     :root {

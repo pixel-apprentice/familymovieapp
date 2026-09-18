@@ -1,3 +1,5 @@
+import { API_BASE } from './apiConfig';
+
 export const isTMDBConfigured = () => true; // Handled on backend
 
 export interface TMDBMovie {
@@ -45,7 +47,7 @@ export async function searchMovies(
 ): Promise<TMDBMovie[]> {
   if (!query) return [];
   const doSearch = async (q: string): Promise<TMDBMovie[]> => {
-    let url = `/api/tmdb/search?query=${encodeURIComponent(q)}`;
+    let url = `${API_BASE}/api/tmdb/search?query=${encodeURIComponent(q)}`;
     if (year) url += `&year=${year}`;
     if (allowRatedR) url += `&allowR=true`;
 
@@ -163,7 +165,7 @@ export function pickBestMovieMatch(query: string, results: TMDBMovie[]): TMDBMov
 }
 
 export async function getMovieDetails(id: number): Promise<TMDBMovie | null> {
-  const response = await fetch(`/api/tmdb/details/${id}`);
+  const response = await fetch(`${API_BASE}/api/tmdb/details/${id}`);
   if (!response.ok) {
     console.warn(`TMDB details fetch failed for id=${id}: ${response.status}`);
     return null;

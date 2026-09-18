@@ -3,7 +3,7 @@ import { Movie, useData } from '../contexts/DataContext';
 import { useTheme, useThemeText } from '../contexts/ThemeContext';
 import { motion } from 'motion/react';
 import { Trash2, Youtube, ExternalLink, Star } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { hapticFeedback } from '../utils/haptics';
 import { isCouchModeEnabled } from '../utils/isCouchMode';
 
@@ -18,6 +18,7 @@ interface MovieCardInnerProps {
 }
 
 const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, theme, getThemeText, isCouchMode }: MovieCardInnerProps) => {
+  const navigate = useNavigate();
   const [imageError, setImageError] = React.useState(false);
   const [loaded, setLoaded] = React.useState(false);
 
@@ -44,12 +45,16 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
       whileHover={{ y: -8 }}
-      className={`relative group bg-theme-surface rounded-2xl overflow-hidden border border-theme-border shadow-md transition-all duration-500 hover:shadow-2xl hover:border-theme-primary/30 flex flex-col ${theme === 'modern-pinnacle' ? 'rounded-3xl border-white/10 bg-white/[0.02]' : ''
+      onClick={() => {
+        hapticFeedback.light();
+        navigate(`/movie/${movie.id}`);
+      }}
+      className={`relative group bg-theme-surface rounded-2xl overflow-hidden border border-theme-border shadow-md transition-all duration-500 hover:shadow-2xl hover:border-theme-primary/30 flex flex-col cursor-pointer ${theme === 'modern-pinnacle' ? 'rounded-3xl border-white/10 bg-white/[0.02]' : ''
         } ${theme === 'modern-luminous' ? 'rounded-3xl border-black/5 bg-black/[0.02]' : ''} ${theme === 'vintage-ticket' ? 'rounded-xl overflow-visible' : ''
         }`}
       data-testid="movie-card"
     >
-      <Link to={`/movie/${movie.id}`} className="block relative group/poster">
+      <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()} className="block relative group/poster">
         {movie.poster_url && movie.poster_url.trim() !== '' && !imageError ? (
           <div className="relative aspect-[2/3] w-full overflow-hidden bg-theme-surface">
             {/* Shimmer skeleton — always reserves space, fades out when image loads */}
@@ -74,7 +79,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
             </div>
 
             {/* Top Right Actions / Rating */}
-            <div className="absolute top-2 right-2 z-40 flex flex-col items-end gap-2 text-white">
+            <div className="absolute top-2 right-2 z-40 flex flex-col items-end gap-1.5 text-white">
               {movie.status === 'wishlist' && !isCouchMode && (
                 <button
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); hapticFeedback.medium(); removeMovie(movie.id); }}
@@ -108,7 +113,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
 
       <div className="p-2 md:p-3 flex-1 flex flex-col relative z-10">
         <div className="flex flex-col gap-1 mb-2">
-          <Link to={`/movie/${movie.id}`} className="hover:underline">
+          <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()} className="hover:underline">
             <h3 className={`text-xs md:text-base font-black leading-tight text-theme-text group-hover:text-theme-primary transition-colors line-clamp-2 ${theme === 'vintage-ticket' ? 'font-serif italic text-sm' : ''
               } ${isCouchMode ? 'text-2xl' : ''}`}>
               {movie.title}
@@ -126,20 +131,20 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
 
         {movie.status === 'wishlist' && !isCouchMode && (
           <div className="mt-auto space-y-1">
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => { hapticFeedback.success(); markWatched(movie.id); }}
-              className="w-full py-1.5 rounded-lg bg-theme-primary text-theme-base font-black uppercase tracking-widest text-[8px] transition-all hover:shadow-lg relative overflow-hidden group/btn touch-manipulation"
+            <Link
+              to={`/movie/${movie.id}`}
+              onClick={(e) => { e.stopPropagation(); hapticFeedback.light(); }}
+              className="w-full py-1.5 rounded-lg bg-theme-primary text-theme-base font-black uppercase tracking-widest text-[8px] flex items-center justify-center gap-1 transition-all hover:shadow-lg relative overflow-hidden group/btn touch-manipulation"
             >
-              <span className="relative z-10">{getThemeText('watched')}</span>
+              <span className="relative z-10">{getThemeText('viewDetails')}</span>
               <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-500 skew-x-12" />
-            </motion.button>
+            </Link>
 
             <a
               href={trailerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => hapticFeedback.light()}
+              onClick={(e) => { e.stopPropagation(); hapticFeedback.light(); }}
               className="w-full flex items-center justify-center gap-1 py-1 rounded-lg border border-theme-border text-[8px] font-black uppercase tracking-widest hover:bg-theme-base transition-all text-theme-muted"
             >
               <Youtube size={10} className="text-red-600" />

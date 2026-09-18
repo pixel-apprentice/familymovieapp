@@ -30,7 +30,7 @@ try {
       localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager()
       })
-    });
+    }, 'movies');
 
     auth = getAuth(app);
     isFirebaseInitialized = true;

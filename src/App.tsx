@@ -32,6 +32,8 @@ function SecurityGateway({ children }: { children: React.ReactNode }) {
 
     return false;
   });
+  const [code, setCode] = React.useState('');
+  const [error, setError] = React.useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -50,23 +52,61 @@ function SecurityGateway({ children }: { children: React.ReactNode }) {
     }
   }, [location, navigate]);
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const validCode = import.meta.env.VITE_FAMILY_INVITE_CODE || 'familypizza';
+    if (code.trim().toLowerCase() === validCode.toLowerCase()) {
+      localStorage.setItem('fmn_invite_code', validCode);
+      setIsAuthorized(true);
+      setError(false);
+    } else {
+      setError(true);
+    }
+  };
+
   if (!isAuthorized) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-theme-base font-['Outfit'] select-none">
-        <div className="flex flex-col items-center gap-8 text-center p-6">
+        <div className="flex flex-col items-center gap-8 text-center p-6 w-full max-w-sm">
           <div className="relative">
             <div className="w-24 h-24 rounded-full bg-theme-primary/5 flex items-center justify-center text-5xl border border-theme-primary/10">
               🔒
             </div>
           </div>
-          <div className="flex flex-col items-center gap-2 max-w-sm">
+          <div className="flex flex-col items-center gap-2">
             <h1 className="text-2xl font-black tracking-[0.3em] uppercase text-theme-primary opacity-50">
               Access Denied
             </h1>
             <p className="text-sm font-medium text-theme-muted">
-              This is a private family application. You need a magic invite link to join the movie night.
+              This is a private family application. Enter the family invite code to authorize this device:
             </p>
           </div>
+          
+          <form onSubmit={handleSubmit} className="w-full space-y-4">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Invite code..."
+                value={code}
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  if (error) setError(false);
+                }}
+                className={`w-full px-4 py-3 bg-theme-surface/50 border ${error ? 'border-red-500' : 'border-theme-border/60'} rounded-2xl text-center text-sm font-semibold tracking-wider text-theme-text placeholder-theme-muted/50 focus:outline-none focus:border-theme-primary transition-all`}
+              />
+              {error && (
+                <p className="text-[10px] text-red-500 font-bold uppercase tracking-wider mt-2">
+                  Incorrect invite code
+                </p>
+              )}
+            </div>
+            <button
+              type="submit"
+              className="w-full py-3 bg-theme-primary text-theme-base rounded-2xl text-xs font-black uppercase tracking-widest hover:opacity-90 transition-opacity active:scale-[0.98]"
+            >
+              Authorize Device
+            </button>
+          </form>
         </div>
       </div>
     );

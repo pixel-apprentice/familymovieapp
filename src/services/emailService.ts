@@ -1,8 +1,10 @@
+import { API_BASE } from './apiConfig';
+
 export const isEmailConfigured = () => true; // Handled on backend
 
 export async function sendRequestEmail(type: 'movie' | 'pizza', details: string, subject?: string): Promise<boolean> {
   try {
-    const response = await fetch('/api/email/send', {
+    const response = await fetch(`${API_BASE}/api/email/send`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

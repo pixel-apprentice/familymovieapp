@@ -1,0 +1,774 @@
+{
+  "exportedAt": "2026-09-18T18:24:36.510Z",
+  "totalMovies": 97,
+  "stats": {
+    "watched": 87,
+    "wishlist": 10
+  },
+  "movies": [
+    {
+      "status": "wishlist",
+      "date": "2026-03-21",
+      "tmdbId": 1363123,
+      "summary": "Now that Dan's assassin days are behind him, all he wants for Christmas is quality time with his kids. But when he learns his daughter has plans of her own, Dan decides to take the family on a European road trip.",
+      "title": "The Family Plan 2",
+      "poster_url": "https://image.tmdb.org/t/p/w500/semFxuYx6HcrkZzslgAkBqfJvZk.jpg",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "trailerKey": "dqolYtJGuf4",
+      "ratings": {},
+      "pickedBy": "Simone"
+    },
+    {
+      "date": "2024-04-10",
+      "pickedBy": "Family",
+      "status": "watched",
+      "ratings": {},
+      "title": "Kung Fu Panda 4"
+    },
+    {
+      "date": "2024-07-26",
+      "title": "Tooth Fairy",
+      "ratings": {},
+      "status": "watched",
+      "pickedBy": "Simone"
+    },
+    {
+      "title": "The School for Good and Evil",
+      "pickedBy": "Simone",
+      "date": "2024-05-24",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "pickedBy": "Jack",
+      "status": "watched",
+      "ratings": {},
+      "title": "That Christmas",
+      "date": "2024-12-06"
+    },
+    {
+      "status": "wishlist",
+      "trailerKey": "YM8zgY7sG_g",
+      "poster_url": "https://image.tmdb.org/t/p/w500/eWhCDJiwxvx3YXkAFRiHjimnF0j.jpg",
+      "date": "2026-03-21",
+      "pickedBy": "Dad",
+      "summary": "When a young boy makes a wish at a carnival machine to be big, he wakes up the following morning to find he has grown into a 30-year-old man.",
+      "tmdbId": 2280,
+      "ratings": {},
+      "title": "Big",
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Bad Guys 2",
+      "pickedBy": "Jack",
+      "ratings": {},
+      "status": "watched",
+      "date": "2025-09-12"
+    },
+    {
+      "title": "Orion and the Dark",
+      "status": "watched",
+      "date": "2024-02-16",
+      "pickedBy": "Simone",
+      "ratings": {}
+    },
+    {
+      "pickedBy": "Mom",
+      "title": "Babe",
+      "date": "2024-10-18",
+      "ratings": {},
+      "status": "watched"
+    },
+    {
+      "date": "2025-05-23",
+      "status": "watched",
+      "ratings": {},
+      "pickedBy": "Simone",
+      "title": "Annie (2014)"
+    },
+    {
+      "ratings": {},
+      "title": "Guardians of the Galaxy",
+      "pickedBy": "Dad",
+      "date": "2025-02-28",
+      "status": "watched"
+    },
+    {
+      "title": "Klaus",
+      "pickedBy": "Mom",
+      "ratings": {},
+      "date": "2023-12-01",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "pickedBy": "Simone",
+      "date": "2024-10-04",
+      "title": "The Princess Switch 3",
+      "ratings": {}
+    },
+    {
+      "date": "2024-08-09",
+      "pickedBy": "Jack",
+      "title": "Despicable Me",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "genres": [
+        "Music",
+        "Drama"
+      ],
+      "title": "Michael",
+      "tmdbId": 936075,
+      "pickedBy": "Simone",
+      "summary": "The story of Michael Jackson, one of the most influential artists the world has ever known, and his life beyond the music. His journey from the discovery of his extraordinary talent as the lead of the Jackson Five, to the visionary artist whose creative ambition fueled a relentless pursuit to become the biggest entertainer in the world.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
+      "date": "2026-06-26",
+      "status": "wishlist"
+    },
+    {
+      "title": "Honey, I Shrunk the Kids",
+      "status": "watched",
+      "pickedBy": "Mom",
+      "date": "2024-01-26",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "title": "Guardians of the Galaxy Vol. 2",
+      "date": "2025-03-21",
+      "pickedBy": "Simone"
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "title": "The Wild Robot",
+      "date": "2024-11-08",
+      "pickedBy": "Jack"
+    },
+    {
+      "title": "How to Train Your Dragon",
+      "status": "watched",
+      "pickedBy": "Family",
+      "date": "2025-06-14",
+      "ratings": {}
+    },
+    {
+      "title": "Back to the Future Part III",
+      "pickedBy": "Jack",
+      "status": "wishlist",
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Science Fiction"
+      ],
+      "trailerKey": "DTdBq1fQOBU",
+      "summary": "The final installment finds Marty digging the trusty DeLorean out of a mineshaft and looking for Doc in the Wild West of 1885. But when their time machine breaks down, the travelers are stranded in a land of spurs.",
+      "date": "2026-06-08",
+      "poster_url": "https://image.tmdb.org/t/p/w500/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg",
+      "ratings": {},
+      "tmdbId": 196
+    },
+    {
+      "date": "2025-07-26",
+      "status": "watched",
+      "ratings": {},
+      "title": "A League of Their Own",
+      "pickedBy": "Mom"
+    },
+    {
+      "status": "watched",
+      "title": "Spider-Man: Far From Home",
+      "date": "2023-11-10",
+      "ratings": {},
+      "pickedBy": "Family"
+    },
+    {
+      "ratings": {},
+      "title": "Red One",
+      "pickedBy": "Simone",
+      "status": "watched",
+      "date": "2025-01-03"
+    },
+    {
+      "title": "Liar Liar",
+      "pickedBy": "Family",
+      "ratings": {},
+      "date": "2025-10-17",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "title": "Wall-E",
+      "ratings": {},
+      "pickedBy": "Simone",
+      "date": "2024-11-15"
+    },
+    {
+      "title": "Despicable Me 3",
+      "pickedBy": "Dad",
+      "status": "watched",
+      "date": "2024-09-06",
+      "ratings": {}
+    },
+    {
+      "pickedBy": "Dad",
+      "title": "Groundhog Day",
+      "date": "2025-11-22",
+      "ratings": {},
+      "status": "watched"
+    },
+    {
+      "pickedBy": "Mom",
+      "status": "watched",
+      "date": "2025-01-10",
+      "ratings": {},
+      "title": "Sister Act"
+    },
+    {
+      "date": "2026-06-26",
+      "tmdbId": 1084244,
+      "poster_url": "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
+      "trailerKey": "QftAW9TTmuQ",
+      "genres": [
+        "Animation",
+        "Family",
+        "Comedy",
+        "Adventure"
+      ],
+      "status": "wishlist",
+      "ratings": {},
+      "title": "Toy Story 5",
+      "summary": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs are made exponentially harder as they have to go head-to-head with all-new electronics for play time.",
+      "pickedBy": "Jack"
+    },
+    {
+      "pickedBy": "Dad",
+      "status": "watched",
+      "title": "Wallace & Gromit: Vengeance Most Fowl",
+      "ratings": {},
+      "date": "2025-01-24"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Simone",
+      "title": "Wonka",
+      "date": "2025-11-08",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "title": "Elf",
+      "pickedBy": "Mom",
+      "date": "2024-12-21"
+    },
+    {
+      "date": "2023-10-06",
+      "pickedBy": "Family",
+      "status": "watched",
+      "title": "The Wizard of Oz",
+      "ratings": {}
+    },
+    {
+      "title": "The Adam Project",
+      "pickedBy": "Simone",
+      "ratings": {},
+      "status": "watched",
+      "date": "2025-02-07"
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "title": "Lilo and Stitch",
+      "pickedBy": "Mom",
+      "date": "2025-04-25"
+    },
+    {
+      "title": "Despicable Me 2",
+      "ratings": {},
+      "status": "watched",
+      "date": "2024-08-16",
+      "pickedBy": "Simone"
+    },
+    {
+      "date": "2024-09-13",
+      "title": "IF",
+      "pickedBy": "Simone",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "date": "2024-02-23",
+      "status": "watched",
+      "title": "Kung Fu Panda",
+      "pickedBy": "Mom"
+    },
+    {
+      "date": "2024-03-08",
+      "title": "Kung Fu Panda 3",
+      "status": "watched",
+      "ratings": {},
+      "pickedBy": "Simone"
+    },
+    {
+      "pickedBy": "Mom",
+      "status": "watched",
+      "title": "Moana 2",
+      "date": "2024-12-30",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "date": "2023-12-21",
+      "pickedBy": "Family",
+      "title": "Elf"
+    },
+    {
+      "pickedBy": "Dad",
+      "date": "2024-10-25",
+      "title": "Halloween Special (Simpsons/Mickey/Lego)",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "date": "2024-02-02",
+      "status": "watched",
+      "pickedBy": "Dad",
+      "ratings": {},
+      "title": "Paddington"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Dad",
+      "title": "Minecraft",
+      "date": "2025-06-20",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "pickedBy": "Simone",
+      "title": "Now You See Me",
+      "ratings": {},
+      "date": "2026-01-30"
+    },
+    {
+      "ratings": {},
+      "title": "Back to the Future",
+      "pickedBy": "Jack",
+      "date": "2026-01-24",
+      "status": "watched"
+    },
+    {
+      "genres": [
+        "Thriller",
+        "Crime"
+      ],
+      "title": "Ocean's Twelve",
+      "trailerKey": "ATHwwFhB-UQ",
+      "pickedBy": "Dad",
+      "ratings": {},
+      "tmdbId": 163,
+      "summary": "Despite pulling off one of the biggest heists in Las Vegas history and splitting the $160 million take, each member of Danny Ocean's crew has retired to a separate corner of the globe to live a normal life.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/pE5anFf7nf6ah7V3VRezQ1KSovi.jpg",
+      "date": "2026-03-21",
+      "status": "wishlist"
+    },
+    {
+      "pickedBy": "Dad",
+      "title": "What About Bob?",
+      "status": "wishlist",
+      "date": "2026-03-21",
+      "genres": [
+        "Comedy"
+      ],
+      "trailerKey": "ptmP1lziJw4",
+      "summary": "Before going on vacation, self-involved psychiatrist Dr. Leo Marvin has the misfortune of taking on a new patient: Bob Wiley. An exemplar of neediness and a compendium of phobias, Bob follows Marvin to his family's country house.",
+      "tmdbId": 10276,
+      "poster_url": "https://image.tmdb.org/t/p/w500/pFCrGGGhV5xeAdvEysv6aSv8T13.jpg",
+      "ratings": {}
+    },
+    {
+      "date": "2024-01-19",
+      "title": "Leo",
+      "ratings": {},
+      "status": "watched",
+      "pickedBy": "Simone"
+    },
+    {
+      "date": "2023-11-17",
+      "status": "watched",
+      "ratings": {},
+      "title": "Night at the Museum",
+      "pickedBy": "Mom"
+    },
+    {
+      "title": "Sonic 3",
+      "status": "watched",
+      "pickedBy": "Dad",
+      "ratings": {},
+      "date": "2025-05-02"
+    },
+    {
+      "date": "2024-09-27",
+      "ratings": {},
+      "title": "Happy Feet",
+      "status": "watched",
+      "pickedBy": "Mom"
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "title": "Arthur the King",
+      "pickedBy": "Mom",
+      "date": "2024-08-30"
+    },
+    {
+      "title": "The Sea Beast",
+      "pickedBy": "Jack",
+      "ratings": {},
+      "status": "watched",
+      "date": "2024-10-11"
+    },
+    {
+      "status": "watched",
+      "title": "Kung Fu Panda 2",
+      "date": "2024-03-01",
+      "pickedBy": "Dad",
+      "ratings": {}
+    },
+    {
+      "status": "watched",
+      "pickedBy": "Simone",
+      "date": "2025-11-28",
+      "ratings": {},
+      "title": "Red One"
+    },
+    {
+      "status": "watched",
+      "date": "2025-10-24",
+      "ratings": {},
+      "title": "The Princess Bride",
+      "pickedBy": "Mom"
+    },
+    {
+      "title": "Jingle All The Way",
+      "ratings": {},
+      "date": "2024-11-27",
+      "pickedBy": "Mom",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "title": "Trolls Band Together",
+      "pickedBy": "Dad",
+      "date": "2024-03-29",
+      "ratings": {}
+    },
+    {
+      "pickedBy": "Family",
+      "title": "National Treasure 2",
+      "date": "2023-11-03",
+      "ratings": {},
+      "status": "watched"
+    },
+    {
+      "pickedBy": "Mom",
+      "status": "watched",
+      "ratings": {},
+      "title": "The Amazing Maurice",
+      "date": "2025-06-05"
+    },
+    {
+      "pickedBy": "Simone",
+      "date": "2023-12-08",
+      "ratings": {},
+      "title": "Noelle",
+      "status": "watched"
+    },
+    {
+      "pickedBy": "Jack",
+      "status": "watched",
+      "title": "Minions Shorts",
+      "ratings": {},
+      "date": "2024-05-17"
+    },
+    {
+      "title": "Migrations",
+      "ratings": {},
+      "pickedBy": "Jack",
+      "date": "2025-01-31",
+      "status": "watched"
+    },
+    {
+      "pickedBy": "Mom",
+      "title": "Rescued by Ruby",
+      "date": "2024-08-02",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "title": "Home Alone",
+      "date": "2023-12-15",
+      "pickedBy": "Family"
+    },
+    {
+      "pickedBy": "Family",
+      "status": "watched",
+      "title": "Spider-Man: Homecoming",
+      "ratings": {},
+      "date": "2023-10-27"
+    },
+    {
+      "trailerKey": "826SRt1CFbg",
+      "status": "wishlist",
+      "pickedBy": "Mom",
+      "poster_url": "https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg",
+      "summary": "George Hardy is a shepherd who reads detective novels to his beloved sheep every night, assuming they can't possibly understand. But when a mysterious incident disrupts peace on the farm, the sheep realize they must band together to solve it.",
+      "tmdbId": 1301421,
+      "date": "2026-06-26",
+      "ratings": {},
+      "title": "The Sheep Detectives",
+      "genres": [
+        "Comedy",
+        "Family",
+        "Mystery"
+      ]
+    },
+    {
+      "date": "2025-12-12",
+      "pickedBy": "Family",
+      "ratings": {},
+      "status": "watched",
+      "title": "Spamalot"
+    },
+    {
+      "pickedBy": "Jack",
+      "title": "Dogman",
+      "date": "2025-05-18",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "pickedBy": "Mom",
+      "trailerKey": "rPTMApBFfcI",
+      "summary": "Cinderella has faith her dreams of a better life will come true. With help from her loyal mice friends and a wave of her Fairy Godmother's wand, Cinderella's rags are magically turned into a glorious gown and off she goes to the Royal Ball.",
+      "title": "Cinderella",
+      "ratings": {},
+      "status": "wishlist",
+      "poster_url": "https://image.tmdb.org/t/p/w500/4nssBcQUBadCTBjrAkX46mVEKts.jpg",
+      "genres": [
+        "Family",
+        "Fantasy",
+        "Animation",
+        "Romance"
+      ],
+      "date": "2026-05-18",
+      "tmdbId": 11224
+    },
+    {
+      "title": "Nimona",
+      "pickedBy": "Simone",
+      "status": "watched",
+      "ratings": {},
+      "date": "2024-04-26"
+    },
+    {
+      "title": "Taylor Swift: The Eras Tour",
+      "ratings": {},
+      "pickedBy": "Family",
+      "status": "watched",
+      "date": "2023-11-24"
+    },
+    {
+      "ratings": {},
+      "date": "2026-01-03",
+      "status": "watched",
+      "pickedBy": "Family",
+      "title": "Zootopia 2"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Mom",
+      "status": "watched",
+      "title": "Inside Out",
+      "date": "2025-02-21"
+    },
+    {
+      "date": "2024-01-05",
+      "title": "Shang-Chi",
+      "pickedBy": "Family",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "title": "3 Men and a Baby",
+      "date": "2025-10-10",
+      "pickedBy": "Mom"
+    },
+    {
+      "pickedBy": "Family",
+      "title": "Taylor Swift: The Eras Tour",
+      "date": "2024-01-12",
+      "ratings": {},
+      "status": "watched"
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "title": "K-Pop: Demon Hunters",
+      "date": "2025-08-29",
+      "pickedBy": "Family"
+    },
+    {
+      "date": "2025-11-14",
+      "pickedBy": "Mom",
+      "ratings": {},
+      "status": "watched",
+      "title": "Miss Congeniality"
+    },
+    {
+      "date": "2026-01-02",
+      "ratings": {},
+      "status": "watched",
+      "pickedBy": "Mom",
+      "title": "The Nutty Professor"
+    },
+    {
+      "ratings": {},
+      "status": "watched",
+      "date": "2023-11-23",
+      "pickedBy": "Family",
+      "title": "Spider-Man 3"
+    },
+    {
+      "pickedBy": "Mom",
+      "title": "Newsies",
+      "ratings": {},
+      "date": "2025-05-30",
+      "status": "watched"
+    },
+    {
+      "date": "2026-01-16",
+      "status": "watched",
+      "ratings": {},
+      "pickedBy": "Jack",
+      "title": "Best in Show"
+    },
+    {
+      "status": "watched",
+      "title": "Family Switch",
+      "ratings": {},
+      "pickedBy": "Simone",
+      "date": "2024-07-13"
+    },
+    {
+      "pickedBy": "Mom",
+      "ratings": {},
+      "date": "2024-03-15",
+      "title": "The Lego Batman Movie",
+      "status": "watched"
+    },
+    {
+      "date": "2026-01-09",
+      "title": "The Parent Trap",
+      "ratings": {},
+      "status": "watched",
+      "pickedBy": "Dad"
+    },
+    {
+      "title": "Home Alone",
+      "pickedBy": "Family",
+      "ratings": {},
+      "status": "watched",
+      "date": "2025-12-24"
+    },
+    {
+      "pickedBy": "Simone",
+      "summary": "After his wife Katie lands a once-in-a-lifetime deal on Shark Tank that takes her on a prolonged business trip - lifelong breadwinner Nate Wilcox now has to fend for his family as a first-time stay-at-home dad.",
+      "trailerKey": "m76VzoDfQWQ",
+      "title": "The Breadwinner",
+      "date": "2026-03-14",
+      "status": "wishlist",
+      "poster_url": "https://image.tmdb.org/t/p/w500/4apG9Xk6HQvV48JKEjSUeiebju7.jpg",
+      "ratings": {},
+      "genres": [
+        "Comedy",
+        "Family"
+      ],
+      "tmdbId": 1440050
+    },
+    {
+      "title": "Wonka",
+      "status": "watched",
+      "ratings": {},
+      "pickedBy": "Family",
+      "date": "2024-01-12"
+    },
+    {
+      "pickedBy": "Mom",
+      "ratings": {},
+      "date": "2024-06-28",
+      "status": "watched",
+      "title": "Ultraman: Rising"
+    },
+    {
+      "ratings": {},
+      "title": "A Christmas Story",
+      "date": "2024-11-22",
+      "pickedBy": "Mom",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "date": "2025-07-18",
+      "ratings": {},
+      "title": "Father of the Bride",
+      "pickedBy": "Simone"
+    },
+    {
+      "pickedBy": "Family",
+      "title": "Inside Out 2",
+      "ratings": {},
+      "date": "2024-07-18",
+      "status": "watched"
+    },
+    {
+      "ratings": {},
+      "title": "Iron Man",
+      "date": "2025-03-07",
+      "pickedBy": "Jack",
+      "status": "watched"
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "date": "2025-12-26",
+      "title": "Elf",
+      "pickedBy": "Family"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Simone",
+      "title": "Jumanji (2017)",
+      "date": "2025-10-03",
+      "status": "watched"
+    }
+  ]
+}

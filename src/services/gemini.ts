@@ -1,8 +1,10 @@
+import { API_BASE } from './apiConfig';
+
 export const isGeminiConfigured = () => true; // Handled on backend
 
 export async function testGeminiConnection(): Promise<{ success: boolean; message: string }> {
   try {
-    const response = await fetch('/api/gemini/test');
+    const response = await fetch(`${API_BASE}/api/gemini/test`);
     if (response.ok) {
       const data = await response.json();
       return { success: true, message: data.message || 'Gemini is connected!' };
@@ -23,7 +25,7 @@ export interface Recommendation {
  * Get movie titles matching a vibe using Gemini. Throws on failure.
  */
 export async function getVibeSearchTerms(vibe: string, allowRatedR?: boolean): Promise<string[]> {
-  const response = await fetch('/api/gemini/vibe', {
+  const response = await fetch(`${API_BASE}/api/gemini/vibe`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ vibe, allowR: allowRatedR ?? false }),
@@ -51,7 +53,7 @@ export async function getFamilyRecommendations(
   profileNames: string[],
   allowRatedR?: boolean
 ): Promise<Recommendation[]> {
-  const response = await fetch('/api/gemini/recommend', {
+  const response = await fetch(`${API_BASE}/api/gemini/recommend`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ history, currentUser, profileNames, allowR: allowRatedR ?? false }),
@@ -74,7 +76,7 @@ export async function getFamilyRecommendations(
  * Get AI-generated Watch Party Pack ideas.
  */
 export async function getWatchPartyIdeas(title: string, genres?: string[], summary?: string): Promise<{ snack: string; activity: string; prompt: string }> {
-  const response = await fetch('/api/gemini/party', {
+  const response = await fetch(`${API_BASE}/api/gemini/party`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title, genres, summary }),
