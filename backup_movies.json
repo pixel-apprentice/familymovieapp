@@ -1,774 +1,1130 @@
 {
-  "exportedAt": "2026-09-18T18:24:36.510Z",
-  "totalMovies": 97,
+  "exportedAt": "2026-09-19T11:20:27.635Z",
+  "totalMovies": 100,
   "stats": {
-    "watched": 87,
+    "watched": 90,
     "wishlist": 10
   },
   "movies": [
     {
-      "status": "wishlist",
-      "date": "2026-03-21",
-      "tmdbId": 1363123,
-      "summary": "Now that Dan's assassin days are behind him, all he wants for Christmas is quality time with his kids. But when he learns his daughter has plans of her own, Dan decides to take the family on a European road trip.",
-      "title": "The Family Plan 2",
-      "poster_url": "https://image.tmdb.org/t/p/w500/semFxuYx6HcrkZzslgAkBqfJvZk.jpg",
+      "ratings": {
+        "Dad": 4.5,
+        "Jack": 5,
+        "Mom": 4,
+        "Simone": 3.5
+      },
+      "title": "Happy Gilmore",
+      "summary": "Failed hockey player-turned-golf whiz Happy Gilmore uses his unconventional approach on the PGA Tour to save his grandmother's house.",
+      "status": "watched",
       "genres": [
-        "Action",
         "Comedy"
       ],
-      "trailerKey": "dqolYtJGuf4",
-      "ratings": {},
-      "pickedBy": "Simone"
-    },
-    {
-      "date": "2024-04-10",
-      "pickedBy": "Family",
-      "status": "watched",
-      "ratings": {},
-      "title": "Kung Fu Panda 4"
-    },
-    {
-      "date": "2024-07-26",
-      "title": "Tooth Fairy",
-      "ratings": {},
-      "status": "watched",
-      "pickedBy": "Simone"
-    },
-    {
-      "title": "The School for Good and Evil",
-      "pickedBy": "Simone",
-      "date": "2024-05-24",
-      "status": "watched",
-      "ratings": {}
-    },
-    {
-      "pickedBy": "Jack",
-      "status": "watched",
-      "ratings": {},
-      "title": "That Christmas",
-      "date": "2024-12-06"
-    },
-    {
-      "status": "wishlist",
-      "trailerKey": "YM8zgY7sG_g",
-      "poster_url": "https://image.tmdb.org/t/p/w500/eWhCDJiwxvx3YXkAFRiHjimnF0j.jpg",
-      "date": "2026-03-21",
       "pickedBy": "Dad",
-      "summary": "When a young boy makes a wish at a carnival machine to be big, he wakes up the following morning to find he has grown into a 30-year-old man.",
-      "tmdbId": 2280,
-      "ratings": {},
-      "title": "Big",
+      "tmdbId": 9614,
+      "date": "2026-06-12",
+      "poster_url": "https://image.tmdb.org/t/p/w500/4RnCeRzvI1xk5tuNWjpDKzSnJDk.jpg"
+    },
+    {
+      "poster_url": "https://image.tmdb.org/t/p/w500/dMvYpKlpFukTivnlBhizGbkAe3vi.jpg",
+      "ratings": {
+        "Simone": 5,
+        "Dad": 4
+      },
       "genres": [
-        "Fantasy",
-        "Drama",
-        "Comedy"
-      ]
-    },
-    {
-      "title": "Bad Guys 2",
-      "pickedBy": "Jack",
-      "ratings": {},
+        "Crime",
+        "Comedy",
+        "Action"
+      ],
       "status": "watched",
-      "date": "2025-09-12"
-    },
-    {
-      "title": "Orion and the Dark",
-      "status": "watched",
-      "date": "2024-02-16",
+      "summary": "Debbie Ocean gathers an all-female crew of thieves to pull off the heist of the century at New York's annual Met Gala.",
+      "title": "Ocean's 8",
+      "tmdbId": 402900,
       "pickedBy": "Simone",
-      "ratings": {}
+      "date": "2026-05-08"
+    },
+    {
+      "title": "3 Men and a Baby",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/oYetboAljWR2N5A7MU3i63DvUtd.jpg",
+      "pickedBy": "Mom",
+      "releaseYear": "1987",
+      "status": "watched",
+      "summary": "Three bachelors find themselves forced to take care of a baby left by one of the guy's girlfriends.",
+      "date": "2025-10-10"
     },
     {
       "pickedBy": "Mom",
-      "title": "Babe",
-      "date": "2024-10-18",
-      "ratings": {},
-      "status": "watched"
+      "title": "A Christmas Story",
+      "date": "2024-11-22",
+      "poster_url": "https://image.tmdb.org/t/p/w500/34nSHYqmb7222tiqiuKqKJmZiQa.jpg",
+      "summary": "The comic mishaps and adventures of a young boy named Ralph, trying to convince his parents, teachers, and Santa that a Red Ryder B.B. gun really is the perfect Christmas gift for the 1940s.",
+      "status": "watched",
+      "releaseYear": "1983",
+      "ratings": {}
     },
     {
+      "date": "2025-07-26",
+      "pickedBy": "Mom",
+      "releaseYear": "1992",
+      "summary": "As America's stock of athletic young men is depleted during World War II, a professional all-female baseball league springs up in the Midwest, funded by publicity-hungry candy maker Walter Harvey. Competitive sisters Dottie Hinson and Kit Keller spar with each other, scout Ernie Capadino and grumpy has-been coach Jimmy Dugan on their way to fame.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/f9BtX6wYOwJUyfUr4vyeT3COz6m.jpg",
+      "ratings": {},
+      "status": "watched",
+      "title": "A League of Their Own"
+    },
+    {
+      "ratings": {},
+      "releaseYear": "2014",
       "date": "2025-05-23",
-      "status": "watched",
-      "ratings": {},
+      "summary": "Annie is a young, happy foster kid who's also tough enough to make her way on the streets of New York in 2014. Originally left by her parents as a baby with the promise that they'd be back for her someday, it's been a hard knock life ever since with her mean foster mom Miss Hannigan. But everything's about to change when the hard-nosed tycoon and New York mayoral candidate Will Stacks—advised by his brilliant VP and his shrewd and scheming campaign advisor—makes a thinly-veiled campaign move and takes her in. Stacks believes he's her guardian angel, but Annie's self-assured nature and bright, sun-will-come-out-tomorrow outlook on life just might mean it's the other way around.",
+      "title": "Annie (2014)",
       "pickedBy": "Simone",
-      "title": "Annie (2014)"
-    },
-    {
-      "ratings": {},
-      "title": "Guardians of the Galaxy",
-      "pickedBy": "Dad",
-      "date": "2025-02-28",
+      "poster_url": "https://image.tmdb.org/t/p/w500/aKAM9V0izx4VhsdyAdBvAB26UCZ.jpg",
       "status": "watched"
     },
     {
-      "title": "Klaus",
+      "summary": "Over the course of ten days and 435 miles, an unbreakable bond is forged between pro adventure racer Michael Light and a scrappy street dog companion dubbed Arthur. As the team is pushed to their outer limits of endurance in the race, Arthur redefines what victory, loyalty and friendship truly mean.",
+      "date": "2024-08-30",
+      "title": "Arthur the King",
+      "pickedBy": "Mom",
+      "status": "watched",
+      "ratings": {},
+      "releaseYear": "2024",
+      "poster_url": "https://image.tmdb.org/t/p/w500/zkKB3kOun5DKAkm61pHvLbrjxfa.jpg"
+    },
+    {
+      "title": "Babe",
+      "status": "watched",
+      "summary": "Babe is a little pig who doesn't quite know his place in the world. With a bunch of odd friends, like Ferdinand the duck who thinks he is a rooster and Fly the dog he calls mum, Babe realises that he has the makings to become the greatest sheep pig of all time, and Farmer Hoggett knows it. With the help of the sheep dogs, Babe learns that a pig can be anything that he wants to be.",
       "pickedBy": "Mom",
       "ratings": {},
-      "date": "2023-12-01",
-      "status": "watched"
+      "date": "2024-10-18",
+      "releaseYear": "1995",
+      "poster_url": "https://image.tmdb.org/t/p/w500/zKuQMtnbVTz9DsOnOJmlW71v4qH.jpg"
     },
     {
+      "ratings": {
+        "Mom": 4,
+        "Dad": 3,
+        "Simone": 3
+      },
+      "title": "Back to the Future",
+      "date": "2026-01-24",
       "status": "watched",
-      "pickedBy": "Simone",
-      "date": "2024-10-04",
-      "title": "The Princess Switch 3",
-      "ratings": {}
-    },
-    {
-      "date": "2024-08-09",
+      "releaseYear": "1985",
+      "summary": "Eighties teenager Marty McFly is accidentally sent back in time to 1955, inadvertently disrupting his parents' first meeting and attracting his mother's romantic interest. Marty must repair the damage to history by rekindling his parents' romance and - with the help of his eccentric inventor friend Doc Brown - return to 1985.",
       "pickedBy": "Jack",
-      "title": "Despicable Me",
-      "status": "watched",
-      "ratings": {}
+      "poster_url": "https://image.tmdb.org/t/p/w500/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg"
     },
     {
-      "ratings": {},
-      "genres": [
-        "Music",
-        "Drama"
-      ],
-      "title": "Michael",
-      "tmdbId": 936075,
-      "pickedBy": "Simone",
-      "summary": "The story of Michael Jackson, one of the most influential artists the world has ever known, and his life beyond the music. His journey from the discovery of his extraordinary talent as the lead of the Jackson Five, to the visionary artist whose creative ambition fueled a relentless pursuit to become the biggest entertainer in the world.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
-      "date": "2026-06-26",
-      "status": "wishlist"
-    },
-    {
-      "title": "Honey, I Shrunk the Kids",
-      "status": "watched",
-      "pickedBy": "Mom",
-      "date": "2024-01-26",
-      "ratings": {}
-    },
-    {
-      "ratings": {},
-      "status": "watched",
-      "title": "Guardians of the Galaxy Vol. 2",
-      "date": "2025-03-21",
-      "pickedBy": "Simone"
-    },
-    {
-      "ratings": {},
-      "status": "watched",
-      "title": "The Wild Robot",
-      "date": "2024-11-08",
-      "pickedBy": "Jack"
-    },
-    {
-      "title": "How to Train Your Dragon",
-      "status": "watched",
-      "pickedBy": "Family",
-      "date": "2025-06-14",
-      "ratings": {}
-    },
-    {
+      "pickedBy": "Jack",
+      "date": "2026-06-08",
       "title": "Back to the Future Part III",
-      "pickedBy": "Jack",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg",
+      "summary": "The final installment finds Marty digging the trusty DeLorean out of a mineshaft and looking for Doc in the Wild West of 1885. But when their time machine breaks down, the travelers are stranded in a land of spurs.",
+      "tmdbId": 196,
+      "trailerKey": "DTdBq1fQOBU",
       "status": "wishlist",
       "genres": [
         "Adventure",
         "Comedy",
         "Science Fiction"
-      ],
-      "trailerKey": "DTdBq1fQOBU",
-      "summary": "The final installment finds Marty digging the trusty DeLorean out of a mineshaft and looking for Doc in the Wild West of 1885. But when their time machine breaks down, the travelers are stranded in a land of spurs.",
-      "date": "2026-06-08",
-      "poster_url": "https://image.tmdb.org/t/p/w500/crzoVQnMzIrRfHtQw0tLBirNfVg.jpg",
-      "ratings": {},
-      "tmdbId": 196
-    },
-    {
-      "date": "2025-07-26",
-      "status": "watched",
-      "ratings": {},
-      "title": "A League of Their Own",
-      "pickedBy": "Mom"
-    },
-    {
-      "status": "watched",
-      "title": "Spider-Man: Far From Home",
-      "date": "2023-11-10",
-      "ratings": {},
-      "pickedBy": "Family"
-    },
-    {
-      "ratings": {},
-      "title": "Red One",
-      "pickedBy": "Simone",
-      "status": "watched",
-      "date": "2025-01-03"
-    },
-    {
-      "title": "Liar Liar",
-      "pickedBy": "Family",
-      "ratings": {},
-      "date": "2025-10-17",
-      "status": "watched"
-    },
-    {
-      "status": "watched",
-      "title": "Wall-E",
-      "ratings": {},
-      "pickedBy": "Simone",
-      "date": "2024-11-15"
-    },
-    {
-      "title": "Despicable Me 3",
-      "pickedBy": "Dad",
-      "status": "watched",
-      "date": "2024-09-06",
-      "ratings": {}
-    },
-    {
-      "pickedBy": "Dad",
-      "title": "Groundhog Day",
-      "date": "2025-11-22",
-      "ratings": {},
-      "status": "watched"
-    },
-    {
-      "pickedBy": "Mom",
-      "status": "watched",
-      "date": "2025-01-10",
-      "ratings": {},
-      "title": "Sister Act"
-    },
-    {
-      "date": "2026-06-26",
-      "tmdbId": 1084244,
-      "poster_url": "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
-      "trailerKey": "QftAW9TTmuQ",
-      "genres": [
-        "Animation",
-        "Family",
-        "Comedy",
-        "Adventure"
-      ],
-      "status": "wishlist",
-      "ratings": {},
-      "title": "Toy Story 5",
-      "summary": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs are made exponentially harder as they have to go head-to-head with all-new electronics for play time.",
-      "pickedBy": "Jack"
-    },
-    {
-      "pickedBy": "Dad",
-      "status": "watched",
-      "title": "Wallace & Gromit: Vengeance Most Fowl",
-      "ratings": {},
-      "date": "2025-01-24"
-    },
-    {
-      "ratings": {},
-      "pickedBy": "Simone",
-      "title": "Wonka",
-      "date": "2025-11-08",
-      "status": "watched"
-    },
-    {
-      "status": "watched",
-      "ratings": {},
-      "title": "Elf",
-      "pickedBy": "Mom",
-      "date": "2024-12-21"
-    },
-    {
-      "date": "2023-10-06",
-      "pickedBy": "Family",
-      "status": "watched",
-      "title": "The Wizard of Oz",
-      "ratings": {}
-    },
-    {
-      "title": "The Adam Project",
-      "pickedBy": "Simone",
-      "ratings": {},
-      "status": "watched",
-      "date": "2025-02-07"
-    },
-    {
-      "status": "watched",
-      "ratings": {},
-      "title": "Lilo and Stitch",
-      "pickedBy": "Mom",
-      "date": "2025-04-25"
-    },
-    {
-      "title": "Despicable Me 2",
-      "ratings": {},
-      "status": "watched",
-      "date": "2024-08-16",
-      "pickedBy": "Simone"
-    },
-    {
-      "date": "2024-09-13",
-      "title": "IF",
-      "pickedBy": "Simone",
-      "status": "watched",
-      "ratings": {}
-    },
-    {
-      "ratings": {},
-      "date": "2024-02-23",
-      "status": "watched",
-      "title": "Kung Fu Panda",
-      "pickedBy": "Mom"
-    },
-    {
-      "date": "2024-03-08",
-      "title": "Kung Fu Panda 3",
-      "status": "watched",
-      "ratings": {},
-      "pickedBy": "Simone"
-    },
-    {
-      "pickedBy": "Mom",
-      "status": "watched",
-      "title": "Moana 2",
-      "date": "2024-12-30",
-      "ratings": {}
-    },
-    {
-      "ratings": {},
-      "status": "watched",
-      "date": "2023-12-21",
-      "pickedBy": "Family",
-      "title": "Elf"
-    },
-    {
-      "pickedBy": "Dad",
-      "date": "2024-10-25",
-      "title": "Halloween Special (Simpsons/Mickey/Lego)",
-      "status": "watched",
-      "ratings": {}
-    },
-    {
-      "date": "2024-02-02",
-      "status": "watched",
-      "pickedBy": "Dad",
-      "ratings": {},
-      "title": "Paddington"
-    },
-    {
-      "ratings": {},
-      "pickedBy": "Dad",
-      "title": "Minecraft",
-      "date": "2025-06-20",
-      "status": "watched"
-    },
-    {
-      "status": "watched",
-      "pickedBy": "Simone",
-      "title": "Now You See Me",
-      "ratings": {},
-      "date": "2026-01-30"
-    },
-    {
-      "ratings": {},
-      "title": "Back to the Future",
-      "pickedBy": "Jack",
-      "date": "2026-01-24",
-      "status": "watched"
-    },
-    {
-      "genres": [
-        "Thriller",
-        "Crime"
-      ],
-      "title": "Ocean's Twelve",
-      "trailerKey": "ATHwwFhB-UQ",
-      "pickedBy": "Dad",
-      "ratings": {},
-      "tmdbId": 163,
-      "summary": "Despite pulling off one of the biggest heists in Las Vegas history and splitting the $160 million take, each member of Danny Ocean's crew has retired to a separate corner of the globe to live a normal life.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/pE5anFf7nf6ah7V3VRezQ1KSovi.jpg",
-      "date": "2026-03-21",
-      "status": "wishlist"
-    },
-    {
-      "pickedBy": "Dad",
-      "title": "What About Bob?",
-      "status": "wishlist",
-      "date": "2026-03-21",
-      "genres": [
-        "Comedy"
-      ],
-      "trailerKey": "ptmP1lziJw4",
-      "summary": "Before going on vacation, self-involved psychiatrist Dr. Leo Marvin has the misfortune of taking on a new patient: Bob Wiley. An exemplar of neediness and a compendium of phobias, Bob follows Marvin to his family's country house.",
-      "tmdbId": 10276,
-      "poster_url": "https://image.tmdb.org/t/p/w500/pFCrGGGhV5xeAdvEysv6aSv8T13.jpg",
-      "ratings": {}
-    },
-    {
-      "date": "2024-01-19",
-      "title": "Leo",
-      "ratings": {},
-      "status": "watched",
-      "pickedBy": "Simone"
-    },
-    {
-      "date": "2023-11-17",
-      "status": "watched",
-      "ratings": {},
-      "title": "Night at the Museum",
-      "pickedBy": "Mom"
-    },
-    {
-      "title": "Sonic 3",
-      "status": "watched",
-      "pickedBy": "Dad",
-      "ratings": {},
-      "date": "2025-05-02"
-    },
-    {
-      "date": "2024-09-27",
-      "ratings": {},
-      "title": "Happy Feet",
-      "status": "watched",
-      "pickedBy": "Mom"
-    },
-    {
-      "status": "watched",
-      "ratings": {},
-      "title": "Arthur the King",
-      "pickedBy": "Mom",
-      "date": "2024-08-30"
-    },
-    {
-      "title": "The Sea Beast",
-      "pickedBy": "Jack",
-      "ratings": {},
-      "status": "watched",
-      "date": "2024-10-11"
-    },
-    {
-      "status": "watched",
-      "title": "Kung Fu Panda 2",
-      "date": "2024-03-01",
-      "pickedBy": "Dad",
-      "ratings": {}
-    },
-    {
-      "status": "watched",
-      "pickedBy": "Simone",
-      "date": "2025-11-28",
-      "ratings": {},
-      "title": "Red One"
-    },
-    {
-      "status": "watched",
-      "date": "2025-10-24",
-      "ratings": {},
-      "title": "The Princess Bride",
-      "pickedBy": "Mom"
-    },
-    {
-      "title": "Jingle All The Way",
-      "ratings": {},
-      "date": "2024-11-27",
-      "pickedBy": "Mom",
-      "status": "watched"
-    },
-    {
-      "status": "watched",
-      "title": "Trolls Band Together",
-      "pickedBy": "Dad",
-      "date": "2024-03-29",
-      "ratings": {}
-    },
-    {
-      "pickedBy": "Family",
-      "title": "National Treasure 2",
-      "date": "2023-11-03",
-      "ratings": {},
-      "status": "watched"
-    },
-    {
-      "pickedBy": "Mom",
-      "status": "watched",
-      "ratings": {},
-      "title": "The Amazing Maurice",
-      "date": "2025-06-05"
-    },
-    {
-      "pickedBy": "Simone",
-      "date": "2023-12-08",
-      "ratings": {},
-      "title": "Noelle",
-      "status": "watched"
-    },
-    {
-      "pickedBy": "Jack",
-      "status": "watched",
-      "title": "Minions Shorts",
-      "ratings": {},
-      "date": "2024-05-17"
-    },
-    {
-      "title": "Migrations",
-      "ratings": {},
-      "pickedBy": "Jack",
-      "date": "2025-01-31",
-      "status": "watched"
-    },
-    {
-      "pickedBy": "Mom",
-      "title": "Rescued by Ruby",
-      "date": "2024-08-02",
-      "status": "watched",
-      "ratings": {}
-    },
-    {
-      "ratings": {},
-      "status": "watched",
-      "title": "Home Alone",
-      "date": "2023-12-15",
-      "pickedBy": "Family"
-    },
-    {
-      "pickedBy": "Family",
-      "status": "watched",
-      "title": "Spider-Man: Homecoming",
-      "ratings": {},
-      "date": "2023-10-27"
-    },
-    {
-      "trailerKey": "826SRt1CFbg",
-      "status": "wishlist",
-      "pickedBy": "Mom",
-      "poster_url": "https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg",
-      "summary": "George Hardy is a shepherd who reads detective novels to his beloved sheep every night, assuming they can't possibly understand. But when a mysterious incident disrupts peace on the farm, the sheep realize they must band together to solve it.",
-      "tmdbId": 1301421,
-      "date": "2026-06-26",
-      "ratings": {},
-      "title": "The Sheep Detectives",
-      "genres": [
-        "Comedy",
-        "Family",
-        "Mystery"
       ]
     },
     {
-      "date": "2025-12-12",
-      "pickedBy": "Family",
-      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/26oSPnq0ct59l07QOXZKyzsiRtN.jpg",
+      "title": "Bad Guys 2",
       "status": "watched",
-      "title": "Spamalot"
+      "summary": "The now-reformed Bad Guys are trying (very, very hard) to be good, but instead find themselves hijacked into a high-stakes, globe-trotting heist, masterminded by a new team of criminals they never saw coming: The Bad Girls.",
+      "pickedBy": "Jack",
+      "releaseYear": "2025",
+      "ratings": {},
+      "date": "2025-09-12"
     },
     {
+      "ratings": {
+        "Dad": 3
+      },
       "pickedBy": "Jack",
-      "title": "Dogman",
-      "date": "2025-05-18",
       "status": "watched",
-      "ratings": {}
+      "date": "2026-01-16",
+      "summary": "The tension is palpable, the excitement is mounting and the heady scent of competition is in the air as hundreds of eager contestants from across America prepare to take part in what is undoubtedly one of the greatest events of their lives -- the Mayflower Dog Show. The canine contestants and their owners are as wondrously diverse as the great country that has bred them.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/qkYBCMN26SxkQww4gLxUXQm5vr4.jpg",
+      "releaseYear": "2000",
+      "title": "Best in Show"
+    },
+    {
+      "title": "Big",
+      "pickedBy": "Dad",
+      "trailerKey": "YM8zgY7sG_g",
+      "ratings": {},
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Comedy"
+      ],
+      "status": "wishlist",
+      "tmdbId": 2280,
+      "poster_url": "https://image.tmdb.org/t/p/w500/eWhCDJiwxvx3YXkAFRiHjimnF0j.jpg",
+      "date": "2026-03-21",
+      "summary": "When a young boy makes a wish at a carnival machine to be big, he wakes up the following morning to find he has grown into a 30-year-old man."
     },
     {
       "pickedBy": "Mom",
-      "trailerKey": "rPTMApBFfcI",
-      "summary": "Cinderella has faith her dreams of a better life will come true. With help from her loyal mice friends and a wave of her Fairy Godmother's wand, Cinderella's rags are magically turned into a glorious gown and off she goes to the Royal Ball.",
       "title": "Cinderella",
       "ratings": {},
       "status": "wishlist",
-      "poster_url": "https://image.tmdb.org/t/p/w500/4nssBcQUBadCTBjrAkX46mVEKts.jpg",
       "genres": [
         "Family",
         "Fantasy",
         "Animation",
         "Romance"
       ],
+      "tmdbId": 11224,
+      "trailerKey": "rPTMApBFfcI",
       "date": "2026-05-18",
-      "tmdbId": 11224
+      "poster_url": "https://image.tmdb.org/t/p/w500/4nssBcQUBadCTBjrAkX46mVEKts.jpg",
+      "summary": "Cinderella has faith her dreams of a better life will come true. With help from her loyal mice friends and a wave of her Fairy Godmother's wand, Cinderella's rags are magically turned into a glorious gown and off she goes to the Royal Ball."
     },
     {
-      "title": "Nimona",
+      "summary": "Determined to prove he's the world's greatest supervillain, Gru hatches an audacious plan to steal the Moon. To pull it off, he adopts three orphaned girls—Margo, Edith, and Agnes—intending to use them as pawns in his scheme. But the unexpected bond they form forces him to question the criminal life he's always known.",
+      "releaseYear": "2010",
+      "title": "Despicable Me",
+      "ratings": {},
+      "pickedBy": "Jack",
+      "poster_url": "https://image.tmdb.org/t/p/w500/b1BT309QWjtFUlJPLmXmrcHOWEL.jpg",
+      "status": "watched",
+      "date": "2024-08-09"
+    },
+    {
+      "date": "2024-08-16",
       "pickedBy": "Simone",
-      "status": "watched",
+      "releaseYear": "2013",
+      "title": "Despicable Me 2",
       "ratings": {},
-      "date": "2024-04-26"
+      "poster_url": "https://image.tmdb.org/t/p/w500/5Fh4NdoEnCjCK9wLjdJ9DJNFl2b.jpg",
+      "status": "watched",
+      "summary": "Gru is recruited by the Anti-Villain League to help deal with a powerful new super criminal."
     },
     {
-      "title": "Taylor Swift: The Eras Tour",
-      "ratings": {},
-      "pickedBy": "Family",
+      "ratings": {
+        "Dad": 4.5,
+        "Jack": 5,
+        "Mom": 4
+      },
+      "date": "2024-09-06",
+      "pickedBy": "Dad",
       "status": "watched",
-      "date": "2023-11-24"
+      "summary": "Gru and his wife Lucy must stop former '80s child star Balthazar Bratt from achieving world domination.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/e72KCMHNkbZ6USRJmABeqwmaJ5n.jpg",
+      "releaseYear": "2017",
+      "title": "Despicable Me 3"
     },
     {
-      "ratings": {},
-      "date": "2026-01-03",
+      "title": "Dogman",
+      "poster_url": "https://image.tmdb.org/t/p/w500/5RuUD7J4vO0El7TRL9guZIik0I0.jpg",
       "status": "watched",
-      "pickedBy": "Family",
-      "title": "Zootopia 2"
-    },
-    {
-      "ratings": {},
-      "pickedBy": "Mom",
-      "status": "watched",
-      "title": "Inside Out",
-      "date": "2025-02-21"
-    },
-    {
-      "date": "2024-01-05",
-      "title": "Shang-Chi",
-      "pickedBy": "Family",
-      "status": "watched",
+      "pickedBy": "Jack",
+      "summary": "A boy, bruised by life, finds his salvation through the love of his dogs.",
+      "date": "2025-05-18",
+      "releaseYear": "2023",
       "ratings": {}
     },
     {
-      "ratings": {},
+      "date": "2023-12-21",
       "status": "watched",
-      "title": "3 Men and a Baby",
-      "date": "2025-10-10",
-      "pickedBy": "Mom"
+      "summary": "When young Buddy falls into Santa's gift sack on Christmas Eve, he's transported back to the North Pole and raised as a toy-making elf by Santa's helpers. But as he grows into adulthood, he can't shake the nagging feeling that he doesn't belong. Buddy vows to visit Manhattan and find his real dad, a workaholic.",
+      "title": "Elf",
+      "poster_url": "https://image.tmdb.org/t/p/w500/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
+      "ratings": {},
+      "releaseYear": "2003",
+      "pickedBy": "Family"
     },
     {
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/oOleziEempUPu96jkGs0Pj6tKxj.jpg",
+      "status": "watched",
+      "summary": "When young Buddy falls into Santa's gift sack on Christmas Eve, he's transported back to the North Pole and raised as a toy-making elf by Santa's helpers. But as he grows into adulthood, he can't shake the nagging feeling that he doesn't belong. Buddy vows to visit Manhattan and find his real dad, a workaholic.",
+      "title": "Elf",
+      "releaseYear": "2003",
+      "pickedBy": "Mom",
+      "date": "2024-12-21"
+    },
+    {
+      "ratings": {
+        "Jack": 5,
+        "Dad": 5
+      },
       "pickedBy": "Family",
-      "title": "Taylor Swift: The Eras Tour",
-      "date": "2024-01-12",
+      "status": "watched",
+      "releaseYear": "2003",
+      "summary": "When young Buddy falls into Santa's gift sack on Christmas Eve, he's transported back to the North Pole and raised as a toy-making elf by Santa's helpers. But as he grows into adulthood, he can't shake the nagging feeling that he doesn't belong. Buddy vows to visit Manhattan and find his real dad, a workaholic.",
+      "title": "Elf",
+      "date": "2025-12-26",
+      "poster_url": "https://image.tmdb.org/t/p/w500/oOleziEempUPu96jkGs0Pj6tKxj.jpg"
+    },
+    {
+      "releaseYear": "2023",
+      "date": "2024-07-13",
+      "title": "Family Switch",
+      "pickedBy": "Simone",
+      "summary": "When the Walker family members switch bodies with each other during a rare planetary alignment, their hilarious journey to find their way back to normal will bring them closer together than they ever thought possible.",
+      "status": "watched",
+      "poster_url": "https://image.tmdb.org/t/p/w500/g8Gwitm4CtZBSYhLeSY4Z3Xwwcg.jpg",
+      "ratings": {}
+    },
+    {
+      "summary": "George Banks is an ordinary, middle-class man whose 22 year-old daughter Annie has decided to marry a man from an upper-class family, but George can't think of what life would be like without his daughter. His wife tries to make him happy for Annie, but when the wedding takes place at their home and a foreign wedding planner takes over the ceremony, he becomes slightly insane.",
+      "date": "2025-07-18",
+      "status": "watched",
+      "pickedBy": "Simone",
+      "title": "Father of the Bride",
+      "releaseYear": "1991",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/bU7HzJbJpY5OiLdqWhKSqGPtYii.jpg"
+    },
+    {
+      "releaseYear": "1993",
+      "ratings": {},
+      "title": "Groundhog Day",
+      "status": "watched",
+      "date": "2025-11-22",
+      "pickedBy": "Dad",
+      "summary": "A cynical TV weatherman, along with his idealistic producer and his sardonic cameraman, is sent to report on Groundhog Day in the small town of Punxsutawney, where he finds himself repeating the same day over and over.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/gCgt1WARPZaXnq523ySQEUKinCs.jpg"
+    },
+    {
+      "releaseYear": "2014",
+      "summary": "Light years from Earth, 26 years after being abducted, Peter Quill finds himself the prime target of a manhunt after discovering an orb wanted by Ronan the Accuser.",
+      "pickedBy": "Dad",
+      "date": "2025-02-28",
+      "title": "Guardians of the Galaxy",
+      "poster_url": "https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
       "ratings": {},
       "status": "watched"
+    },
+    {
+      "summary": "The Guardians must fight to keep their newfound family together as they unravel the mysteries of Peter Quill's true parentage.",
+      "title": "Guardians of the Galaxy Vol. 2",
+      "status": "watched",
+      "releaseYear": "2017",
+      "pickedBy": "Simone",
+      "date": "2025-03-21",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg"
+    },
+    {
+      "pickedBy": "Dad",
+      "title": "Halloween Special (Simpsons/Mickey/Lego)",
+      "ratings": {},
+      "date": "2024-10-25",
+      "status": "watched"
+    },
+    {
+      "date": "2024-09-27",
+      "ratings": {},
+      "pickedBy": "Mom",
+      "status": "watched",
+      "poster_url": "https://image.tmdb.org/t/p/w500/zP4CK9O70P8GDilfTkPm4lrmaks.jpg",
+      "summary": "Into the world of the Emperor Penguins, who find their soul mates through song, a penguin is born who cannot sing. But he can tap dance something fierce!",
+      "releaseYear": "2006",
+      "title": "Happy Feet"
+    },
+    {
+      "date": "2023-12-15",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fP3VvqUjEBjawxZHL4sYCq2ZdJD.jpg",
+      "releaseYear": "2021",
+      "title": "Home Alone",
+      "summary": "After being left at home by himself for the holidays, 10-year-old Max Mercer must work to defend his home from a married couple who tries to steal back a valuable heirloom.",
+      "status": "watched",
+      "pickedBy": "Family",
+      "ratings": {}
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "releaseYear": "2021",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fP3VvqUjEBjawxZHL4sYCq2ZdJD.jpg",
+      "date": "2025-12-24",
+      "title": "Home Alone",
+      "pickedBy": "Family",
+      "summary": "After being left at home by himself for the holidays, 10-year-old Max Mercer must work to defend his home from a married couple who tries to steal back a valuable heirloom."
+    },
+    {
+      "pickedBy": "Mom",
+      "poster_url": "https://image.tmdb.org/t/p/w500/omQOzahi2NIeiYznNxHFDvNbvo6.jpg",
+      "title": "Honey, I Shrunk the Kids",
+      "releaseYear": "1989",
+      "date": "2024-01-26",
+      "ratings": {},
+      "status": "watched",
+      "summary": "The scientist father of a teenage girl and boy accidentally shrinks his and two other neighborhood teens to the size of insects. Now the teens must fight diminutive dangers as the father searches for them."
+    },
+    {
+      "title": "How to Train Your Dragon",
+      "status": "watched",
+      "ratings": {},
+      "releaseYear": "2025",
+      "pickedBy": "Family",
+      "summary": "On the rugged isle of Berk, where Vikings and dragons have been bitter enemies for generations, Hiccup stands apart, defying centuries of tradition when he befriends Toothless, a feared Night Fury dragon. Their unlikely bond reveals the true nature of dragons, challenging the very foundations of Viking society.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg",
+      "date": "2025-06-14"
+    },
+    {
+      "date": "2024-09-13",
+      "summary": "After discovering she can see everyone's imaginary friends, a girl embarks on a magical adventure to reconnect forgotten imaginary friends with their kids.",
+      "releaseYear": "2024",
+      "poster_url": "https://image.tmdb.org/t/p/w500/xbKFv4KF3sVYuWKllLlwWDmuZP7.jpg",
+      "status": "watched",
+      "ratings": {},
+      "title": "IF",
+      "pickedBy": "Simone"
+    },
+    {
+      "summary": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home.",
+      "status": "watched",
+      "date": "2025-02-21",
+      "pickedBy": "Mom",
+      "releaseYear": "2015",
+      "ratings": {},
+      "title": "Inside Out",
+      "poster_url": "https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg"
+    },
+    {
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+      "status": "watched",
+      "summary": "Teenager Riley's mind headquarters is undergoing a sudden demolition to make room for something entirely unexpected: new Emotions! Joy, Sadness, Anger, Fear and Disgust, who’ve long been running a successful operation by all accounts, aren’t sure how to feel when Anxiety shows up. And it looks like she’s not alone.",
+      "title": "Inside Out 2",
+      "releaseYear": "2024",
+      "pickedBy": "Family",
+      "date": "2024-07-18"
+    },
+    {
+      "status": "watched",
+      "summary": "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil.",
+      "title": "Iron Man",
+      "releaseYear": "2008",
+      "date": "2025-03-07",
+      "poster_url": "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+      "ratings": {},
+      "pickedBy": "Jack"
+    },
+    {
+      "status": "watched",
+      "date": "2024-11-27",
+      "ratings": {},
+      "pickedBy": "Mom",
+      "releaseYear": "1996",
+      "title": "Jingle All The Way",
+      "summary": "Howard Langston, a salesman for a mattress company, is constantly kept busy at his job, disappointing his son. After he misses his son's karate exposition, Howard vows to make it up to him by buying an action figure of his son's favorite television hero for Christmas. Unfortunately for Howard, it is Christmas Eve, and every store is sold out of Turbo Man. Now, Howard must travel all over town and compete with everybody else to find a Turbo Man action figure.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/lHLOUt0ZIQLC5asHdIQBoTUvaEp.jpg"
+    },
+    {
+      "status": "watched",
+      "ratings": {},
+      "title": "Jumanji (2017)",
+      "date": "2025-10-03",
+      "pickedBy": "Simone"
     },
     {
       "ratings": {},
       "status": "watched",
       "title": "K-Pop: Demon Hunters",
+      "summary": "The second installment in the franchise. Plot TBA.",
+      "pickedBy": "Family",
       "date": "2025-08-29",
-      "pickedBy": "Family"
+      "poster_url": "https://image.tmdb.org/t/p/w500/qboZpSdzlOcMX3bho4xZMpueDWB.jpg"
     },
     {
-      "date": "2025-11-14",
+      "date": "2023-12-01",
+      "ratings": {},
+      "releaseYear": "2019",
       "pickedBy": "Mom",
+      "summary": "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it.",
+      "status": "watched",
+      "title": "Klaus",
+      "poster_url": "https://image.tmdb.org/t/p/w500/q125RHUDgR4gjwh1QkfYuJLYkL.jpg"
+    },
+    {
+      "ratings": {},
+      "releaseYear": "2008",
+      "status": "watched",
+      "title": "Kung Fu Panda",
+      "summary": "Chosen by prophecy but doubted by all, Po is an unlikely choice for the mystical title of the Dragon Warrior—a clumsy panda thrust into the world of kung fu as a deadly enemy threatens the Valley of Peace. Under reluctant guidance by Master Shifu and the Furious Five, Po must embrace who he is to unlock the power that no scroll can teach.",
+      "pickedBy": "Mom",
+      "date": "2024-02-23",
+      "poster_url": "https://image.tmdb.org/t/p/w500/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg"
+    },
+    {
+      "poster_url": "https://image.tmdb.org/t/p/w500/mtqqD00vB4PGRt20gWtGqFhrkd0.jpg",
+      "summary": "Po is finally living the dream as the Dragon Warrior—until a shadow from his past comes roaring back. When the ruthless peacock Lord Shen unleashes a devastating new weapon used to wipe out kung fu masters across the land, Po and the Furious Five race across China to put an end to his plans. But if Po is to have any hope of stopping him, he must first confront the truth of his origins—and find inner peace before his past tears him apart.",
+      "releaseYear": "2011",
+      "title": "Kung Fu Panda 2",
+      "pickedBy": "Dad",
+      "ratings": {},
+      "date": "2024-03-01",
+      "status": "watched"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Simone",
+      "title": "Kung Fu Panda 3",
+      "summary": "While Po and his father are visiting a secret panda village, an evil spirit threatens all of China, forcing Po to form a ragtag army to fight back.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/oajNi4Su39WAByHI6EONu8G8HYn.jpg",
+      "date": "2024-03-08",
+      "releaseYear": "2016",
+      "status": "watched"
+    },
+    {
+      "date": "2024-04-10",
+      "summary": "Po is gearing up to become the spiritual leader of his Valley of Peace, but also needs someone to take his place as Dragon Warrior. As such, he will train a new kung fu practitioner for the spot and will encounter a villain called the Chameleon who conjures villains from the past.",
+      "releaseYear": "2024",
+      "pickedBy": "Family",
       "ratings": {},
       "status": "watched",
+      "poster_url": "https://image.tmdb.org/t/p/w500/kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg",
+      "title": "Kung Fu Panda 4"
+    },
+    {
+      "date": "2024-01-19",
+      "pickedBy": "Simone",
+      "poster_url": "https://image.tmdb.org/t/p/w500/gSOVog7ydsaF1YpgAqBqnKYFGY.jpg",
+      "ratings": {},
+      "releaseYear": "2023",
+      "status": "watched",
+      "summary": "Jaded 74-year-old reptile Leo has been stuck in the same Florida classroom for decades with his terrarium-mate turtle. When he learns he only has one year left to live, he plans to escape to experience life on the outside but instead gets caught up in the problems of his anxious students — including an impossibly mean substitute teacher.",
+      "title": "Leo"
+    },
+    {
+      "pickedBy": "Family",
+      "title": "Liar Liar",
+      "ratings": {
+        "Simone": 3,
+        "Jack": 2,
+        "Mom": 2,
+        "Dad": 3
+      },
+      "poster_url": "https://image.tmdb.org/t/p/w500/p1habYSdC7oD3WygQ5lynU5G5rV.jpg",
+      "status": "watched",
+      "date": "2025-10-17",
+      "releaseYear": "1997",
+      "summary": "Forced by his son's birthday wish, fast-talking attorney and habitual liar Fletcher Reede must tell the truth for the next 24 hours."
+    },
+    {
+      "ratings": {},
+      "date": "2025-04-25",
+      "poster_url": "https://image.tmdb.org/t/p/w500/4AtxkITOlRUQaiVa3rS1OZvZLkA.jpg",
+      "status": "watched",
+      "releaseYear": "2028",
+      "summary": "The second instalment in the live-action adaptation franchise, now with Angel. Plot TBA.",
+      "pickedBy": "Mom",
+      "title": "Lilo and Stitch"
+    },
+    {
+      "title": "Michael",
+      "pickedBy": "Simone",
+      "ratings": {},
+      "summary": "The story of Michael Jackson, one of the most influential artists the world has ever known, and his life beyond the music. His journey from the discovery of his extraordinary talent as the lead of the Jackson Five, to the visionary artist whose creative ambition fueled a relentless pursuit to become the biggest entertainer in the world.",
+      "status": "wishlist",
+      "genres": [
+        "Music",
+        "Drama"
+      ],
+      "poster_url": "https://image.tmdb.org/t/p/w500/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
+      "tmdbId": 936075,
+      "date": "2026-06-26"
+    },
+    {
+      "pickedBy": "Jack",
+      "title": "Migrations",
+      "ratings": {},
+      "releaseYear": "1989",
+      "date": "2025-01-31",
+      "status": "watched",
+      "summary": "Based on the famous novel of Milos Crnjanski, the story follows Serbian migrations from the Austro-Hungarian Empire during the XVIII century.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/q6W8IS28KZFkZb70YjH6KB2CfV0.jpg"
+    },
+    {
+      "date": "2025-06-20",
+      "pickedBy": "Dad",
+      "summary": "Four misfits find themselves struggling with ordinary problems when they are suddenly pulled through a mysterious portal into the Overworld: a bizarre, cubic wonderland that thrives on imagination. To get back home, they'll have to master this world while embarking on a magical quest with an unexpected, expert crafter, Steve.",
+      "releaseYear": "2025",
+      "poster_url": "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg",
+      "status": "watched",
+      "ratings": {},
+      "title": "Minecraft"
+    },
+    {
+      "pickedBy": "Jack",
+      "summary": "The Minions fight over a delicious banana... but is that all they want?!",
+      "date": "2024-05-17",
+      "title": "Minions Shorts",
+      "status": "watched",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/AnmIMKAQjXLjD2DI0ba4D9DpkHv.jpg",
+      "releaseYear": "2010"
+    },
+    {
+      "releaseYear": "2000",
+      "date": "2025-11-14",
+      "summary": "When the local FBI office receives a letter from a terrorist known only as 'The Citizen', it's quickly determined that he's planning his next act at the Miss America beauty pageant. Because tough-as-nails Gracie Hart is the only female agent at the office, she's chosen to go undercover as the contestant from New Jersey.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/pat3vKaRlB70he4ghwTMydR4TvP.jpg",
+      "status": "watched",
+      "pickedBy": "Mom",
+      "ratings": {
+        "Simone": 4,
+        "Dad": 4.5
+      },
       "title": "Miss Congeniality"
     },
     {
-      "date": "2026-01-02",
       "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/aLVkiINlIeCkcZIzb7XHzPYgO6L.jpg",
       "status": "watched",
+      "title": "Moana 2",
+      "summary": "After receiving an unexpected call from her wayfinding ancestors, Moana journeys alongside Maui and a new crew to the far seas of Oceania and into dangerous, long-lost waters for an adventure unlike anything she's ever faced.",
+      "releaseYear": "2024",
       "pickedBy": "Mom",
-      "title": "The Nutty Professor"
+      "date": "2024-12-30"
     },
     {
+      "poster_url": "https://image.tmdb.org/t/p/w500/xxoIBbvmTj1ZttzV439jAvoovTw.jpg",
       "ratings": {},
       "status": "watched",
-      "date": "2023-11-23",
-      "pickedBy": "Family",
-      "title": "Spider-Man 3"
+      "releaseYear": "2007",
+      "date": "2023-11-03",
+      "summary": "Benjamin Franklin Gates and Abigail Chase re-team with Riley Poole and, now armed with a stack of long-lost pages from John Wilkes Booth's diary, Ben must follow a clue left there to prove his ancestor's innocence in the assassination of Abraham Lincoln.",
+      "title": "National Treasure 2",
+      "pickedBy": "Family"
     },
     {
-      "pickedBy": "Mom",
       "title": "Newsies",
+      "status": "watched",
+      "summary": "A week in the life of the exploited, child newspaper sellers in turn-of-the-century New York. When their publisher, Joseph Pulitzer, tries to squeeze a little more profit out of their labours, they organize a strike, only to be confronted with the Pulitzer's hard-ball tactics.",
+      "pickedBy": "Mom",
+      "releaseYear": "1992",
       "ratings": {},
       "date": "2025-05-30",
-      "status": "watched"
-    },
-    {
-      "date": "2026-01-16",
-      "status": "watched",
-      "ratings": {},
-      "pickedBy": "Jack",
-      "title": "Best in Show"
-    },
-    {
-      "status": "watched",
-      "title": "Family Switch",
-      "ratings": {},
-      "pickedBy": "Simone",
-      "date": "2024-07-13"
+      "poster_url": "https://image.tmdb.org/t/p/w500/8ykmCMHzkRSuJucPYeqGA2ampbp.jpg"
     },
     {
       "pickedBy": "Mom",
       "ratings": {},
-      "date": "2024-03-15",
-      "title": "The Lego Batman Movie",
-      "status": "watched"
-    },
-    {
-      "date": "2026-01-09",
-      "title": "The Parent Trap",
-      "ratings": {},
+      "title": "Night at the Museum",
+      "poster_url": "https://image.tmdb.org/t/p/w500/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg",
+      "releaseYear": "2006",
+      "summary": "Chaos reigns at the natural history museum when night watchman Larry Daley accidentally stirs up an ancient curse, awakening Attila the Hun, an army of gladiators, a Tyrannosaurus rex and other exhibits.",
       "status": "watched",
-      "pickedBy": "Dad"
-    },
-    {
-      "title": "Home Alone",
-      "pickedBy": "Family",
-      "ratings": {},
-      "status": "watched",
-      "date": "2025-12-24"
+      "date": "2023-11-17"
     },
     {
       "pickedBy": "Simone",
-      "summary": "After his wife Katie lands a once-in-a-lifetime deal on Shark Tank that takes her on a prolonged business trip - lifelong breadwinner Nate Wilcox now has to fend for his family as a first-time stay-at-home dad.",
-      "trailerKey": "m76VzoDfQWQ",
-      "title": "The Breadwinner",
-      "date": "2026-03-14",
-      "status": "wishlist",
-      "poster_url": "https://image.tmdb.org/t/p/w500/4apG9Xk6HQvV48JKEjSUeiebju7.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/2NQljeavtfl22207D1kxLpa4LS3.jpg",
+      "title": "Nimona",
+      "date": "2024-04-26",
+      "summary": "A knight framed for a tragic crime teams with a scrappy, shape-shifting teen to prove his innocence.",
+      "status": "watched",
+      "releaseYear": "2023",
+      "ratings": {}
+    },
+    {
+      "releaseYear": "2019",
+      "date": "2023-12-08",
+      "title": "Noelle",
+      "summary": "Kris Kringle's daughter, Noelle, sets off on a mission to find and bring back her brother, after he gets cold feet when it's his turn to take over as Santa.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/ljxeeVQJra8O4slFsmmnf5NgFx4.jpg",
+      "status": "watched",
+      "pickedBy": "Simone",
+      "ratings": {}
+    },
+    {
+      "poster_url": "https://image.tmdb.org/t/p/w500/tWsNYbrqy1p1w6K9zRk0mSchztT.jpg",
+      "title": "Now You See Me",
+      "releaseYear": "2013",
+      "pickedBy": "Simone",
+      "summary": "An FBI agent and an Interpol detective track a team of illusionists who pull off bank heists during their performances and reward their audiences with the money.",
+      "date": "2026-01-30",
+      "status": "watched",
+      "ratings": {
+        "Simone": 5,
+        "Mom": 4
+      }
+    },
+    {
+      "pickedBy": "Dad",
+      "poster_url": "https://image.tmdb.org/t/p/w500/pE5anFf7nf6ah7V3VRezQ1KSovi.jpg",
       "ratings": {},
+      "title": "Ocean's Twelve",
+      "tmdbId": 163,
+      "date": "2026-03-21",
+      "genres": [
+        "Thriller",
+        "Crime"
+      ],
+      "status": "wishlist",
+      "trailerKey": "ATHwwFhB-UQ",
+      "summary": "Despite pulling off one of the biggest heists in Las Vegas history and splitting the $160 million take, each member of Danny Ocean's crew has retired to a separate corner of the globe to live a normal life."
+    },
+    {
+      "title": "Orion and the Dark",
+      "releaseYear": "2024",
+      "status": "watched",
+      "summary": "A boy with an active imagination faces his fears on an unforgettable journey through the night with his new friend: a giant, smiling creature named Dark.",
+      "pickedBy": "Simone",
+      "poster_url": "https://image.tmdb.org/t/p/w500/N2ddXhBX5kqwA9flbm2yqFtX6b.jpg",
+      "ratings": {},
+      "date": "2024-02-16"
+    },
+    {
+      "pickedBy": "Dad",
+      "title": "Paddington",
+      "ratings": {},
+      "status": "watched",
+      "date": "2024-02-02",
+      "poster_url": "https://image.tmdb.org/t/p/w500/wpchRGhRhvhtU083PfX2yixXtiw.jpg",
+      "summary": "A young Peruvian bear travels to London in search of a home. Finding himself lost and alone at Paddington Station, he meets the kindly Brown family, who offer him a temporary haven.",
+      "releaseYear": "2014"
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Simone",
+      "date": "2025-01-03",
+      "status": "watched",
+      "summary": "After Santa Claus (codename: Red One) is kidnapped, the North Pole's Head of Security must team up with the world's most infamous tracker in a globe-trotting, action-packed mission to save Christmas.",
+      "releaseYear": "2024",
+      "title": "Red One",
+      "poster_url": "https://image.tmdb.org/t/p/w500/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg"
+    },
+    {
+      "date": "2025-11-28",
+      "pickedBy": "Simone",
+      "ratings": {},
+      "status": "watched",
+      "poster_url": "https://image.tmdb.org/t/p/w500/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
+      "summary": "After Santa Claus (codename: Red One) is kidnapped, the North Pole's Head of Security must team up with the world's most infamous tracker in a globe-trotting, action-packed mission to save Christmas.",
+      "title": "Red One",
+      "releaseYear": "2024"
+    },
+    {
+      "date": "2024-08-02",
+      "title": "Rescued by Ruby",
+      "summary": "Chasing his dream to join an elite K-9 unit, a state trooper partners with a fellow underdog: clever but naughty shelter pup Ruby. Based on a true story.",
+      "releaseYear": "2022",
+      "status": "watched",
+      "pickedBy": "Mom",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/tPlJEodEn0SSV4avo8KSawtlTlN.jpg"
+    },
+    {
+      "poster_url": "https://image.tmdb.org/t/p/w500/9f2Q0U3IOsLgrI2HkvldwSABZy5.jpg",
+      "releaseYear": "2021",
+      "title": "Shang-Chi",
+      "date": "2024-01-05",
+      "ratings": {},
+      "status": "watched",
+      "pickedBy": "Family",
+      "summary": "Shang-Chi must confront the past he thought he left behind when he is drawn into the web of the mysterious Ten Rings organization."
+    },
+    {
+      "date": "2025-01-10",
+      "pickedBy": "Mom",
+      "title": "Sister Act",
+      "poster_url": "https://image.tmdb.org/t/p/w500/xZvVSZ0RTxIjblLV87vs7ADM12m.jpg",
+      "summary": "When lively lounge singer Deloris sees her mobster beau commit murder, she is relocated for her protection. Set up in the guise of a nun in a California convent, she proceeds to upend the quiet lives of the resident sisters.",
+      "status": "watched",
+      "releaseYear": "1992",
+      "ratings": {}
+    },
+    {
+      "date": "2025-05-02",
+      "status": "watched",
+      "title": "Sonic 3",
+      "summary": "Sonic, Knuckles, and Tails reunite against a powerful new adversary, Shadow, a mysterious villain with powers unlike anything they have faced before. With their abilities outmatched in every way, Team Sonic must seek out an unlikely alliance in hopes of stopping Shadow and protecting the planet.",
+      "releaseYear": "2024",
+      "pickedBy": "Dad",
+      "poster_url": "https://image.tmdb.org/t/p/w500/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/uznqVqPI7AABMUdSGstQp9fJKZT.jpg",
+      "date": "2025-12-12",
+      "summary": "Documentary going behind the scenes of El Tricicle's adaptation of Monty Python's Spamalot.",
+      "title": "Spamalot",
+      "pickedBy": "Family",
+      "releaseYear": "2009",
+      "status": "watched"
+    },
+    {
+      "pickedBy": "Family",
+      "releaseYear": "2007",
+      "summary": "The seemingly invincible Spider-Man goes up against an all-new crop of villains—including the shape-shifting Sandman. While Spider-Man’s superpowers are altered by an alien organism, his alter ego, Peter Parker, deals with nemesis Eddie Brock and also gets caught up in a love triangle.",
+      "date": "2023-11-23",
+      "title": "Spider-Man 3",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/qFmwhVUoUSXjkKRmca5yGDEXBIj.jpg",
+      "status": "watched"
+    },
+    {
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
+      "date": "2023-11-10",
+      "pickedBy": "Family",
+      "releaseYear": "2019",
+      "summary": "Peter Parker and his friends go on a summer trip to Europe. However, they will hardly be able to rest - Peter will have to agree to help Nick Fury uncover the mystery of creatures that cause natural disasters and destruction throughout the continent.",
+      "status": "watched",
+      "title": "Spider-Man: Far From Home"
+    },
+    {
+      "releaseYear": "2017",
+      "status": "watched",
+      "summary": "Following the events of Captain America: Civil War, Peter Parker, with the help of his mentor Tony Stark, tries to balance his life as an ordinary high school student in Queens, New York City, with fighting crime as his superhero alter ego Spider-Man as a new threat, the Vulture, emerges.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+      "date": "2023-10-27",
+      "pickedBy": "Family",
+      "title": "Spider-Man: Homecoming",
+      "ratings": {}
+    },
+    {
+      "ratings": {},
+      "pickedBy": "Family",
+      "status": "watched",
+      "title": "Taylor Swift: The Eras Tour",
+      "summary": "A concert film documenting Taylor Swift's record-breaking Eras Tour (2023-2024). Filmed during the Los Angeles shows, the film captures the tour's ten acts, each representing a different musical era from Swift's career. The film showcases over 40 songs, elaborate stage productions, and Swift's performance.",
+      "date": "2023-11-24",
+      "poster_url": "https://image.tmdb.org/t/p/w500/jf3YO8hOqGHCupsREf5qymYq1n.jpg",
+      "releaseYear": "2023"
+    },
+    {
+      "date": "2024-01-12",
+      "pickedBy": "Family",
+      "title": "Taylor Swift: The Eras Tour",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/jf3YO8hOqGHCupsREf5qymYq1n.jpg",
+      "status": "watched",
+      "releaseYear": "2023",
+      "summary": "A concert film documenting Taylor Swift's record-breaking Eras Tour (2023-2024). Filmed during the Los Angeles shows, the film captures the tour's ten acts, each representing a different musical era from Swift's career. The film showcases over 40 songs, elaborate stage productions, and Swift's performance."
+    },
+    {
+      "status": "watched",
+      "date": "2024-12-06",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uR3uhztTAxGGK7Co0yyxVy4Gc7H.jpg",
+      "ratings": {},
+      "title": "That Christmas",
+      "summary": "It's an unforgettable Christmas for the townsfolk of Wellington-on-Sea when the worst snowstorm in history alters everyone's plans — including Santa's.",
+      "pickedBy": "Jack",
+      "releaseYear": "2024"
+    },
+    {
+      "ratings": {},
+      "title": "The Adam Project",
+      "status": "watched",
+      "pickedBy": "Simone",
+      "releaseYear": "2022",
+      "poster_url": "https://image.tmdb.org/t/p/w500/wFjboE0aFZNbVOF05fzrka9Fqyx.jpg",
+      "summary": "After accidentally crash-landing in 2022, time-traveling fighter pilot Adam Reed teams up with his 12-year-old self on a mission to save the future.",
+      "date": "2025-02-07"
+    },
+    {
+      "releaseYear": "2022",
+      "summary": "Maurice is a streetwise ginger cat who comes up with a money-making scam by befriending a group of self-taught talking rats. When Maurice and the rodents meet a bookworm called Malicia, their little con soon goes down the drain.",
+      "status": "watched",
+      "title": "The Amazing Maurice",
+      "poster_url": "https://image.tmdb.org/t/p/w500/ydhZeUjbzVEFclUpMhLfDZSavUY.jpg",
+      "pickedBy": "Mom",
+      "date": "2025-06-05",
+      "ratings": {}
+    },
+    {
+      "summary": "After his wife Katie lands a once-in-a-lifetime deal on Shark Tank that takes her on a prolonged business trip - lifelong breadwinner Nate Wilcox now has to fend for his family as a first-time stay-at-home dad.",
+      "title": "The Breadwinner",
+      "trailerKey": "m76VzoDfQWQ",
+      "date": "2026-03-14",
+      "pickedBy": "Simone",
+      "tmdbId": 1440050,
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/4apG9Xk6HQvV48JKEjSUeiebju7.jpg",
       "genres": [
         "Comedy",
         "Family"
       ],
-      "tmdbId": 1440050
+      "status": "wishlist"
     },
     {
-      "title": "Wonka",
-      "status": "watched",
-      "ratings": {},
-      "pickedBy": "Family",
-      "date": "2024-01-12"
+      "pickedBy": "Simone",
+      "poster_url": "https://image.tmdb.org/t/p/w500/semFxuYx6HcrkZzslgAkBqfJvZk.jpg",
+      "ratings": {
+        "Mom": 3,
+        "Jack": 3,
+        "Simone": 4
+      },
+      "title": "The Family Plan 2",
+      "status": "wishlist",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "tmdbId": 1363123,
+      "date": "2026-03-21",
+      "trailerKey": "dqolYtJGuf4",
+      "summary": "Now that Dan's assassin days are behind him, all he wants for Christmas is quality time with his kids. But when he learns his daughter has plans of her own, Dan decides to take the family on a European road trip."
     },
     {
+      "poster_url": "https://image.tmdb.org/t/p/w500/e1TliRWOdXQ73pRunbpFiGst6Kd.jpg",
+      "summary": "A cooler-than-ever Batman must face the usual villains as the Joker plots a takeover of Gotham City. But when Bruce Wayne accidentally adopts a teenage orphan who wishes to become his sidekick, he’s forced to give up his lone-vigilante ways and learn to work with others.",
+      "releaseYear": "2017",
+      "date": "2024-03-15",
+      "title": "The Lego Batman Movie",
       "pickedBy": "Mom",
       "ratings": {},
-      "date": "2024-06-28",
-      "status": "watched",
-      "title": "Ultraman: Rising"
-    },
-    {
-      "ratings": {},
-      "title": "A Christmas Story",
-      "date": "2024-11-22",
-      "pickedBy": "Mom",
       "status": "watched"
     },
     {
+      "releaseYear": "1996",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fMtb5aZoLRNbMnCkatFsTmPRfl5.jpg",
       "status": "watched",
-      "date": "2025-07-18",
+      "pickedBy": "Mom",
+      "date": "2026-01-02",
+      "summary": "When beautiful Carla Purty joins the university faculty, genetic professor Dr. Sherman Klump grows desperate to whittle his 400-pound frame down to size and win her heart. So, with one swig of his experimental fat-reducing serum, Sherman becomes 'Buddy Love', a fast-talking, pumped-up, plumped down Don Juan.",
+      "title": "The Nutty Professor",
+      "ratings": {
+        "Mom": 3,
+        "Jack": 3,
+        "Simone": 3,
+        "Dad": 3
+      }
+    },
+    {
+      "releaseYear": "1998",
+      "date": "2026-01-09",
+      "poster_url": "https://image.tmdb.org/t/p/w500/p4dGmi8u9W0HHyVXcgWPoiFfKTF.jpg",
+      "title": "The Parent Trap",
+      "ratings": {
+        "Mom": 4,
+        "Jack": 3,
+        "Simone": 4,
+        "Dad": 4
+      },
+      "pickedBy": "Dad",
+      "status": "watched",
+      "summary": "Hallie Parker and Annie James are identical twins who were separated at a young age due to their parents' divorce. Unbeknownst to their parents, the girls are sent to the same summer camp, where they meet, discover the truth about their relationship, and come up with a plan to switch places in an effort to reunite their mother and father."
+    },
+    {
+      "summary": "In this enchantingly cracked fairy tale, the beautiful Princess Buttercup and the dashing Westley must overcome staggering odds to find happiness amid six-fingered swordsmen, murderous princes, Sicilians and rodents of unusual size. But even death can't stop these true lovebirds from triumphing.",
+      "date": "2025-10-24",
+      "status": "watched",
+      "ratings": {
+        "Dad": 5,
+        "Simone": 3
+      },
+      "releaseYear": "1987",
+      "poster_url": "https://image.tmdb.org/t/p/w500/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
+      "pickedBy": "Mom",
+      "title": "The Princess Bride"
+    },
+    {
+      "date": "2024-10-04",
+      "title": "The Princess Switch 3",
+      "releaseYear": "2021",
       "ratings": {},
-      "title": "Father of the Bride",
+      "pickedBy": "Simone",
+      "status": "watched",
+      "summary": "A priceless relic is stolen from identical royals Queen Margaret and Princess Stacy, who enlist the help of their sketchy look-alike cousin Fiona Pembroke to retrieve it.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/d42eVP0SdHEKUoUnaFpF2eMz4hZ.jpg"
+    },
+    {
+      "status": "watched",
+      "poster_url": "https://image.tmdb.org/t/p/w500/6oZeEu1GDILdwezmZ5e2xWISf1C.jpg",
+      "summary": "Best friends Sophie and Agatha navigate an enchanted school for young heroes and villains — and find themselves on opposing sides of the battle between good and evil.",
+      "date": "2024-05-24",
+      "title": "The School for Good and Evil",
+      "releaseYear": "2022",
+      "ratings": {},
       "pickedBy": "Simone"
     },
     {
-      "pickedBy": "Family",
-      "title": "Inside Out 2",
+      "summary": "When a young girl stows away on the ship of a legendary sea monster hunter, they launch an epic journey into uncharted waters — and make history to boot.",
+      "pickedBy": "Jack",
+      "poster_url": "https://image.tmdb.org/t/p/w500/9Zfv4Ap1e8eKOYnZPtYaWhLkk0d.jpg",
+      "date": "2024-10-11",
+      "title": "The Sea Beast",
+      "releaseYear": "2022",
       "ratings": {},
-      "date": "2024-07-18",
       "status": "watched"
     },
     {
-      "ratings": {},
-      "title": "Iron Man",
-      "date": "2025-03-07",
-      "pickedBy": "Jack",
-      "status": "watched"
+      "trailerKey": "826SRt1CFbg",
+      "summary": "George Hardy is a shepherd who reads detective novels to his beloved sheep every night, assuming they can't possibly understand. But when a mysterious incident disrupts peace on the farm, the sheep realize they must band together to solve it.",
+      "title": "The Sheep Detectives",
+      "genres": [
+        "Comedy",
+        "Family",
+        "Mystery"
+      ],
+      "status": "wishlist",
+      "tmdbId": 1301421,
+      "pickedBy": "Mom",
+      "poster_url": "https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg",
+      "date": "2026-06-26",
+      "ratings": {}
     },
     {
       "status": "watched",
       "ratings": {},
-      "date": "2025-12-26",
-      "title": "Elf",
-      "pickedBy": "Family"
+      "pickedBy": "Jack",
+      "title": "The Wild Robot",
+      "releaseYear": "2024",
+      "date": "2024-11-08",
+      "summary": "After a shipwreck, an intelligent robot called Roz is stranded on an uninhabited island. To survive the harsh environment, Roz bonds with the island's animals and cares for an orphaned baby goose.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/wTnV3PCVW5O92JMrFvvrRcV39RU.jpg"
+    },
+    {
+      "title": "The Wizard of Oz",
+      "releaseYear": "1939",
+      "summary": "Young Dorothy finds herself in a magical world where she makes friends with a lion, a scarecrow and a tin man as they make their way along the yellow brick road to talk with the Wizard and ask for the things they miss most in their lives. The Wicked Witch of the West is the only thing that could stop them.",
+      "status": "watched",
+      "pickedBy": "Family",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/uCC3j4pV9eOZwzDUWp2ilbcTf1f.jpg",
+      "date": "2023-10-06"
+    },
+    {
+      "title": "Tooth Fairy",
+      "releaseYear": "2010",
+      "status": "watched",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/cRZvw3bPomtucIUtMHZ3qPIYtYs.jpg",
+      "summary": "When minor-league hockey player Derek Thompson -- who has a penchant for knocking out his opponents' teeth every time he plays -- disillusions a fan, he is sentenced to a stint for one week as a bona fide, tutu-clad, real-life tooth fairy. Soon, Derek is inspired to rekindle his youthful dreams.",
+      "pickedBy": "Simone",
+      "date": "2024-07-26"
+    },
+    {
+      "pickedBy": "Jack",
+      "date": "2026-06-26",
+      "trailerKey": "QftAW9TTmuQ",
+      "title": "Toy Story 5",
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
+      "summary": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs are made exponentially harder as they have to go head-to-head with all-new electronics for play time.",
+      "tmdbId": 1084244,
+      "genres": [
+        "Animation",
+        "Family",
+        "Comedy",
+        "Adventure"
+      ],
+      "status": "wishlist"
+    },
+    {
+      "poster_url": "https://image.tmdb.org/t/p/w500/3ySgD2xwasTHOK6R9bNZiEwKgYo.jpg",
+      "date": "2024-03-29",
+      "releaseYear": "2023",
+      "status": "watched",
+      "summary": "When Branch's brother, Floyd, is kidnapped for his musical talents by a pair of nefarious pop-star villains, Branch and Poppy embark on a harrowing and emotional journey to reunite the other brothers and rescue Floyd from a fate even worse than pop-culture obscurity.",
+      "title": "Trolls Band Together",
+      "ratings": {},
+      "pickedBy": "Dad"
     },
     {
       "ratings": {},
-      "pickedBy": "Simone",
-      "title": "Jumanji (2017)",
-      "date": "2025-10-03",
+      "releaseYear": "2024",
+      "pickedBy": "Mom",
+      "poster_url": "https://image.tmdb.org/t/p/w500/j886YEkIUsiImY53px5VHKD4lRa.jpg",
+      "summary": "A star athlete reluctantly returns home to take over his father's duties as Ultraman, shielding Tokyo from giant monsters as he becomes a legendary hero.",
+      "title": "Ultraman: Rising",
+      "date": "2024-06-28",
       "status": "watched"
+    },
+    {
+      "ratings": {},
+      "poster_url": "https://image.tmdb.org/t/p/w500/1OsdhvbLNLUJEi9vqQCyhAXsaRX.jpg",
+      "date": "2024-11-15",
+      "releaseYear": "2025",
+      "summary": "After the death of her husband, Tabatha—a young, tattooed, rebellious horse trainer—wrestles with financial insecurity and unresolved grief while providing refuge for a group of wayward teenagers on her broken-down ranch in the Badlands.",
+      "title": "Wall-E",
+      "status": "watched",
+      "pickedBy": "Simone"
+    },
+    {
+      "releaseYear": "2024",
+      "pickedBy": "Dad",
+      "poster_url": "https://image.tmdb.org/t/p/w500/jUWFSBxTOiCinPdTOh3IDUXVemZ.jpg",
+      "summary": "Gromit’s concern that Wallace is becoming too dependent on his inventions proves justified, when Wallace invents a “smart” gnome that seems to develop a mind of its own. When it emerges that a vengeful figure from the past might be masterminding things, it falls to Gromit to battle sinister forces and save his master… or Wallace may never be able to invent again!",
+      "date": "2025-01-24",
+      "title": "Wallace & Gromit: Vengeance Most Fowl",
+      "status": "watched",
+      "ratings": {}
+    },
+    {
+      "title": "What About Bob?",
+      "ratings": {},
+      "genres": [
+        "Comedy"
+      ],
+      "status": "wishlist",
+      "tmdbId": 10276,
+      "poster_url": "https://image.tmdb.org/t/p/w500/pFCrGGGhV5xeAdvEysv6aSv8T13.jpg",
+      "pickedBy": "Dad",
+      "date": "2026-03-21",
+      "trailerKey": "ptmP1lziJw4",
+      "summary": "Before going on vacation, self-involved psychiatrist Dr. Leo Marvin has the misfortune of taking on a new patient: Bob Wiley. An exemplar of neediness and a compendium of phobias, Bob follows Marvin to his family's country house."
+    },
+    {
+      "date": "2024-01-12",
+      "ratings": {},
+      "pickedBy": "Family",
+      "poster_url": "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg",
+      "summary": "Willy Wonka – chock-full of ideas and determined to change the world one delectable bite at a time – is proof that the best things in life begin with a dream, and if you’re lucky enough to meet Willy Wonka, anything is possible.",
+      "releaseYear": "2023",
+      "status": "watched",
+      "title": "Wonka"
+    },
+    {
+      "summary": "Willy Wonka – chock-full of ideas and determined to change the world one delectable bite at a time – is proof that the best things in life begin with a dream, and if you’re lucky enough to meet Willy Wonka, anything is possible.",
+      "pickedBy": "Simone",
+      "date": "2025-11-08",
+      "poster_url": "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg",
+      "ratings": {},
+      "status": "watched",
+      "releaseYear": "2023",
+      "title": "Wonka"
+    },
+    {
+      "title": "Zootopia 2",
+      "poster_url": "https://image.tmdb.org/t/p/w500/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+      "releaseYear": "2025",
+      "summary": "After cracking the biggest case in Zootopia's history, rookie cops Judy Hopps and Nick Wilde find themselves on the twisting trail of a great mystery when Gary De'Snake arrives and turns the animal metropolis upside down. To crack the case, Judy and Nick must go undercover to unexpected new parts of town, where their growing partnership is tested like never before.",
+      "status": "watched",
+      "pickedBy": "Family",
+      "ratings": {
+        "Simone": 4,
+        "Dad": 4
+      },
+      "date": "2026-01-03"
+    },
+    {
+      "title": "The Mitchells vs. the Machines",
+      "pickedBy": "Family",
+      "poster_url": "https://image.tmdb.org/t/p/w500/mI2Di7HmskQQ34kz0iau6J1vr70.jpg",
+      "ratings": {
+        "Mom": 3,
+        "Jack": 1,
+        "Simone": 4,
+        "Dad": 3
+      },
+      "summary": "A quirky, dysfunctional family's road trip is upended when they find themselves in the middle of the robot apocalypse and suddenly become humanity's unlikeliest last hope.",
+      "date": "2024-03-04",
+      "status": "watched",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Adventure",
+        "Family",
+        "Sci-Fi"
+      ],
+      "tmdbId": 501929
     }
   ]
 }
