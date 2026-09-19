@@ -23,7 +23,7 @@
   <title>Pizza Movie Night</title>
   <script type="text/javascript">
     (function() {
-      var BUILD_VER = '0.9.4';
+      var BUILD_VER = '0.9.5';
       var saved = localStorage.getItem('fmn_app_build_ver');
       if (saved !== BUILD_VER) {
         localStorage.setItem('fmn_app_build_ver', BUILD_VER);
@@ -40,6 +40,15 @@
               caches.delete(names[i]);
             }
           });
+        }
+        if (window.indexedDB && window.indexedDB.databases) {
+          window.indexedDB.databases().then(function(dbs) {
+            for (var i = 0; i < dbs.length; i++) {
+              if (dbs[i].name && dbs[i].name.indexOf('firestore') !== -1) {
+                window.indexedDB.deleteDatabase(dbs[i].name);
+              }
+            }
+          }).catch(function() {});
         }
       }
     })();

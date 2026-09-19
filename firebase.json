@@ -13,7 +13,7 @@
     ],
     "firestore": [
         {
-            "database": "movies",
+            "database": "movienight",
             "rules": "firestore.rules"
         }
     ],
