@@ -2,7 +2,7 @@ import fs from 'fs';
 import { execSync } from 'child_process';
 
 const token = execSync('gcloud auth print-access-token', { encoding: 'utf-8' }).trim();
-const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movies/documents';
+const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movienight/documents';
 
 let allDocs = [];
 let pageToken = null;
@@ -24,11 +24,14 @@ const cleaned = allDocs.map(doc => {
   for (const [key, val] of Object.entries(f)) {
     if (val.stringValue !== undefined) obj[key] = val.stringValue;
     else if (val.integerValue !== undefined) obj[key] = parseInt(val.integerValue, 10);
+    else if (val.doubleValue !== undefined) obj[key] = val.doubleValue;
     else if (val.booleanValue !== undefined) obj[key] = val.booleanValue;
     else if (val.mapValue !== undefined) {
       obj[key] = {};
       for (const [mk, mv] of Object.entries(val.mapValue.fields || {})) {
-        obj[key][mk] = mv.integerValue !== undefined ? parseInt(mv.integerValue, 10) : mv.stringValue;
+        if (mv.integerValue !== undefined) obj[key][mk] = parseInt(mv.integerValue, 10);
+        else if (mv.doubleValue !== undefined) obj[key][mk] = mv.doubleValue;
+        else if (mv.stringValue !== undefined) obj[key][mk] = mv.stringValue;
       }
     } else if (val.arrayValue !== undefined) {
       obj[key] = (val.arrayValue.values || []).map(v => v.stringValue || v.integerValue);

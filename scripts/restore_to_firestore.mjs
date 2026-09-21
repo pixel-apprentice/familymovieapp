@@ -4,9 +4,9 @@ import { execSync } from 'child_process';
 const token = execSync('gcloud auth print-access-token', { encoding: 'utf-8' }).trim();
 const backup = JSON.parse(fs.readFileSync('./backup_movies.json', 'utf-8'));
 
-console.log(`Starting restore of ${backup.movies.length} movies to Firestore (database: movies)...`);
+console.log(`Starting restore of ${backup.movies.length} movies to Firestore (database: movienight)...`);
 
-const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movies/documents';
+const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movienight/documents';
 
 // 1. Restore metadata/config
 const configPayload = {
@@ -40,22 +40,41 @@ if (!configRes.ok) {
 }
 console.log('✓ metadata/config successfully written!');
 
-// 2. Restore all 87 movies
+// 2. Restore all movies
 let count = 0;
 for (const movie of backup.movies) {
-  let picker = movie.picker;
+  let picker = movie.pickedBy || movie.picker || 'Family';
   if (picker.includes('Family')) picker = 'Family';
   if (picker === 'Lauren' || picker === 'Mom') picker = 'Mom';
 
-  const moviePayload = {
-    fields: {
-      title: { stringValue: movie.title },
-      date: { stringValue: movie.date },
-      pickedBy: { stringValue: picker },
-      status: { stringValue: 'watched' },
-      ratings: { mapValue: { fields: {} } }
+  const ratingFields = {};
+  if (movie.ratings && typeof movie.ratings === 'object') {
+    for (const [member, score] of Object.entries(movie.ratings)) {
+      if (Number.isInteger(score)) {
+        ratingFields[member] = { integerValue: score.toString() };
+      } else if (typeof score === 'number') {
+        ratingFields[member] = { doubleValue: score };
+      }
     }
+  }
+
+  const fields = {
+    title: { stringValue: movie.title },
+    date: { stringValue: movie.date || '' },
+    pickedBy: { stringValue: picker },
+    status: { stringValue: movie.status || 'watched' },
+    ratings: { mapValue: { fields: ratingFields } }
   };
+
+  if (movie.poster_url) fields.poster_url = { stringValue: movie.poster_url };
+  if (movie.summary) fields.summary = { stringValue: movie.summary };
+  if (movie.trailerKey) fields.trailerKey = { stringValue: movie.trailerKey };
+  if (movie.tmdbId) fields.tmdbId = { integerValue: movie.tmdbId.toString() };
+  if (Array.isArray(movie.genres) && movie.genres.length > 0) {
+    fields.genres = { arrayValue: { values: movie.genres.map(g => ({ stringValue: g })) } };
+  }
+
+  const moviePayload = { fields };
 
   const res = await fetch(`${baseUrl}/movies`, {
     method: 'POST',

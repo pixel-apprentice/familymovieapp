@@ -2,7 +2,7 @@ import fs from 'fs';
 import { execSync } from 'child_process';
 
 const token = execSync('gcloud auth print-access-token', { encoding: 'utf-8' }).trim();
-const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movies/documents';
+const baseUrl = 'https://firestore.googleapis.com/v1/projects/family-movie-night-a0ee5/databases/movienight/documents';
 
 // Check existing movies in database:
 const res = await fetch(`${baseUrl}/movies?pageSize=300`, {
@@ -10,7 +10,7 @@ const res = await fetch(`${baseUrl}/movies?pageSize=300`, {
 });
 const data = await res.json();
 const existingDocs = data.documents || [];
-console.log(`Currently in Firestore database:movies: ${existingDocs.length} movies`);
+console.log(`Currently in Firestore database:movienight: ${existingDocs.length} movies`);
 
 const existingTitles = new Set(existingDocs.map(d => d.fields?.title?.stringValue?.toLowerCase().trim()));
 

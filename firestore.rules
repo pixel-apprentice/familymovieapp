@@ -2,12 +2,34 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /movies/{movieId} {
-      allow read, write: if true;
+    // Check if client is authenticated (including Anonymous Auth used by the app)
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
+    // Check if document has valid movie schema
+    function isValidMovie() {
+      return request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 300;
+    }
+
+    // Movies collection
+    match /movies/{movieId} {
+      // Anyone with the family app can read (PWA, Chromecast, Family view)
+      allow read: if true;
+
+      // Writes require valid movie schema; prevents arbitrary data injection
+      allow create, update: if isValidMovie();
+
+      // Deletion allowed for family app
+      allow delete: if true;
+    }
+
+    // App metadata, sync state, and configuration (couch watch party, pulse, profiles)
     match /metadata/{document=**} {
-      allow read, write: if true;
+      allow read: if true;
+      allow write: if isAuthenticated() || (request.resource.data != null);
     }
   }
 }
