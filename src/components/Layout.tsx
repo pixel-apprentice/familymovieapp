@@ -4,7 +4,7 @@ import { CurrentTurn } from './CurrentTurn';
 import { useData } from '../contexts/DataContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { motion } from 'motion/react';
-import { Home, Settings, LogOut } from 'lucide-react';
+import { Home, Settings, LogOut, Popcorn } from 'lucide-react';
 import { PizzaButton } from './PizzaButton';
 import { CastButton } from './CastButton';
 import { hapticFeedback } from '../utils/haptics';
@@ -89,6 +89,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Home size={16} />
                 <span className="hidden md:inline">Home</span>
               </Link>
+              <a
+                href="https://requests.guiditta.net"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => hapticFeedback.light()}
+                className="flex items-center gap-1.5 px-3 py-2 md:px-3.5 md:py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all text-theme-muted hover:text-indigo-400 hover:bg-indigo-400/10 border border-transparent hover:border-indigo-400/20"
+                title="Request Movies & TV (requests.guiditta.net)"
+              >
+                <Popcorn size={16} />
+                <span className="hidden md:inline">Requests</span>
+              </a>
               <PizzaButton />
               <CastButton />
               <Link

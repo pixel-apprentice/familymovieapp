@@ -180,22 +180,9 @@ export function MovieDetailPage() {
     }
   };
 
-  const handlePlexRequest = async () => {
+  const handlePlexRequest = () => {
     if (!movie) return;
-    setIsSending(true);
-    try {
-      await movieService.requestPlex(movie.title);
-      showModal({
-        type: 'alert',
-        title: 'Request Sent!',
-        message: `Dad has been asked to add "${movie.title}" to Plex. 🍿`,
-        confirmText: 'Awesome'
-      });
-    } catch (error) {
-      handleError(error, "Failed to send Plex request");
-    } finally {
-      setIsSending(false);
-    }
+    movieService.requestPlex(movie.title, movie.tmdbId);
   };
 
   if (!movie) {

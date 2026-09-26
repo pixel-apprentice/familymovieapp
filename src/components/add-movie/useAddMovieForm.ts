@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { TMDBMovie } from '../../services/tmdb';
 import { useData } from '../../contexts/DataContext';
 import { movieService } from '../../services/movieService';
-import { sendRequestEmail } from '../../services/emailService';
 import { toast } from 'sonner';
 
 export function useAddMovieForm(movie: TMDBMovie | null, onClose: () => void, onAdded: () => void) {
@@ -28,23 +27,9 @@ export function useAddMovieForm(movie: TMDBMovie | null, onClose: () => void, on
     setRatings(prev => ({ ...prev, [profileId]: newRating }));
   };
 
-  const handlePlexRequest = async () => {
+  const handlePlexRequest = () => {
     if (!movie) return;
-    setIsSendingPlex(true);
-    try {
-      const success = await sendRequestEmail(
-        'movie',
-        movie.title,
-        'Plex request from Family Movie App'
-      );
-      if (success) {
-        toast.success(`Plex request sent for "${movie.title}"!`);
-      }
-    } catch (error) {
-      toast.error('Failed to send Plex request');
-    } finally {
-      setIsSendingPlex(false);
-    }
+    movieService.requestPlex(movie.title, movie.id);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

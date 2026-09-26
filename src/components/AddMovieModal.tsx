@@ -89,6 +89,14 @@ export function AddMovieModal({ movie, onClose, onAdded }: AddMovieModalProps) {
           </div>
 
           <AddMovieActions 
+            movie={movie}
+            requestUrl={
+              movie?.id
+                ? `https://requests.guiditta.net/movie/${movie.id}`
+                : movie?.title
+                  ? `https://requests.guiditta.net/search?query=${encodeURIComponent(movie.title)}`
+                  : 'https://requests.guiditta.net'
+            }
             isSendingPlex={isSendingPlex} 
             isSubmitting={isSubmitting} 
             handlePlexRequest={handlePlexRequest} 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Youtube, Mail, Trash2 } from 'lucide-react';
+import { Youtube, Popcorn, ExternalLink, Trash2 } from 'lucide-react';
 import { Movie } from '../../contexts/DataContext';
 import { useTheme, useThemeText } from '../../contexts/ThemeContext';
 import { useTrailerModal } from '../../contexts/TrailerModalContext';
@@ -8,8 +8,8 @@ import { hapticFeedback } from '../../utils/haptics';
 interface MovieActionsProps {
   movie: Movie;
   trailerUrl: string;
-  isSending: boolean;
-  handlePlexRequest: () => void;
+  isSending?: boolean;
+  handlePlexRequest?: () => void;
   markWatched: () => void;
   handleDelete: () => void;
   couchState?: any;
@@ -58,14 +58,22 @@ export function MovieActions({
         </button>
 
         {movie.status === 'wishlist' && (
-          <button 
-            onClick={handlePlexRequest}
-            disabled={isSending}
-            className="flex items-center justify-center gap-3 w-full py-4 bg-indigo-600 text-white rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-indigo-700 transition-all shadow-lg disabled:opacity-50"
+          <a 
+            href={
+              movie.tmdbId
+                ? `https://requests.guiditta.net/movie/${movie.tmdbId}`
+                : `https://requests.guiditta.net/search?query=${encodeURIComponent(movie.title)}`
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => hapticFeedback.medium()}
+            className="flex items-center justify-center gap-2.5 w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black uppercase text-xs tracking-widest transition-all shadow-lg text-center"
+            title={`Request ${movie.title} on requests.guiditta.net`}
           >
-            <Mail size={20} />
-            {isSending ? 'Sending...' : 'Ask Dad to put this on Plex'}
-          </button>
+            <Popcorn size={18} />
+            <span>Request on requests.guiditta.net</span>
+            <ExternalLink size={13} className="opacity-70 shrink-0" />
+          </a>
         )}
 
         {movie.status === 'wishlist' && (

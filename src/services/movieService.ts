@@ -1,5 +1,4 @@
 import { searchMovies, getMovieDetails, pickBestMovieMatch, GENRE_MAP, TMDBMovie } from './tmdb';
-import { sendRequestEmail } from './emailService';
 import { logger } from '../utils/logger';
 import { getPosterUrl } from '../constants/movies';
 import { hapticFeedback } from '../utils/haptics';
@@ -33,9 +32,19 @@ export const movieService = {
     }
   },
 
-  async requestPlex(title: string) {
-    const success = await sendRequestEmail('movie', title, 'Plex request from Family Movie App');
-    if (!success) throw new Error('Failed to send the request email.');
+  getPlexRequestUrl(title?: string, tmdbId?: string | number) {
+    if (tmdbId && /^\d+$/.test(String(tmdbId))) {
+      return `https://requests.guiditta.net/movie/${tmdbId}`;
+    }
+    if (title) {
+      return `https://requests.guiditta.net/search?query=${encodeURIComponent(title)}`;
+    }
+    return 'https://requests.guiditta.net';
+  },
+
+  async requestPlex(title: string, tmdbId?: string | number) {
+    const url = this.getPlexRequestUrl(title, tmdbId);
+    window.open(url, '_blank', 'noopener,noreferrer');
     return true;
   },
 
