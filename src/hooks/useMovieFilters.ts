@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useData, Movie } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
 import { useLocation } from 'react-router-dom';
@@ -160,10 +160,15 @@ export function useMovieFilters() {
     localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify({ pickerFilter, genreFilter, sortMode }));
   }, [pickerFilter, genreFilter, sortMode]);
 
-  // Couch Sync
+  // Couch Sync: Only sync filter state on explicit changes; do NOT push path or initial mount state
+  const isInitialFilterRender = useRef(true);
   useEffect(() => {
     if (!isCouchMode) {
-      pushCouchState({ viewMode, pickerFilter, genreFilter, path: window.location.pathname });
+      if (isInitialFilterRender.current) {
+        isInitialFilterRender.current = false;
+        return;
+      }
+      pushCouchState({ viewMode, pickerFilter, genreFilter });
     }
   }, [viewMode, pickerFilter, genreFilter, isCouchMode, pushCouchState]);
 

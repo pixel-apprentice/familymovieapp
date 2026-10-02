@@ -18,11 +18,11 @@ interface WrappedData {
   familyRoast: string;
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE || '/api';
+import { API_BASE } from '../../services/apiConfig';
 
 async function fetchWrapped(movies: any[], profiles: any[]): Promise<WrappedData> {
   const year = new Date().getFullYear();
-  const res = await fetch(`${API_BASE}/gemini/wrapped`, {
+  const res = await fetch(`${API_BASE}/api/gemini/wrapped`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ movies, profiles, year }),

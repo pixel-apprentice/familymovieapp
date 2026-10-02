@@ -222,6 +222,7 @@ function AppContent() {
           } />
 
           {/* TV Routes — no transitions on TV to avoid layout shift */}
+          <Route path="/couch" element={<Navigate to="/tv" replace />} />
           <Route path="/tv" element={<CouchPage />} />
           <Route path="/tv/movie/:id" element={<MovieDetailPage />} />
 

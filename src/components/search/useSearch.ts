@@ -80,10 +80,14 @@ export function useSearch() {
   const isCouchMode = isCouchModeEnabled(location.search);
 
   useEffect(() => {
-    if (!isCouchMode) {
+    if (isCouchMode) return;
+
+    const timer = setTimeout(() => {
       pushCouchState({ searchQuery: query });
-    }
-  }, [query, isCouchMode]);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [query, isCouchMode, pushCouchState]);
 
   useEffect(() => {
     if (isCouchMode && couchState?.searchQuery !== undefined && couchState.searchQuery !== query) {

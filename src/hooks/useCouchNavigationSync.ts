@@ -12,30 +12,37 @@ export function useCouchNavigationSync(isCouchMode: boolean, couchState: CouchSt
   const lastSyncTimestampRef = useRef(0);
 
   useEffect(() => {
-    if (isCouchMode && couchState && couchState.timestamp > lastSyncTimestampRef.current) {
-      const isOnTvLanding = location.pathname === '/tv';
-      const tvPathBase = '/tv';
-      
-      // Normalize the incoming path to a TV path
-      const targetPath = couchState.path === '/' ? tvPathBase : `${tvPathBase}${couchState.path}`;
-      const isNewPath = location.pathname !== targetPath;
-      
-      lastSyncTimestampRef.current = couchState.timestamp;
-      
-      const isPhoneOnMovie = couchState.path.startsWith('/movie/');
-      
-      // Synchronize routing securely, using replace to avoid bloated TV browser histories.
-      if (isNewPath) {
-        if (isOnTvLanding) {
-          if (isPhoneOnMovie) {
-            logger.log("[Couch Mode] Phone on movie. Syncing to:", targetPath);
-            navigate(targetPath, { replace: true });
-          }
-        } else {
-            logger.log("[Couch Mode] Syncing navigation to:", targetPath);
-            navigate(targetPath, { replace: true });
-        }
-      }
+    if (!isCouchMode || !couchState || couchState.timestamp <= lastSyncTimestampRef.current) {
+      return;
     }
+
+    lastSyncTimestampRef.current = couchState.timestamp;
+
+    if (!couchState.path) return;
+
+    // 1. Normalize and validate incoming path to supported TV routes
+    let targetPath: string | null = null;
+    if (couchState.path === '/' || couchState.path === '/couch') {
+      targetPath = '/tv';
+    } else if (couchState.path.startsWith('/movie/')) {
+      targetPath = `/tv${couchState.path}`;
+    } else {
+      return; // Ignore phone-only routes (e.g., /stats, /search)
+    }
+
+    // 2. Guard: Never interrupt active movie playback on TV with home navigation from a phone
+    const isTvShowingMovie = location.pathname.startsWith('/tv/movie/');
+    const isTargetHome = targetPath === '/tv';
+    if (isTvShowingMovie && isTargetHome) {
+      return;
+    }
+
+    // 3. Skip if already on target path
+    if (location.pathname === targetPath) {
+      return;
+    }
+
+    logger.log("[Couch Mode] Syncing navigation to:", targetPath);
+    navigate(targetPath, { replace: true });
   }, [isCouchMode, couchState, location.pathname, navigate]);
 }
