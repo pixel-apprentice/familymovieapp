@@ -63,9 +63,12 @@ export async function searchMovies(
     const data = await response.json();
     const baseResults: TMDBMovie[] = data.results || [];
 
-    // Enrich top results with exact trailer keys
-    const enrichedResults = await Promise.all(
-      baseResults.map(async (movie) => {
+    const MAX_TRAILER_ENRICHMENTS = 4;
+    const resultsToEnrich = baseResults.slice(0, MAX_TRAILER_ENRICHMENTS);
+
+    // Enrich top results with exact trailer keys (avoids N+1 waterfall on mobile)
+    await Promise.all(
+      resultsToEnrich.map(async (movie) => {
         try {
           const details = await getMovieDetails(movie.id) as any;
           if (details?.videos?.results?.length > 0) {
@@ -77,14 +80,13 @@ export async function searchMovies(
               movie.trailerKey = official ? official.key : trailers[0].key;
             }
           }
-        } catch (e) {
-          console.warn("Failed to enrichment trailer for", movie.title);
+        } catch {
+          console.warn("Failed to enrich trailer for", movie.title);
         }
-        return movie;
       })
     );
 
-    return enrichedResults;
+    return baseResults;
   };
 
   // Pass 1: Exact search
@@ -121,46 +123,113 @@ export async function searchMovies(
 }
 
 
-const normalizeTitle = (title: string) => {
+const ROMAN_NUMERALS: Record<string, string> = {
+  i: '1',
+  ii: '2',
+  iii: '3',
+  iv: '4',
+  v: '5',
+  vi: '6',
+  vii: '7',
+  viii: '8',
+  ix: '9',
+  x: '10'
+};
+
+const normalizeTitle = (title: string): string => {
   if (!title) return '';
+
   return title
     .toLowerCase()
+    .replace(/\b(i|ii|iii|iv|v|vi|vii|viii|ix|x)\b/g, (roman) => {
+      return ROMAN_NUMERALS[roman] ?? roman;
+    })
     .replace(/\([^)]*\)/g, ' ')
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 };
 
+const extractQueryYear = (query: string): string | undefined => {
+  const match = query.match(/\b(?:18|19|20)\d{2}\b/);
+  return match?.[0];
+};
+
+const getReleaseYear = (releaseDate?: string): string | undefined => {
+  const match = releaseDate?.match(/^\d{4}/);
+  return match?.[0];
+};
+
+const getJaccardSimilarity = (leftTokens: string[], rightTokens: string[]): number => {
+  const left = new Set(leftTokens);
+  const right = new Set(rightTokens);
+
+  if (left.size === 0 || right.size === 0) return 0;
+
+  let intersection = 0;
+  for (const token of left) {
+    if (right.has(token)) intersection++;
+  }
+
+  const union = left.size + right.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+};
+
+/**
+ * Picks the best movie match using title-token similarity and optional query-year matching.
+ * TMDB search order remains the deterministic tie-breaker.
+ */
 export function pickBestMovieMatch(query: string, results: TMDBMovie[]): TMDBMovie | null {
   if (!results || results.length === 0) return null;
 
-  const normalizedQuery = normalizeTitle(query);
+  const queryYear = extractQueryYear(query);
+
+  // Remove the year from title matching so "Dune 2021" compares title tokens as "dune"
+  const queryWithoutYear = queryYear
+    ? query.replace(new RegExp(`\\b${queryYear}\\b`), ' ')
+    : query;
+
+  const normalizedQuery = normalizeTitle(queryWithoutYear);
   const queryTokens = normalizedQuery.split(' ').filter(Boolean);
 
   const scored = results.map((movie, index) => {
-    if (!movie.title) return { movie, score: -1 };
+    if (!movie.title) return { movie, score: -1, index };
+
     const normalizedTitle = normalizeTitle(movie.title);
     const titleTokens = normalizedTitle.split(' ').filter(Boolean);
 
-    let score = 0;
+    const titleSimilarity = getJaccardSimilarity(queryTokens, titleTokens);
+    const releaseYear = getReleaseYear(movie.release_date);
 
-    if (normalizedTitle === normalizedQuery) score += 100;
-    if (normalizedTitle.startsWith(normalizedQuery)) score += 40;
-    if (normalizedQuery.startsWith(normalizedTitle)) score += 20;
+    let score = titleSimilarity;
 
-    const overlap = queryTokens.filter(token => titleTokens.includes(token)).length;
-    score += overlap * 8;
+    if (queryYear) {
+      if (releaseYear === queryYear) {
+        // A matching requested year should reliably win among same/similar titles
+        score += 0.5;
+      } else if (releaseYear) {
+        // Known, incorrect years should lose to equivalent title matches with the right year
+        score -= 0.15;
+      }
+    }
 
-    // Prefer results that actually have posters
-    if (movie.poster_path) score += 10;
+    // Slight preference for catalog completeness (has poster)
+    if (movie.poster_path) {
+      score += 0.05;
+    }
 
-    // Very slight preference for earlier API results to preserve TMDB ranking when tied
-    score += Math.max(0, 5 - index);
-
-    return { movie, score };
+    return { movie, score, index };
   });
 
-  scored.sort((a, b) => b.score - a.score);
+  scored.sort((a, b) => {
+    if (b.score !== a.score) {
+      return b.score - a.score;
+    }
+
+    // Preserve TMDB's original natural ranking when scores tie
+    return a.index - b.index;
+  });
+
   return scored[0]?.movie ?? results[0];
 }
 
