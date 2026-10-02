@@ -11,6 +11,12 @@ const FILTERS_STORAGE_KEY = 'fmn_movie_filters';
 type SortMode = 'recent' | 'title' | 'rating';
 const SORT_MODES: SortMode[] = ['recent', 'title', 'rating'];
 
+function parseDateTimestamp(date: string | undefined): number | null {
+  if (!date || date === 'Unknown') return null;
+  const timestamp = Date.parse(date);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
 const getStoredFilters = (): { pickerFilter: string; genreFilter: string; sortMode: SortMode } => {
   try {
     const raw = localStorage.getItem(FILTERS_STORAGE_KEY);
@@ -49,7 +55,21 @@ export function useMovieFilters() {
     if (genreFilter !== 'all') list = list.filter(m => (m.genres || []).includes(genreFilter));
     if (sortMode === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
     if (sortMode === 'rating') list.sort((a, b) => calculateAverageRating(b.ratings) - calculateAverageRating(a.ratings));
-    if (sortMode === 'recent') list.sort((a, b) => Number(b.id) - Number(a.id));
+    if (sortMode === 'recent') {
+      list.sort((a, b) => {
+        const aTimestamp = parseDateTimestamp(a.date);
+        const bTimestamp = parseDateTimestamp(b.date);
+
+        // Put undated (or unparseable) entries after dated entries.
+        if (aTimestamp === null && bTimestamp === null) {
+          return a.title.localeCompare(b.title);
+        }
+        if (aTimestamp === null) return 1;
+        if (bTimestamp === null) return -1;
+
+        return bTimestamp - aTimestamp;
+      });
+    }
     return list;
   }, [wishlistMovies, pickerFilter, genreFilter, sortMode]);
 
@@ -76,21 +96,57 @@ export function useMovieFilters() {
     if (filteredWishlist.length === 0) return;
     hapticFeedback.medium();
 
-    const watchedByPicker: Record<string, number> = {};
-    watchedMoviesRaw.forEach(m => {
-      watchedByPicker[m.pickedBy] = (watchedByPicker[m.pickedBy] || 0) + 1;
-    });
+    const watchedByPicker = new Map<string, number>();
+    const watchedGenres = new Set<string>();
 
-    const watchedGenres = new Set(watchedMoviesRaw.flatMap(m => m.genres || []));
+    for (const movie of watchedMoviesRaw) {
+      watchedByPicker.set(
+        movie.pickedBy,
+        (watchedByPicker.get(movie.pickedBy) ?? 0) + 1
+      );
 
-    const weightedPool = filteredWishlist.flatMap(movie => {
-      const pickerWeight = Math.max(1, 6 - (watchedByPicker[movie.pickedBy] || 0));
-      const noveltyWeight = (movie.genres || []).some(g => !watchedGenres.has(g)) ? 4 : 1;
-      const totalWeight = Math.min(12, pickerWeight + noveltyWeight);
-      return Array.from({ length: totalWeight }, () => movie);
-    });
+      if (movie.genres) {
+        for (const genre of movie.genres) {
+          watchedGenres.add(genre);
+        }
+      }
+    }
 
-    const picked = weightedPool[Math.floor(Math.random() * weightedPool.length)] || filteredWishlist[0];
+    const getWeight = (movie: Movie): number => {
+      const pickerWeight = Math.max(
+        1,
+        6 - (watchedByPicker.get(movie.pickedBy) ?? 0)
+      );
+      const hasNovelGenre =
+        movie.genres?.some(genre => !watchedGenres.has(genre)) ?? false;
+      const noveltyWeight = hasNovelGenre ? 4 : 1;
+
+      return Math.min(12, pickerWeight + noveltyWeight);
+    };
+
+    const totalWeight = filteredWishlist.reduce(
+      (total, movie) => total + getWeight(movie),
+      0
+    );
+
+    if (totalWeight <= 0) {
+      setRandomMovie(filteredWishlist[0]);
+      setTimeout(() => setRandomMovie(null), 5000);
+      return;
+    }
+
+    const target = Math.random() * totalWeight;
+    let cumulativeWeight = 0;
+    let picked = filteredWishlist[filteredWishlist.length - 1];
+
+    for (const movie of filteredWishlist) {
+      cumulativeWeight += getWeight(movie);
+      if (target < cumulativeWeight) {
+        picked = movie;
+        break;
+      }
+    }
+
     setRandomMovie(picked);
     setTimeout(() => setRandomMovie(null), 5000);
   }, [filteredWishlist, watchedMoviesRaw]);
