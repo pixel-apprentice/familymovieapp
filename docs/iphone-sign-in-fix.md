@@ -1,5 +1,11 @@
 # iPhone sign-in repair — 2026-10-17
 
+## Production rollout
+
+User-approved deployment of `1b87f6a` completed on 2026-10-17 at [Cloudflare Pages deployment](https://72c9103b.family-movie-night-77h.pages.dev), serving [movies.guiditta.net](https://movies.guiditta.net). The independently verified home IPv6 /64 is enabled; a private settings backup was retained, and all other home settings were verified unchanged.
+
+Read-only live checks confirmed the updated loading-error UI bundle, removal of startup IndexedDB deletion, HTTP 401 for unauthenticated API access, and HTTP 403 for unauthenticated direct Firestore reads. Frontend and edge typechecks, production build/privacy scan, 23 auth cases, PWA routing checks, native Worker checks, and isolated browser flows passed before release. Physical iPhone retry remains pending.
+
 Reported: iPhone 14, normal Safari tab, no VPN/Private Relay. Home enrollment failed; approved email verification succeeded, followed by an endless pizza loading screen.
 
 ## Evidence and change
