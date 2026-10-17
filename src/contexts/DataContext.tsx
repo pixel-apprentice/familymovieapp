@@ -8,8 +8,8 @@ import { useModal } from './ModalContext';
 import { useFirebaseData } from './useFirebaseData';
 import { logger } from '../utils/logger';
 
-import { FamilyProfile, Movie, CouchState, PulseEvent } from '../types/movie';
-export type { FamilyProfile, Movie, CouchState, PulseEvent };
+import { FamilyProfile, Movie, PulseEvent } from '../types/movie';
+export type { FamilyProfile, Movie, PulseEvent };
 import { DEFAULT_PROFILES } from '../constants/settings';
 
 interface DataContextType {
@@ -29,9 +29,7 @@ interface DataContextType {
   resetDatabase: () => Promise<void>;
   updateProfiles: (profiles: FamilyProfile[]) => Promise<void>;
   refreshMetadata: (forceAll?: boolean) => Promise<void>;
-  couchState: CouchState | null;
   pulseEvent: PulseEvent | null;
-  pushCouchState: (updates: Partial<CouchState>) => Promise<void>;
   pushPulseEvent: (event: Omit<PulseEvent, 'timestamp'>) => Promise<void>;
 }
 
@@ -56,9 +54,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     setTurn,
     updateProfiles,
     refreshMetadata,
-    couchState,
     pulseEvent,
-    pushCouchState,
     pushPulseEvent,
     clearData,
     isInitializing,
@@ -166,7 +162,6 @@ interface SeedMovie {
     isLocalMode,
     isInitializing,
     syncStatus,
-    couchState,
     pulseEvent,
     addMovie,
     updateMovie,
@@ -174,13 +169,12 @@ interface SeedMovie {
     markWatched,
     skipTurn,
     resetDatabase,
-    pushCouchState,
     pushPulseEvent,
     setTurn,
     updateProfiles,
     clearData,
     authError
-  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, syncStatus, couchState, pulseEvent, resetDatabase, addMovie, updateMovie, removeMovie, markWatched, skipTurn, pushCouchState, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
+  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, syncStatus, pulseEvent, resetDatabase, addMovie, updateMovie, removeMovie, markWatched, skipTurn, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
 
   return (
     <DataContext.Provider value={value}>

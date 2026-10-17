@@ -1,19 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { useData, Movie } from '../contexts/DataContext';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useData } from '../contexts/DataContext';
 import { useModal } from '../contexts/ModalContext';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, Star, Edit2, RefreshCw, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { movieService } from '../services/movieService';
 import { handleError } from '../utils/errorHandler';
 import { toast } from 'sonner';
-import { MovieEditForm } from '../components/movie/MovieEditForm';
 import { MovieActions } from '../components/movie/MovieActions';
 import { hapticFeedback } from '../utils/haptics';
 import { getWatchPartyIdeas } from '../services/gemini';
-import { isCouchModeEnabled } from '../utils/isCouchMode';
-import { logger } from '../utils/logger';
-import MoviePageTV from '../components/movie/MoviePageTV';
 import { useMovieFilters } from '../hooks/useMovieFilters';
 import { MovieDetailHeader } from '../components/movie/MovieDetailHeader';
 import { MovieDetailRankings } from '../components/movie/MovieDetailRankings';
@@ -22,14 +17,12 @@ import { MovieDetailPartyPack } from '../components/movie/MovieDetailPartyPack';
 export function MovieDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const location = useLocation();
-  const { movies, updateMovie, markWatched, removeMovie, profiles, pushCouchState, couchState, pushPulseEvent, pulseEvent } = useData();
+  const { movies, updateMovie, markWatched, removeMovie, profiles, pushPulseEvent } = useData();
   const { showModal } = useModal();
 
-  const isCouchMode = isCouchModeEnabled();
   const movie = movies.find(m => m.id === id);
 
-  const [isSending, setIsSending] = useState(false);
+  const [isSending] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isGeneratingPack, setIsGeneratingPack] = useState(false);
@@ -65,11 +58,10 @@ export function MovieDetailPage() {
   }, [movie?.ratings]);
 
   useEffect(() => {
-    if (id && !isCouchMode) {
+    if (id) {
       window.scrollTo(0, 0);
-      pushCouchState({ path: `/movie/${id}`, movieId: id });
     }
-  }, [id, pushCouchState, isCouchMode]);
+  }, [id]);
 
   const handleRefreshMetadata = async () => {
     if (!movie || isRefreshing) return;
@@ -109,7 +101,7 @@ export function MovieDetailPage() {
       const profile = profiles.find(p => p.id === movie.pickedBy);
       await pushPulseEvent({
         type: 'watched',
-        target: 'tv',
+        target: 'all',
         userName: profile?.name || movie.pickedBy || 'Someone',
         movieTitle: movie.title,
       });
@@ -138,7 +130,7 @@ export function MovieDetailPage() {
       if (profile && newRating > 0) {
         await pushPulseEvent({
           type: 'rating',
-          target: 'tv',
+          target: 'all',
           userName: profile.name,
           movieTitle: movie!.title,
           value: newRating
@@ -198,10 +190,6 @@ export function MovieDetailPage() {
     ? `https://www.youtube.com/watch?v=${movie.trailerKey}`
     : `https://www.youtube.com/results?search_query=${encodeURIComponent(movie.title + ' movie trailer')}`;
 
-  if (isCouchMode) {
-    return <MoviePageTV movie={movie} activeTrailer={couchState?.activeTrailer} pulseEvent={pulseEvent} />;
-  }
-
   return (
     <div className="w-full max-w-4xl mx-auto px-4 py-2 md:py-4">
       <div className="flex items-center justify-between mb-4">
@@ -252,7 +240,14 @@ export function MovieDetailPage() {
       />
 
       <div className="pt-2">
-        <MovieActions movie={movie} trailerUrl={trailerUrl} isSending={isSending} handlePlexRequest={handlePlexRequest} markWatched={handleMarkWatched} handleDelete={handleDelete} couchState={couchState} pushCouchState={pushCouchState} />
+        <MovieActions 
+          movie={movie} 
+          trailerUrl={trailerUrl} 
+          isSending={isSending} 
+          handlePlexRequest={handlePlexRequest} 
+          markWatched={handleMarkWatched} 
+          handleDelete={handleDelete} 
+        />
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
 import { UpNextSection } from './movie-list/UpNextSection';
 import { HistorySection } from './movie-list/HistorySection';
 import { AnimatePresence, motion } from 'motion/react';
-import { LayoutGrid, List, ChevronUp } from 'lucide-react';
+import { ChevronUp } from 'lucide-react';
 import { FilterBar } from './movie-list/FilterBar';
 import { useMovieFilters } from '../hooks/useMovieFilters';
 
@@ -14,12 +14,10 @@ export function MovieList() {
     viewMode, setViewMode,
     pickerFilter, setPickerFilter, togglePicker,
     filteredWishlist, filteredWatched,
-    pickRandom, randomMovie, setRandomMovie,
-    isCouchMode
+    pickRandom, randomMovie, setRandomMovie
   } = useMovieFilters();
 
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const mobileFilterPanelRef = useRef<HTMLDivElement>(null);
 
   // PWA shortcut: /?action=random triggers this via custom event
   useEffect(() => {
@@ -47,15 +45,13 @@ export function MovieList() {
   return (
     <div className="flex flex-col gap-4 sm:gap-5 w-full max-w-6xl mx-auto px-0 py-1">
       {/* Unified Filter Bar Row */}
-      {!isCouchMode && (
-        <FilterBar 
-          profiles={profiles} 
-          pickerFilter={pickerFilter} 
-          togglePicker={togglePicker} 
-          viewMode={viewMode} 
-          setViewMode={setViewMode} 
-        />
-      )}
+      <FilterBar 
+        profiles={profiles} 
+        pickerFilter={pickerFilter} 
+        togglePicker={togglePicker} 
+        viewMode={viewMode} 
+        setViewMode={setViewMode} 
+      />
 
       <UpNextSection
         wishlistMovies={filteredWishlist}

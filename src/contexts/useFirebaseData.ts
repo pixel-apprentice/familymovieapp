@@ -1,14 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { db } from '../services/firebase';
-import { Movie, FamilyProfile, CouchState, PulseEvent } from '../types/movie';
+import { Movie, FamilyProfile, PulseEvent } from '../types/movie';
 import { DEFAULT_PROFILES, CACHE_KEYS, DEFAULTS } from '../constants/settings';
 import { usePersistence } from '../hooks/usePersistence';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { useAuth } from './AuthContext';
 import { searchMovies, getMovieDetails, pickBestMovieMatch, GENRE_MAP } from '../services/tmdb';
 import { logger } from '../utils/logger';
-import { isCouchModeEnabled } from '../utils/isCouchMode';
 
 export function useFirebaseData() {
   const { user, loading: authLoading, error: authError } = useAuth();
@@ -37,9 +36,7 @@ export function useFirebaseData() {
 
   const [isLocalMode, setIsLocalMode] = useState(false);
   const [syncStatus, setSyncStatus] = useState<'synced' | 'syncing' | 'offline' | 'local-only'>('syncing');
-  const [couchState, setCouchState] = useState<CouchState | null>(null);
   const [pulseEvent, setPulseEvent] = useState<PulseEvent | null>(null);
-  const couchStateRef = useRef<CouchState | null>(null);
   const moviesRef = useRef<Movie[]>([]);
 
   useEffect(() => {
@@ -86,15 +83,6 @@ export function useFirebaseData() {
       logger.error('Firestore config sync failed:', error);
     });
 
-    // Couch and Pulse listeners are ALWAYS active
-    const unsubscribeCouch = onSnapshot(doc(db, 'metadata', 'couch'), (docSnap) => {
-      if (docSnap.exists()) {
-        setCouchState(docSnap.data() as CouchState);
-      }
-    }, (error) => {
-      logger.error('Firestore couch sync failed:', error);
-    });
-
     const unsubPulse = onSnapshot(doc(db, "metadata", "pulse"), (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data() as PulseEvent;
@@ -110,14 +98,9 @@ export function useFirebaseData() {
     return () => {
       unsubscribeMovies();
       unsubscribeConfig();
-      unsubscribeCouch();
       unsubPulse();
     };
   }, [user, authLoading]);
-
-  useEffect(() => {
-    couchStateRef.current = couchState;
-  }, [couchState]);
 
 
   useEffect(() => {
@@ -277,18 +260,6 @@ export function useFirebaseData() {
     }
   }, []);
 
-  const pushCouchState = useCallback(async (updates: Partial<CouchState>) => {
-    if (isLocalMode) return;
-    
-    const newState = {
-      ...(couchStateRef.current || {}),
-      ...updates,
-      timestamp: Date.now()
-    } as CouchState;
-    
-    await setDoc(doc(db, 'metadata', 'couch'), newState);
-  }, [isLocalMode]);
-
   const pushPulseEvent = useCallback(async (event: Omit<PulseEvent, 'timestamp'>) => {
     if (isLocalMode) return;
     
@@ -331,9 +302,7 @@ export function useFirebaseData() {
     setTurn,
     updateProfiles,
     refreshMetadata,
-    couchState,
     pulseEvent,
-    pushCouchState,
     pushPulseEvent,
     clearData,
     isInitializing,

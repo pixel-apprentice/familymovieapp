@@ -4,12 +4,21 @@ import { motion, AnimatePresence } from 'motion/react';
 
 const CHANGELOG = [
   {
+    version: 'v0.9.5',
+    date: '2026-03-29',
+    items: [
+      'Decommissioned legacy TV Couch Mode and Cast SDK',
+      'Migrated hosting to Cloudflare Pages on movies.guiditta.net',
+      'Enforced Cloudflare Zero Trust Access with family email whitelist',
+      'Instant friction-free device authentication for family members'
+    ]
+  },
+  {
     version: 'v0.9.0.1',
     date: '2026-03-09',
     items: [
       'Renamed application to Pizza Movie Night',
-      'Refined navigation header icons layout',
-      'Restricted Google Cast discovery to video-capable devices strictly'
+      'Refined navigation header icons layout'
     ]
   },
   {

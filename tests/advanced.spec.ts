@@ -36,10 +36,6 @@ test.describe('Advanced Features & UX', () => {
         }
     });
 
-    test('verifies Cast Button exists within layout', async ({ page }) => {
-        await expect(page.getByTitle(/Connect to TV/i).or(page.getByRole('button', { name: /Connect TV/i })).first()).toBeVisible({ timeout: 15000 });
-    });
-
     test('validates smart search input element typeability', async ({ page }) => {
         const smartSearchInput = page.getByPlaceholder(/Search title, actor, or vibe/i);
         await expect(smartSearchInput).toBeVisible({ timeout: 15000 });

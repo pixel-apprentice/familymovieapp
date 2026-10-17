@@ -3,9 +3,8 @@ import { Movie, useData } from '../contexts/DataContext';
 import { useTheme, useThemeText } from '../contexts/ThemeContext';
 import { motion } from 'motion/react';
 import { Trash2, Youtube, ExternalLink, Star } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { hapticFeedback } from '../utils/haptics';
-import { isCouchModeEnabled } from '../utils/isCouchMode';
 import { useTrailerModal } from '../contexts/TrailerModalContext';
 
 interface MovieCardInnerProps {
@@ -15,18 +14,13 @@ interface MovieCardInnerProps {
   profiles: any[];
   theme: string;
   getThemeText: (key: string) => string;
-  isCouchMode: boolean;
 }
 
-const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, theme, getThemeText, isCouchMode }: MovieCardInnerProps) => {
+const MovieCardInner = React.memo(({ movie, removeMovie, profiles, theme }: MovieCardInnerProps) => {
   const navigate = useNavigate();
   const { openTrailer } = useTrailerModal();
   const [imageError, setImageError] = React.useState(false);
   const [loaded, setLoaded] = React.useState(false);
-
-  const trailerUrl = movie.trailerKey
-    ? `https://www.youtube.com/watch?v=${movie.trailerKey}`
-    : `https://www.youtube.com/results?search_query=${encodeURIComponent(movie.title + ' movie trailer')}`;
 
   const profile = profiles.find(p => p.id === movie.pickedBy);
   const pickerColor = profile ? profile.color : 'currentColor';
@@ -46,7 +40,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.92 }}
-      whileHover={isCouchMode ? {} : { y: -6, scale: 1.015 }}
+      whileHover={{ y: -6, scale: 1.015 }}
       transition={{ type: 'spring', stiffness: 350, damping: 25 }}
       onClick={() => {
         hapticFeedback.light();
@@ -58,12 +52,10 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
       data-testid="movie-card"
     >
       {/* Ambient Backlight Glow (themed to picker color) */}
-      {!isCouchMode && (
-        <div 
-          className="absolute -inset-0.5 rounded-2xl md:rounded-3xl blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none -z-10"
-          style={{ backgroundColor: pickerColor }}
-        />
-      )}
+      <div 
+        className="absolute -inset-0.5 rounded-2xl md:rounded-3xl blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none -z-10"
+        style={{ backgroundColor: pickerColor }}
+      />
 
       {/* Top Acrylic Specular Highlight */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none z-20" />
@@ -112,7 +104,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
             </div>
 
             {/* Mobile Instant 1-Tap Trailer Button (bottom right of poster) */}
-            {movie.trailerKey && !isCouchMode && (
+            {movie.trailerKey && (
               <button
                 type="button"
                 onClick={(e) => {
@@ -130,7 +122,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
 
             {/* Top Right Rating / Actions */}
             <div className="absolute top-2 right-2 z-40 flex flex-col items-end gap-1.5 text-white">
-              {movie.status === 'wishlist' && !isCouchMode && (
+              {movie.status === 'wishlist' && (
                 <button
                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); hapticFeedback.medium(); removeMovie(movie.id); }}
                   className="p-1.5 bg-black/60 hover:bg-red-600 text-white/70 hover:text-white rounded-full transition-all shadow-lg opacity-0 group-hover:opacity-100 border border-white/10 backdrop-blur-sm"
@@ -165,9 +157,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
       <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between relative z-10">
         <div>
           <Link to={`/movie/${movie.id}`} onClick={(e) => e.stopPropagation()}>
-            <h3 className={`text-xs md:text-sm font-black leading-snug text-theme-text group-hover:text-theme-primary transition-colors line-clamp-2 ${
-              isCouchMode ? 'text-2xl' : ''
-            }`}>
+            <h3 className="text-xs md:text-sm font-black leading-snug text-theme-text group-hover:text-theme-primary transition-colors line-clamp-2">
               {movie.title}
             </h3>
           </Link>
@@ -175,7 +165,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
 
         <div className="flex items-center justify-between gap-1.5 mt-2.5 pt-2 border-t border-theme-border/30">
           <span 
-            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-black uppercase text-[8px] md:text-[9px] tracking-wider ${isCouchMode ? 'text-lg' : ''}`} 
+            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-black uppercase text-[8px] md:text-[9px] tracking-wider" 
             style={{ 
               backgroundColor: `${pickerColor}15`, 
               color: pickerColor,
@@ -196,8 +186,7 @@ const MovieCardInner = React.memo(({ movie, markWatched, removeMovie, profiles, 
 }, (prevProps, nextProps) => {
   return (
     prevProps.movie === nextProps.movie &&
-    prevProps.theme === nextProps.theme &&
-    prevProps.isCouchMode === nextProps.isCouchMode
+    prevProps.theme === nextProps.theme
   );
 });
 
@@ -205,8 +194,6 @@ export const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
   const { markWatched, removeMovie, profiles } = useData();
   const { theme } = useTheme();
   const getThemeText = useThemeText();
-  const location = useLocation();
-  const isCouchMode = isCouchModeEnabled(location.search);
 
   return (
     <MovieCardInner 
@@ -216,7 +203,6 @@ export const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
       profiles={profiles} 
       theme={theme} 
       getThemeText={getThemeText} 
-      isCouchMode={isCouchMode} 
     />
   );
 };

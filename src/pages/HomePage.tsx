@@ -2,13 +2,11 @@ import { useEffect } from 'react';
 import { SearchPanel } from '../components/SearchPanel';
 import { PendingRatingShelf } from '../components/PendingRatingShelf';
 import { MovieList } from '../components/MovieList';
-import { isCouchModeEnabled } from '../utils/isCouchMode';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export function HomePage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const isCouchMode = isCouchModeEnabled();
 
   // Handle PWA shortcut deep links: /?action=random or /?action=add
   useEffect(() => {
@@ -30,12 +28,8 @@ export function HomePage() {
 
   return (
     <>
-      {!isCouchMode && (
-        <>
-          <SearchPanel />
-          <PendingRatingShelf />
-        </>
-      )}
+      <SearchPanel />
+      <PendingRatingShelf />
       <MovieList />
     </>
   );

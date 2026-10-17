@@ -1,20 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Chivo:wght@400;900&family=Cabin:wght@400;700&family=Nunito:wght@400;800;900&display=swap');
 @import "tailwindcss";
 
-/* --- [1] Resets & Diagnostics --- */
-#css-diagnostic-overlay {
-  display: none !important;
-}
-
-/* TV height chain: ensures height: 100% reaches CouchPage/MoviePageTV */
+/* --- [1] Resets --- */
 html, body, #root {
   height: 100%;
-}
-
-/* Overscan padding for TV hardware (referenced in Layout.tsx) */
-.overscan-safe {
-  padding: 24px;
-  box-sizing: border-box;
 }
 
 /* --- [2] Theme Tokens (CSS Variables) --- */
@@ -394,21 +383,6 @@ html, body, #root {
   box-shadow: 8px 8px 0px rgba(0, 0, 0, 1);
 }
 
-/* TV Performance Optimizations */
-.couch-mode-active .bg-theme-surface {
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  background-color: rgba(var(--theme-surface-rgb, 10, 10, 10), 0.9) !important;
-  transition: none !important;
-}
-
-.couch-mode-active .blur-\[80px\] {
-  filter: blur(40px) brightness(0.4) !important;
-}
-
-.couch-mode-active h1 {
-  line-height: 1 !important;
-}
 
 /* --- [5] Animations --- */
 @keyframes pulse-glow {

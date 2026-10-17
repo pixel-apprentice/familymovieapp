@@ -15,22 +15,23 @@ import { logger } from './utils/logger';
 import { HomePage } from './pages/HomePage';
 import { StatsPage } from './pages/StatsPage';
 import { MovieDetailPage } from './pages/MovieDetailPage';
-import { CouchPage } from './pages/CouchPage';
 import { useDatabaseSeed } from './hooks/useDatabaseSeed';
-import { isCouchModeEnabled, enableCouchMode, clearCouchMode } from './utils/isCouchMode';
-import { useCouchNavigationSync } from './hooks/useCouchNavigationSync';
 
 function SecurityGateway({ children }: { children: React.ReactNode }) {
   const [isAuthorized, setIsAuthorized] = React.useState(() => {
-    // 1. Check if we have a valid invite code from a previous visit
-    const inviteMatch = localStorage.getItem('fmn_invite_code') === (import.meta.env.VITE_FAMILY_INVITE_CODE || 'familypizza');
-    if (inviteMatch) return true;
-
-    // 2. AUTO-AUTHORIZE TVS: Hardware TVs/Chromecasts aren't browsers-of-opportunity.
-    // This allows the receiver to boot instantly without a keyboard.
-    if (isCouchModeEnabled(window.location.search)) {
-      return true;
+    const validCode = import.meta.env.VITE_FAMILY_INVITE_CODE || 'familypizza';
+    // 1. If accessed via private homelab domain with Cloudflare Zero Trust, auto-authorize forever
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname;
+      if (hostname === 'movies.guiditta.net') {
+        localStorage.setItem('fmn_invite_code', validCode);
+        return true;
+      }
     }
+
+    // 2. Check if we have a valid invite code saved in localStorage from a previous visit
+    const inviteMatch = localStorage.getItem('fmn_invite_code') === validCode;
+    if (inviteMatch) return true;
 
     return false;
   });
@@ -44,7 +45,7 @@ function SecurityGateway({ children }: { children: React.ReactNode }) {
     const inviteCode = params.get('invite');
     const validCode = import.meta.env.VITE_FAMILY_INVITE_CODE || 'familypizza';
     
-    // If we detect the invite link on THIS visit, allow access and save it locally.
+    // If we detect the invite link on THIS visit, allow access and save it locally forever.
     if (inviteCode === validCode) {
       localStorage.setItem('fmn_invite_code', inviteCode);
       setIsAuthorized(true);
@@ -120,29 +121,10 @@ function SecurityGateway({ children }: { children: React.ReactNode }) {
 function AppContent() {
   useDatabaseSeed();
   const { loading: authLoading } = useAuth();
-  const { isInitializing, couchState, pushPulseEvent } = useData();
+  const { isInitializing, pushPulseEvent } = useData();
   const location = useLocation();
-  const navigate = useNavigate();
-  const lastSyncTimestampRef = React.useRef(0);
 
-  const isCouchMode = isCouchModeEnabled(location.search);
-
-  // Handle Couch Mode persistence side effects
-  React.useEffect(() => {
-    if (location.search.includes('exit_couch=true')) {
-      clearCouchMode();
-    } else if (location.pathname.startsWith('/tv')) {
-      enableCouchMode();
-    }
-  }, [location.search, location.pathname]);
-
-  // THE CAST RECEIVER BOOT HAS MOVED TO index.html for zero-latency startup.
-  // This allows the TV to check-in with the phone before React even mounts.
-
-  // Global Sync Listener for TV - Extracted to Custom Hook for maintainability
-  useCouchNavigationSync(isCouchMode, couchState);
-
-  // PWA Update Cinematic Notification
+  // PWA Update Notification
   React.useEffect(() => {
     const handleUpdate = () => {
       pushPulseEvent({
@@ -189,46 +171,41 @@ function AppContent() {
     <Layout>
       <AnimatePresence mode="wait" initial={false}>
         <div key={location.pathname} style={{ display: 'contents' }}>
-        <Routes location={location}>
-          <Route path="/" element={
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2, ease: 'easeInOut' }}
-            >
-              <HomePage />
-            </motion.div>
-          } />
-          <Route path="/stats" element={
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.22, ease: 'easeInOut' }}
-            >
-              <StatsPage />
-            </motion.div>
-          } />
-          <Route path="/movie/:id" element={
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-            >
-              <MovieDetailPage />
-            </motion.div>
-          } />
+          <Routes location={location}>
+            <Route path="/" element={
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2, ease: 'easeInOut' }}
+              >
+                <HomePage />
+              </motion.div>
+            } />
+            <Route path="/stats" element={
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.22, ease: 'easeInOut' }}
+              >
+                <StatsPage />
+              </motion.div>
+            } />
+            <Route path="/movie/:id" element={
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 40 }}
+                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+              >
+                <MovieDetailPage />
+              </motion.div>
+            } />
 
-          {/* TV Routes — no transitions on TV to avoid layout shift */}
-          <Route path="/couch" element={<Navigate to="/tv" replace />} />
-          <Route path="/tv" element={<CouchPage />} />
-          <Route path="/tv/movie/:id" element={<MovieDetailPage />} />
-
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </div>
       </AnimatePresence>
       <Modal />
@@ -238,8 +215,6 @@ function AppContent() {
 }
 
 export default function App() {
-  const isCouchMode = isCouchModeEnabled();
-
   return (
     <BrowserRouter>
       <ThemeProvider>
@@ -250,7 +225,7 @@ export default function App() {
                 <DataProvider>
                   <TrailerModalProvider>
                     <AppContent />
-                    {!isCouchMode && <Toaster position="top-center" richColors />}
+                    <Toaster position="top-center" richColors />
                   </TrailerModalProvider>
                 </DataProvider>
               </SettingsProvider>

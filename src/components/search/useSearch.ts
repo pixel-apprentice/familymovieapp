@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { searchMovies, TMDBMovie, GENRE_MAP } from '../../services/tmdb';
-import { getVibeSearchTerms, getFamilyRecommendations } from '../../services/gemini';
+import { getFamilyRecommendations } from '../../services/gemini';
 import { useData } from '../../contexts/DataContext';
-import { isCouchModeEnabled } from '../../utils/isCouchMode';
 import { useSettings } from '../../contexts/SettingsContext';
 import { hapticFeedback } from '../../utils/haptics';
 import { toast } from 'sonner';
-import { useLocation } from 'react-router-dom';
 
 const MATURE_KEYWORDS = ['gore', 'graphic', 'sexual', 'drug', 'abuse', 'torture', 'violence', 'nudity'];
 
@@ -54,8 +52,7 @@ export function useSearch() {
   const [loadingMessage, setLoadingMessage] = useState('Processing...');
   const [selectedMovie, setSelectedMovie] = useState<TMDBMovie | null>(null);
 
-  const { currentTurnIndex, movies, profiles, addMovie, couchState, pushCouchState, pushPulseEvent } = useData();
-  const location = useLocation();
+  const { currentTurnIndex, movies, profiles, addMovie, pushPulseEvent } = useData();
   const { allowRatedR, recommendationMode, blockMatureThemes } = useSettings();
 
   useEffect(() => {
@@ -76,24 +73,6 @@ export function useSearch() {
     }, 3000);
     return () => clearInterval(interval);
   }, [loading]);
-
-  const isCouchMode = isCouchModeEnabled(location.search);
-
-  useEffect(() => {
-    if (isCouchMode) return;
-
-    const timer = setTimeout(() => {
-      pushCouchState({ searchQuery: query });
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [query, isCouchMode, pushCouchState]);
-
-  useEffect(() => {
-    if (isCouchMode && couchState?.searchQuery !== undefined && couchState.searchQuery !== query) {
-      setQuery(couchState.searchQuery);
-    }
-  }, [isCouchMode, couchState?.searchQuery]);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -213,10 +192,10 @@ export function useSearch() {
 
       await addMovie(movieToAdd);
       
-      // Notify TV about the new addition
+      // Notify family members about the new addition
       await pushPulseEvent({
         type: 'added',
-        target: 'tv',
+        target: 'all',
         userName: targetName,
         movieTitle: movie.title,
       });

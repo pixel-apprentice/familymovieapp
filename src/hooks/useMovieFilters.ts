@@ -1,8 +1,6 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useData, Movie } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
-import { useLocation } from 'react-router-dom';
-import { isCouchModeEnabled } from '../utils/isCouchMode';
 import { calculateAverageRating, sortMoviesByDate } from '../constants/movies';
 
 const STORAGE_KEY = 'fmn_view_mode';
@@ -34,9 +32,7 @@ const getStoredFilters = (): { pickerFilter: string; genreFilter: string; sortMo
 };
 
 export function useMovieFilters() {
-  const { movies, profiles, couchState, pushCouchState } = useData();
-  const location = useLocation();
-  const isCouchMode = isCouchModeEnabled(location.search);
+  const { movies } = useData();
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => {
     try { return (localStorage.getItem(STORAGE_KEY) as 'grid' | 'list') || 'grid'; } catch { return 'grid'; }
@@ -160,33 +156,12 @@ export function useMovieFilters() {
     localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify({ pickerFilter, genreFilter, sortMode }));
   }, [pickerFilter, genreFilter, sortMode]);
 
-  // Couch Sync: Only sync filter state on explicit changes; do NOT push path or initial mount state
-  const isInitialFilterRender = useRef(true);
-  useEffect(() => {
-    if (!isCouchMode) {
-      if (isInitialFilterRender.current) {
-        isInitialFilterRender.current = false;
-        return;
-      }
-      pushCouchState({ viewMode, pickerFilter, genreFilter });
-    }
-  }, [viewMode, pickerFilter, genreFilter, isCouchMode, pushCouchState]);
-
-  useEffect(() => {
-    if (isCouchMode && couchState) {
-      if (couchState.viewMode) setViewMode(couchState.viewMode);
-      if (couchState.pickerFilter) setPickerFilter(couchState.pickerFilter);
-      if (couchState.genreFilter) setGenreFilter(couchState.genreFilter);
-    }
-  }, [isCouchMode, couchState]);
-
   return {
     viewMode, setViewMode,
     pickerFilter, setPickerFilter, togglePicker,
     genreFilter, setGenreFilter,
     sortMode, setSortMode,
     filteredWishlist, filteredWatched,
-    pickRandom, randomMovie, setRandomMovie,
-    isCouchMode
+    pickRandom, randomMovie, setRandomMovie
   };
 }

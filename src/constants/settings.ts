@@ -26,6 +26,5 @@ export const CACHE_KEYS = {
 
 export const DEFAULTS = {
   TURN_INDEX: 0,
-  THEME: 'modern-pinnacle' as const,
-  CAST_APP_ID: (import.meta.env.VITE_CAST_APP_ID || 'EEFE3131') as string
+  THEME: 'modern-pinnacle' as const
 };

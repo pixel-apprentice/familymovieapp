@@ -1,13 +1,11 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ExternalLink, Tv, Youtube } from 'lucide-react';
+import { X, ExternalLink, Youtube } from 'lucide-react';
 import { useTrailerModal } from '../contexts/TrailerModalContext';
-import { useData } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
 
 export function TrailerModal() {
   const { isOpen, activeTrailer, closeTrailer } = useTrailerModal();
-  const { couchState, pushCouchState } = useData();
 
   // Close on Escape key press
   useEffect(() => {
@@ -33,18 +31,6 @@ export function TrailerModal() {
   const youtubeUrl = trailerKey
     ? `https://www.youtube.com/watch?v=${trailerKey}`
     : `https://www.youtube.com/results?search_query=${encodeURIComponent(activeTrailer.title + ' movie trailer')}`;
-
-  const isPlayingOnTV = !!(couchState?.activeTrailer && couchState.activeTrailer === trailerKey);
-
-  const toggleTV = async () => {
-    hapticFeedback.medium();
-    if (!trailerKey) return;
-    if (isPlayingOnTV) {
-      await pushCouchState({ activeTrailer: '' });
-    } else {
-      await pushCouchState({ activeTrailer: trailerKey });
-    }
-  };
 
   const yearDisplay = activeTrailer.releaseYear || (activeTrailer.date && activeTrailer.date !== 'Unknown' ? activeTrailer.date.split('-')[0] : '');
 
@@ -92,23 +78,6 @@ export function TrailerModal() {
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Optional Couch TV Toggle */}
-              {trailerKey && pushCouchState && (
-                <button
-                  onClick={toggleTV}
-                  type="button"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                    isPlayingOnTV
-                      ? 'bg-red-500 text-white animate-pulse'
-                      : 'bg-white/10 hover:bg-white/20 text-white/80 hover:text-white'
-                  }`}
-                  title={isPlayingOnTV ? 'Stop TV trailer' : 'Beam to TV'}
-                >
-                  <Tv size={13} />
-                  <span className="hidden sm:inline">{isPlayingOnTV ? 'Stop TV' : 'Watch on TV'}</span>
-                </button>
-              )}
-
               {/* Open in YouTube (fallback/external link) */}
               <a
                 href={youtubeUrl}
