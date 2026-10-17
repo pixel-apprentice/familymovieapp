@@ -1,3 +1,4 @@
+import { apiFetch as fetch } from './apiClient';
 import { API_BASE } from './apiConfig';
 
 export const isTMDBConfigured = () => true; // Handled on backend

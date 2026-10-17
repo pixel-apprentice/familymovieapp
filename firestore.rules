@@ -1,35 +1,50 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Check if client is authenticated (including Anonymous Auth used by the app)
-    function isAuthenticated() {
-      return request.auth != null;
+    function familyDevice() { return request.auth != null && request.auth.token.get('family_device', false) == true; }
+    function optionalString(data, key, maximum) {
+      return data.get(key, null) == null || (data[key] is string && data[key].size() <= maximum);
     }
-
-    // Check if document has valid movie schema
-    function isValidMovie() {
-      return request.resource.data.title is string
-        && request.resource.data.title.size() > 0
-        && request.resource.data.title.size() <= 300;
+    function validMovie() {
+      let data = request.resource.data;
+      return data.title is string && data.title.size() > 0 && data.title.size() <= 300
+        && data.status in ['wishlist', 'watched']
+        && data.pickedBy is string && data.pickedBy.size() <= 100
+        && data.ratings is map && data.ratings.size() <= 20
+        && data.ratings.values().hasOnly([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5])
+        && optionalString(data, 'date', 100) && optionalString(data, 'tmdbId', 100)
+        && optionalString(data, 'poster_url', 2048) && optionalString(data, 'trailerKey', 200)
+        && optionalString(data, 'summary', 20000)
+        && (data.get('releaseYear', null) == null || (data.releaseYear is int && data.releaseYear >= 1800 && data.releaseYear <= 2200))
+        && (data.get('genres', null) == null || (data.genres is list && data.genres.size() <= 30));
     }
-
-    // Movies collection
+    function movieKeys() { return ['id', 'tmdbId', 'title', 'poster_url', 'trailerKey', 'summary', 'status', 'pickedBy', 'date', 'releaseYear', 'genres', 'ratings']; }
     match /movies/{movieId} {
-      // Anyone with the family app can read (PWA, Chromecast, Family view)
-      allow read: if true;
-
-      // Writes require valid movie schema; prevents arbitrary data injection
-      allow create, update: if isValidMovie();
-
-      // Deletion allowed for family app
-      allow delete: if true;
+      allow read, delete: if familyDevice();
+      allow create: if familyDevice() && validMovie() && request.resource.data.keys().hasOnly(movieKeys());
+      // Preserve existing legacy fields; clients cannot add or change them.
+      allow update: if familyDevice() && validMovie() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(movieKeys());
     }
-
-    // App metadata, sync state, and configuration (couch watch party, pulse, profiles)
-    match /metadata/{document=**} {
-      allow read: if true;
-      allow write: if isAuthenticated() || (request.resource.data != null);
+    match /metadata/config {
+      allow read: if familyDevice();
+      allow create, delete: if false;
+      allow update: if familyDevice()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentTurnIndex', 'profiles'])
+        && request.resource.data.currentTurnIndex is int && request.resource.data.currentTurnIndex >= 0
+        && request.resource.data.profiles is list && request.resource.data.profiles.size() > 0 && request.resource.data.profiles.size() <= 20
+        && request.resource.data.currentTurnIndex < request.resource.data.profiles.size();
     }
+    match /metadata/pulse {
+      allow read: if familyDevice();
+      allow create, update: if familyDevice()
+        && request.resource.data.keys().hasOnly(['type', 'target', 'userName', 'movieTitle', 'message', 'title', 'value', 'timestamp'])
+        && request.resource.data.type in ['rating', 'watched', 'added', 'status']
+        && request.resource.data.timestamp is number
+        && optionalString(request.resource.data, 'userName', 100) && optionalString(request.resource.data, 'movieTitle', 300)
+        && optionalString(request.resource.data, 'message', 2000) && optionalString(request.resource.data, 'title', 300)
+        && request.resource.data.get('target', 'all') in ['all', 'mobile', 'tv'];
+    }
+    // Private auth/session/network documents are accessed only via OAuth/IAM.
+    match /{document=**} { allow read, write: if false; }
   }
 }

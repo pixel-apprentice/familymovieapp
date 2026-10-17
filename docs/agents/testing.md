@@ -1,49 +1,39 @@
-# Browser test isolation
+# Test isolation
 
-Read this before running Playwright or performing browser checks that add, rate, delete, seed, or change turn/profile data.
+Read before browser checks or tests that add, rate, delete, seed, or change profile/turn data. Routine verification never deploys or mutates production.
 
 ## Current boundaries
 
-- `src/services/firebase.ts` reads Vite Firebase environment variables. A localhost page with normal `.env` settings can use the live `movienight` database.
-- `tests/movies.spec.ts` includes `uses Quick-Add (+) button to instantly add movie to wishlist`, which calls the real add flow. Other UI actions can update metadata or publish pulse events. Opening the app can also seed data when authenticated and `metadata/config.isSeeded` is absent or false.
-- `playwright.config.ts` uses `http://localhost:5173` and can reuse an existing server. Its saved invite code only bypasses the client prompt; it provides no database isolation.
-- `vite.config.ts` proxies `/api` to deployed Cloud Functions. Disabling Firebase does not isolate search, AI, email, or other backend calls.
-- No Firestore emulator connection or general API-mocking fixture is currently wired into the app/test configuration. Merely starting an emulator does not redirect the client.
+- A localhost Vite server with ordinary `.env` values can still initialize production Firebase. Origin alone does not isolate data.
+- Current source gates listeners behind custom-token sign-in. Disabling Firebase shows the sign-in gate; it does not provide an authorized local-mode UI.
+- Startup seeding and client reset/reseed paths were removed. Historical seeds live outside the client in `scripts/admin/`.
+- Vite proxies `/auth` and `/api` to localhost port 8788, not the live Google Function. A manual Pages runtime can still use live credentials; inspect bindings first.
+- The old `playwright.config.ts` suite uses port 5173, may reuse a server, and includes mutating tests and obsolete invite assumptions. Do not run it wholesale or against live services. Page routing does not intercept separate `page.request` calls.
 
-## Local-only smoke checks
+## Supported isolated checks
 
-Use a dedicated terminal and ensure port 5173 is free. If another server owns it, coordinate its use or use a separate test configuration; do not stop an unrelated server or let Playwright reuse it.
-
-From the repository root in PowerShell, start a dedicated Vite process with Firebase initialization explicitly disabled:
+From the repository root, with Node 24 and Java 21+ available:
 
 ```powershell
-$taskPreviousFirebaseKey = $env:VITE_FIREBASE_API_KEY
-try {
-    $env:VITE_FIREBASE_API_KEY = 'undefined'
-    npx --no-install vite --host localhost --port 5173 --strictPort
-} finally {
-    if ($null -eq $taskPreviousFirebaseKey) {
-        Remove-Item Env:VITE_FIREBASE_API_KEY -ErrorAction SilentlyContinue
-    } else {
-        $env:VITE_FIREBASE_API_KEY = $taskPreviousFirebaseKey
-    }
-}
+npx tsc --noEmit
+npm run typecheck:edge
+npm run build
+npm run test:auth
+npm run test:runtime
+npm run test:rules:isolated
+npm run test:browser:isolated
 ```
 
-The literal string `'undefined'` is explicitly rejected by `src/services/firebase.ts`, leaving `db` and `auth` null. The process environment takes precedence over Vite env files. This changes neither `.env` nor cloud configuration; stopping Vite restores the prior terminal value through `finally`.
+`test:auth` mocks external network calls explicitly. `test:runtime` executes the generated Worker and a separate synthetic test module in local workerd with external network denied. Build the Worker first. No production signing key is used.
 
-Use a fresh browser context and confirm the console reports `[Firebase] Configuration incomplete. Falling back to local mode.` and that no Firestore/Auth requests occur. If Firebase initializes, stop the check. With the dedicated server still running, a second terminal can run these narrowly selected tests, which do not submit a backend search:
+Emulator commands use `firebase.test.json`, project `demo-fmn`, named database `movienight`, Firestore port 8180, and Auth port 9199. Scripts refuse absent or unexpected emulator destinations. Start only when their ports are free; do not stop another editor's processes. `firebase emulators:exec` stops its own emulators when the test finishes.
 
-```powershell
-npx --no-install playwright test tests/movies.spec.ts --project=chromium --grep 'whitespace-only|focus state' --workers=1
-```
+`scripts/test-rules.mjs` uses synthetic movies and metadata, tests allowed and denied operations, and clears only its demo emulator database. Permission-denied logs are expected negative cases. It never restores family records.
 
-Stop the dedicated Vite process when done. This procedure supports local smoke checks only; it does not establish cloud synchronization, service worker behavior, or complete suite success. The procedure was checked against source configuration; record actual browser execution separately.
+`scripts/test-browser.mjs` starts its own Vite on port 5188 with explicit demo settings and `VITE_USE_EMULATORS=true`. The client rejects that flag for non-demo project IDs. A fresh Chromium context blocks unexpected external requests; edge enrollment and owner endpoints are synthetic responses. The SDK exchanges a test token with Auth Emulator and synchronizes synthetic data with Firestore Emulator. The harness stops its Vite process on exit. Screenshots are ignored under `.test-build/`.
 
-## Mutating and backend tests
+## Evidence limits
 
-Before running Quick Add or the full suite, supply deterministic local API responses (including `/api/tmdb/search`) and block unexpected backend requests in a test fixture. Pair that with the Firebase-disabled server above and fresh browser state. The existing suite does not yet provide that fixture, so do not run it wholesale under the assumption that local mode isolates every service.
+Auth Emulator accepts unsigned custom tokens; its success does not validate production signatures. Separate native crypto/workerd tests validate RS256 format/signatures. Mocked Access/provider calls do not prove real policy, IAM, quota, or provider behavior. Viewport checks do not prove installed iPhone/Android PWA behavior.
 
-For real Firestore integration checks, use a separately configured disposable test project or explicitly wire the Firestore/Auth emulators into a test-only configuration. Verify the actual client destination before mutations, use disposable fixtures, and clean up only that test data. Do not substitute the production project. Browser API mocks must also account for `page.request` calls in `tests/serverless.spec.ts`; page routing alone is not evidence that these requests are intercepted.
-
-Report which layer was tested: local browser state, mocked API behavior, emulator/test-project integration, or an explicitly authorized live check. Routine verification does not include deployments or live data writes.
+See the [implementation handoff](../trusted-device-implementation.md#remaining-staging-and-production-steps) for disposable staging checks covering real token exchange, OAuth, revocation, ingress headers, Access return/freshness, and device storage. Production checks require coordinated rollout authorization and raw backups. Report the layer actually verified; never substitute a mock or emulator result for live evidence.

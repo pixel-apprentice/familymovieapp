@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+import { initializeAuth, inMemoryPersistence, connectAuthEmulator } from 'firebase/auth';
+import { connectFirestoreEmulator } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -22,6 +23,9 @@ try {
     firebaseConfig.appId &&
     firebaseConfig.apiKey !== 'undefined'
   ) {
+    if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true' && !firebaseConfig.projectId.startsWith('demo-')) {
+      throw new Error('Emulators require a demo project.');
+    }
     console.log("[Firebase] Configuration found, initializing...");
     const app = initializeApp(firebaseConfig);
 
@@ -32,11 +36,15 @@ try {
       })
     }, 'movienight');
 
-    auth = getAuth(app);
+    auth = initializeAuth(app, { persistence: inMemoryPersistence });
+    if (import.meta.env.DEV && import.meta.env.VITE_USE_EMULATORS === 'true') {
+      connectAuthEmulator(auth, 'http://127.0.0.1:9199', { disableWarnings: true });
+      connectFirestoreEmulator(db, '127.0.0.1', 8180);
+    }
     isFirebaseInitialized = true;
     console.log("[Firebase] Initialized with offline persistence.");
   } else {
-    console.warn("[Firebase] Configuration incomplete. Falling back to local mode.");
+    console.warn("[Firebase] Configuration incomplete. Device authorization is unavailable.");
   }
 } catch (error) {
   console.error("Firebase initialization error", error);

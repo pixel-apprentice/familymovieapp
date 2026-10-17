@@ -14,6 +14,7 @@ All AI coding agents (Antigravity, Codex, etc.) and human contributors must cons
 | **Issue Tracking (Local)** | [`docs/agents/issue-tracker.md`](file:///c:/Antigravity/familymovienight/docs/agents/issue-tracker.md) | Local markdown conventions in `.scratch/` (No external tracker) |
 | **Browser Test Isolation** | [`docs/agents/testing.md`](docs/agents/testing.md) | Read before running Playwright or interacting with test data |
 | **Proposed Trusted-Device Access** | [`docs/trusted-device-access-plan.md`](docs/trusted-device-access-plan.md) | Read when reviewing the proposed authentication migration; agreed product decisions, technical review points, and rollout criteria, not current behavior or rollout authorization |
+| **Trusted-Device Implementation** | [`docs/trusted-device-implementation.md`](docs/trusted-device-implementation.md) | Local implementation, isolated checks, required secrets and outstanding coordinated rollout |
 | **PWA Branding** | [`.agents/skills/PWA_MANAGEMENT.md`](.agents/skills/PWA_MANAGEMENT.md) | Read when changing app names, icons, manifest, or iOS branding; manual reference, not a discoverable `SKILL.md` skill |
 | **Watchlist UI Specs** | [`docs/watchlist-redesign-plan.md`](file:///c:/Antigravity/familymovienight/docs/watchlist-redesign-plan.md) | Mobile/desktop layouts, rating shelf, and poster grid architecture |
 | **Forensic Incident History** | [`docs/history-recovery-and-audit-walkthrough.md`](file:///c:/Antigravity/familymovienight/docs/history-recovery-and-audit-walkthrough.md) | Historical LevelDB recovery archive, protobuf decoding, and remediation log |
@@ -28,7 +29,7 @@ The application infrastructure spans distinct Google Cloud / Firebase and Cloudf
 | Role / Target | Environment | Resources | Primary Command / Target |
 | :--- | :--- | :--- | :--- |
 | **Production Web (CDN)** | Cloudflare Pages | Live Web PWA (`movies.guiditta.net`) behind Zero Trust | `npx wrangler pages deploy dist --project-name family-movie-night` |
-| **Backend & Database** | Google Cloud / Firebase (`family-movie-night-a0ee5`) | Firestore instance `movienight`, Cloud Functions (`functions/`), Security Rules | `npx firebase deploy --only functions --project family-movie-night-a0ee5` |
+| **Backend & Database** | Google Cloud / Firebase (`family-movie-night-a0ee5`) | Firestore instance `movienight`, Firebase Auth, Security Rules; `functions/` now contains a retirement candidate | `npx firebase deploy --only functions --project family-movie-night-a0ee5` |
 | **Legacy CDN / Preview** | Firebase Hosting (`gen-lang-client-0712399561`) | Static preview hosting (`https://gen-lang-client-0712399561.web.app`) | `npx firebase deploy --only hosting --project gen-lang-client-0712399561` |
 
 ### Production URLs & Access Points
@@ -37,11 +38,14 @@ The application infrastructure spans distinct Google Cloud / Firebase and Cloudf
 - **Legacy Preview**: `https://gen-lang-client-0712399561.web.app/?invite=familypizza`
 
 ### Build & Deploy Sequence
+
+The trusted-device migration is implemented locally but **not deployed**. Follow the [coordinated cutover prerequisites](docs/trusted-device-implementation.md#remaining-staging-and-production-steps); these commands are operational references, not authorization to release the candidate or retire an endpoint. Do not deploy the Google API tombstone independently before its replacement is ready.
 ```powershell
 # 1. Typecheck the TypeScript codebase (MANDATORY: npm run build does not run tsc)
 npx tsc --noEmit
+npm run typecheck:edge
 
-# 2. Compile production bundle into dist/ (generates service worker and PWA manifest)
+# 2. Compile frontend, service worker and Pages _worker.js together into dist/
 npm run build
 
 # 3. Deploy frontend to Cloudflare Pages (Production)
@@ -60,24 +64,24 @@ npx firebase deploy --only functions --project family-movie-night-a0ee5
 
 ## 3. Access Control & Security Model
 
-Treat edge access, the client gateway, and database authorization as separate boundaries:
+Treat Cloudflare ingress, device authorization, and direct database access as separate boundaries. Current source implements the explicitly requested trusted-device migration. Production remains on the previous deployment until coordinated cutover; source rules do not prove deployed permissions.
 
-### 1. Edge Access Layer (Cloudflare Zero Trust)
-- Reported configuration is listed above. A hostname bypass in client code does not prove that Access is enabled or establish which origins it protects.
-- Client invite gating and edge Access do not authenticate direct Firestore requests; database authorization is evaluated separately by Firestore rules.
+### 1. Pages Edge and Device Trust
+- `edge/index.ts` is bundled into Pages advanced-mode `_worker.js`; `/auth/*` and `/api/*` share the Pages origin. Do not attach a competing standalone Worker route.
+- A Cloudflare-observed trusted home address automatically enrolls devices. Remote enrollment verifies a signed Access assertion for an approved family email. HttpOnly, Secure, host-bound cookies carry private device credentials; only verifier hashes are stored server-side.
+- Only the configured owner email can elevate to manage devices, trusted addresses, and enrollment pause. Home trust alone grants no owner role. Missing secrets or invalid credentials fail closed.
+- Inspect current Access configuration before rollout. Dedicated family/owner completion policies, preview protections, and the existing main-site gate must be coordinated as described in the implementation handoff.
 
-### 2. Client-Side Passkey Gateway (`SecurityGateway`)
-- **Source Location**: Defined directly in [`src/App.tsx`](file:///c:/Antigravity/familymovienight/src/App.tsx) (lines ~20–118). Note: `src/components/SecurityGateway.tsx` was consolidated into `App.tsx` and does not exist.
-- **Storage Key**: `fmn_invite_code` in `localStorage`.
-- **Passkey Value**: Matches `import.meta.env.VITE_FAMILY_INVITE_CODE` or defaults to `'familypizza'`.
-- **Domain Auto-Bypass**: When accessed on hostname `'movies.guiditta.net'`, `SecurityGateway` automatically sets `fmn_invite_code` in `localStorage` and grants access immediately without a challenge.
-- **Magic Link Bypass**: Visiting with query parameter `?invite=familypizza` authorizes the device, saves `fmn_invite_code`, and cleans the URL via `navigate(location.pathname, { replace: true })`.
-- **Manual Challenge Form**: Users visiting other hosts without a saved key or query parameter are shown an access code PIN form.
+### 2. Client Authentication Gate
+- `src/contexts/AuthContext.tsx` gates the app before data listeners mount. Firebase custom tokens are minted at the edge, exchanged through the SDK, and kept with in-memory Auth persistence.
+- `SecurityGateway`, hostname auto-bypass, invite-code authorization, anonymous sign-in, and browser startup seeding were removed. Missing Firebase configuration does not authorize a local-data fallback.
+- Browser storage can require reenrollment. Logout/revocation cannot remotely erase data already downloaded. Cooperative session checks gate the UI; they are not direct Firestore revocation enforcement.
 
-### 3. Firestore Security Rules & Firebase Auth Bypass
-- Incident history reports Firebase Auth / Identity Platform disabled or soft-deleted. The client still attempts anonymous sign-in; its current cloud availability was not checked in this documentation pass.
-- Current family operations must work without Firebase authentication. An Auth failure does not disable Firestore: local mode requires `db` to be null, as explained in the [test runbook](docs/agents/testing.md).
-- **Compatibility Requirement**: Preserve the current unauthenticated family operations unless an authentication migration is explicitly requested. `isValidMovie()` currently checks only the movie title's type and length; it does not validate the complete movie schema or authorize family membership. Consult `firestore.rules` for the separate movie and metadata permissions.
+### 3. Database Authorization and Revocation
+- Candidate `firestore.rules` require `request.auth.token.family_device == true`, with bounded schema validation. No per-read device-document lookups are used. Auth/config/audit collections are private to the server.
+- Edge revocation immediately denies subsequent edge requests; Firebase UID disablement and refresh-token invalidation limit direct database access after existing ID tokens expire, roughly one hour. Pending Firebase revocations are reported and retryable.
+- The implementation pass observed enabled Firebase Auth and public database reads in the old deployment. Earlier incident claims that Auth is disabled are historical. Production exposure remains until coordinated rules/API cutover; never restore public rules as a rollback.
+- All database tests must use explicit `demo-*` emulators or a disposable staging project. See the [isolation runbook](docs/agents/testing.md).
 
 ---
 

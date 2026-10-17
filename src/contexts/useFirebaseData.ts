@@ -44,13 +44,16 @@ export function useFirebaseData() {
   }, [movies]);
 
   useEffect(() => {
-    // If db is not initialized, fall back to local mode
+    if (authLoading || !user) {
+      setMovies([]);
+      setIsInitializing(authLoading);
+      return;
+    }
+    // Authentication failure never grants access through a stale local cache.
     if (!db) {
-      if (localMovies.length > 0) setMovies(localMovies);
-      setCurrentTurnIndex(localTurn);
+      setMovies([]);
       setIsInitializing(false);
-      setIsLocalMode(true);
-      setSyncStatus('local-only');
+      setSyncStatus('offline');
       return;
     }
 
@@ -64,7 +67,10 @@ export function useFirebaseData() {
       setIsInitializing(false);
     }, (error) => {
       logger.error('Firestore movies sync failed:', error);
-      if (localMovies.length > 0) setMovies(localMovies);
+      if (error.code === 'permission-denied' || error.code === 'unauthenticated') {
+        setMovies([]);
+        window.dispatchEvent(new Event('fmn:authorization-lost'));
+      }
       setSyncStatus('offline');
       setIsInitializing(false);
     });

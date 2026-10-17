@@ -7,6 +7,7 @@ import { SearchPreferencesPanel } from '../components/stats/SearchPreferencesPan
 import { DataManagementPanel } from '../components/stats/DataManagementPanel';
 import { DataStatusPanel } from '../components/stats/DataStatusPanel';
 import { WrappedPanel } from '../components/stats/WrappedPanel';
+import { DeviceAccessPanel } from '../components/stats/DeviceAccessPanel';
 import { AlertCircle, Terminal, Copy, Trash2, Check } from 'lucide-react';
 import { ErrorLog } from '../utils/logger';
 import { toast } from 'sonner';
@@ -53,6 +54,7 @@ export function StatsPage() {
 
       <SearchPreferencesPanel />
 
+      <DeviceAccessPanel />
       <DataManagementPanel />
 
       <UserStatsPanel />

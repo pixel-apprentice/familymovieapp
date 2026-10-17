@@ -16,3 +16,10 @@ coverage/
 
 # Local Scratchpad/Bins
 scratch/
+.tools/
+.test-build/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+firestore-debug.log
+ui-debug.log

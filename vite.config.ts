@@ -154,7 +154,11 @@ export default defineConfig(({ mode }) => {
       hmr: process.env.DISABLE_HMR !== 'true',
       proxy: {
         '/api': {
-          target: 'https://us-central1-family-movie-night-a0ee5.cloudfunctions.net',
+          target: 'http://127.0.0.1:8788',
+          changeOrigin: true,
+        },
+        '/auth': {
+          target: 'http://127.0.0.1:8788',
           changeOrigin: true,
         },
       },

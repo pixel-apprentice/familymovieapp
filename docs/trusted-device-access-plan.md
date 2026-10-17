@@ -4,7 +4,7 @@ Date: 2026-10-17 (America/New_York)
 
 Baseline: `29acc7f`
 
-Status: revised after Antigravity engineering review; product decisions agreed, implementation and deployment not started.
+Status: implemented locally after Antigravity engineering review; not deployed. See the [implementation and rollout handoff](trusted-device-implementation.md) for passing checks, configuration, and remaining staging work. The phased checklist below remains the rollout acceptance criteria; local completion does not establish production acceptance.
 
 Revision decisions: consolidate application backend logic on Cloudflare Pages advanced mode, sign Firebase custom tokens at the edge, use claim-only Firestore authorization with bounded revocation delay, add owner-controlled one-click home-IP updates, and purge bundled seed history as the first implementation phase. This supersedes the original Worker-to-Google-Functions bridge and per-operation device-document lookups in rules.
 
@@ -14,7 +14,7 @@ Make Family Movie Night easy for the family to open while protecting the movie d
 
 Antigravity: review this proposal against the current checkout and cloud configuration. Identify material security gaps, unnecessary complexity, migration hazards, and simpler alternatives that preserve the agreed behavior. Distinguish blockers from optional improvements and explain each proposed deviation. This artifact requests review, not implementation or changes to live services, rules, policies, or data.
 
-Read [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), the [domain guide](agents/domain.md), and [test isolation](agents/testing.md) before acting. This proposal does not describe the current authentication implementation and does not itself authorize rollout.
+Read [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), the [domain guide](agents/domain.md), and [test isolation](agents/testing.md) before acting. The baseline evidence below describes the pre-migration deployment; consult the implementation handoff for current source. This proposal does not itself authorize production rollout.
 
 ## Agreed product decisions
 

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "family-movie-night",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-10-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  },
+  "vars": {
+    "APP_ORIGIN": "https://movies.guiditta.net",
+    "GOOGLE_PROJECT_ID": "family-movie-night-a0ee5"
+  }
+}

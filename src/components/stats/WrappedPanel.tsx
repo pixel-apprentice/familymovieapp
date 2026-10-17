@@ -1,3 +1,4 @@
+import { apiFetch as fetch } from '../../services/apiClient';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Star, ChevronLeft, ChevronRight, Sparkles, X, Trophy, Film, Zap, Heart } from 'lucide-react';

@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { initializeApp, deleteApp } from 'firebase/app';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, collection, terminate } from 'firebase/firestore';
+import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+const projectId = 'demo-fmn';
+if (process.env.FIRESTORE_EMULATOR_HOST !== '127.0.0.1:8180') throw new Error('Refusing rules tests without the isolated localhost emulator.');
+const apps = []; const databases = [];
+function client(name, claims) {
+  const app = initializeApp({ projectId, apiKey: 'test-only', appId: 'test-only' }, name); apps.push(app);
+  const db = getFirestore(app, 'movienight'); databases.push(db);
+  connectFirestoreEmulator(db, '127.0.0.1', 8180, claims ? { mockUserToken: { sub: name, user_id: name, ...claims } } : undefined);
+  return db;
+}
+const movie = { title: 'Synthetic Fixture', pickedBy: 'Mom', status: 'watched', ratings: { Mom: 3.5, Dad: 0, Jack: 0.5 }, date: 'Unknown' };
+const value = v => typeof v === 'string' ? {stringValue:v} : typeof v === 'number' ? {doubleValue:v} : typeof v === 'boolean' ? {booleanValue:v} : Array.isArray(v) ? {arrayValue:{values:v.map(value)}} : {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,value(x)]))}};
+async function seed(path, data) {
+  const response = await fetch(`http://127.0.0.1:8180/v1/projects/${projectId}/databases/movienight/documents/${path}`, { method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},body:JSON.stringify({fields:value(data).mapValue.fields}) });
+  assert.equal(response.status,200,await response.text());
+}
+try {
+  await seed('movies/fixture',movie);
+  await seed('movies/legacy',{...movie, legacyNote:'Preserve this field'});
+  await seed('metadata/config',{isSeeded:true,currentTurnIndex:0,profiles:[{id:'Mom',name:'Mom',color:'#000'}]});
+  await seed('_authConfig/home',{paused:false,ipv4:'203.0.113.7'});
+  const guest=client('guest'); const anonymous=client('anonymous',{}); const falseClaim=client('falseClaim',{family_device:false}); const family=client('family',{family_device:true});
+  let checks=0;
+  const allowed=async promise=>{await assertSucceeds(promise);checks++;};
+  const denied=async promise=>{await assertFails(promise);checks++;};
+  for(const db of [guest,anonymous,falseClaim]) {
+    await denied(getDoc(doc(db,'movies/fixture')));
+    await denied(getDocs(collection(db,'movies')));
+    await denied(setDoc(doc(db,'movies/new'),movie));
+    await denied(updateDoc(doc(db,'movies/fixture'),{ratings:{Mom:5}}));
+    await denied(deleteDoc(doc(db,'movies/fixture')));
+  }
+  await allowed(getDocs(collection(family,'movies')));
+  await allowed(setDoc(doc(family,'movies/new'),movie));
+  await allowed(updateDoc(doc(family,'movies/new'),{ratings:{Mom:4.5,Dad:0,Simone:0.5}}));
+  await allowed(updateDoc(doc(family,'movies/new'),{ratings:{}}));
+  for(const ratings of [{Mom:6},{Mom:-1},{Mom:'5'},{Mom:3.25}]) await denied(updateDoc(doc(family,'movies/new'),{ratings}));
+  await denied(updateDoc(doc(family,'movies/new'),{title:''}));
+  await denied(updateDoc(doc(family,'movies/new'),{status:'admin'}));
+  await denied(updateDoc(doc(family,'movies/new'),{secret:'injected'}));
+  await allowed(updateDoc(doc(family,'movies/legacy'),{ratings:{Dad:4.5}}));
+  await denied(updateDoc(doc(family,'movies/legacy'),{legacyNote:'changed'}));
+  await allowed(getDoc(doc(family,'metadata/config')));
+  await allowed(updateDoc(doc(family,'metadata/config'),{currentTurnIndex:0}));
+  await denied(updateDoc(doc(family,'metadata/config'),{isSeeded:false}));
+  await denied(deleteDoc(doc(family,'metadata/config')));
+  await denied(setDoc(doc(family,'metadata/another'),{currentTurnIndex:0}));
+  await allowed(setDoc(doc(family,'metadata/pulse'),{type:'rating',target:'all',timestamp:Date.now(),userName:'Mom',movieTitle:'Synthetic Fixture',value:4.5}));
+  for(const path of ['_authConfig/home','_authSessions/device','_authOwner/owner','_authAudit/entry','_authFlows/flow','_authRate/rate']) {
+    await denied(getDoc(doc(family,path))); await denied(setDoc(doc(family,path),{family_device:true}));
+  }
+  await allowed(deleteDoc(doc(family,'movies/new')));
+  console.log(`Passed ${checks} rules checks against named movienight database in the isolated demo-fmn emulator. No production access.`);
+} finally {
+  await Promise.all(databases.map(db=>terminate(db)));
+  await Promise.all(apps.map(app=>deleteApp(app)));
+}
