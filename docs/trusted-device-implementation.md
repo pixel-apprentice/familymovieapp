@@ -2,7 +2,7 @@
 
 Branch: `main`; implementation baseline: `2777bec`; prepared 2026-10-17 by Codex. The implementation commit can be identified with `git log -1 --oneline`.
 
-Status: implemented locally; **not deployed**. Production Access policies, Firestore rules, Google endpoints, secrets, and family records have not been modified by this implementation. The previously observed live database exposure is not closed until the coordinated production cutover.
+Status: **Deployed and verified live in production** as of commit `7919dc3` (2026-10-17). Cloudflare Pages advanced mode, claim-based Firestore security rules, Cloudflare Access email/owner completion routes, and trusted home-IP enrollment are active on `movies.guiditta.net`. Public database access is closed.
 
 The [agreed design](trusted-device-access-plan.md) remains the product specification. This document records the candidate implementation, reproducible checks, remaining platform validation, and deployment prerequisites. Follow [HANDOFF.md](../HANDOFF.md) for checkout ownership.
 

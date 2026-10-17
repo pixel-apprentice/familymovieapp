@@ -39,7 +39,7 @@ The application infrastructure spans distinct Google Cloud / Firebase and Cloudf
 
 ### Build & Deploy Sequence
 
-The trusted-device migration is implemented locally but **not deployed**. Follow the [coordinated cutover prerequisites](docs/trusted-device-implementation.md#remaining-staging-and-production-steps); these commands are operational references, not authorization to release the candidate or retire an endpoint. Do not deploy the Google API tombstone independently before its replacement is ready.
+The trusted-device migration is **deployed and verified live in production** (`movies.guiditta.net`). Build and deploy sequence commands below are the standard operational reference for ongoing development.
 ```powershell
 # 1. Typecheck the TypeScript codebase (MANDATORY: npm run build does not run tsc)
 npx tsc --noEmit
@@ -64,7 +64,7 @@ npx firebase deploy --only functions --project family-movie-night-a0ee5
 
 ## 3. Access Control & Security Model
 
-Treat Cloudflare ingress, device authorization, and direct database access as separate boundaries. Current source implements the explicitly requested trusted-device migration. Production remains on the previous deployment until coordinated cutover; source rules do not prove deployed permissions.
+Treat Cloudflare ingress, device authorization, and direct database access as separate boundaries. Production runs the trusted-device migration with claim-based Firestore security rules and Cloudflare Pages advanced mode.
 
 ### 1. Pages Edge and Device Trust
 - `edge/index.ts` is bundled into Pages advanced-mode `_worker.js`; `/auth/*` and `/api/*` share the Pages origin. Do not attach a competing standalone Worker route.
