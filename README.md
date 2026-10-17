@@ -7,12 +7,12 @@ A real-time Progressive Web App (PWA) and living dashboard for organizing family
 ## ✨ Features
 
 - **Curated Watchlist & History**: Track upcoming queue picks, watched archive, theatrical release years, and high-resolution poster art.
-- **Family Member Ratings**: Half-star precision (1.0 to 5.0) ratings for Jack, Simone, Mom, and Dad, with quick-rate shelves for recent movie nights.
+- **Family Member Ratings**: Half-star precision ratings for Jack, Simone, Mom, and Dad, with quick-rate shelves for recent movie nights.
 - **Real-Time Pulse Sync**: Instant multi-device updates across phones, tablets, and desktops using Cloud Firestore.
 - **TMDB & Poster Integration**: Automatic metadata, synopsis, genre categorization, and YouTube theatrical trailer embeds via The Movie Database (TMDB).
 - **Progressive Web App (PWA)**: Installable standalone app on iOS, Android, and macOS/Windows with offline asset caching via Workbox (`vite-plugin-pwa`).
 - **iOS Safari Polish**: Tailored edge-to-edge support with safe-area insets (`viewport-fit=cover`), touch highlight resets, and 16px input font sizing to prevent unwanted mobile zoom.
-- **Dual-Layer Security**: Protected at the edge by Cloudflare Zero Trust Access on `movies.guiditta.net` (family Google OAuth / OTP whitelist) and in-app passkey gateway (`SecurityGateway`).
+- **Access Gateway**: Client invite gating and a reported Cloudflare Access deployment on `movies.guiditta.net`; see [access boundaries and verification limits](AGENTS.md#3-access-control--security-model).
 
 > [!NOTE]
 > **Decommissioned TV / Couch Mode**: Legacy Google Cast (CAF) sender integrations and the experimental `/couch` route were decommissioned in commit `a737843` in favor of the unified Web PWA experience.
@@ -57,6 +57,8 @@ Key configuration variables:
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
+
+Agents should start with [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md). Before browser tests, follow [test isolation](docs/agents/testing.md); localhost can still connect to live services.
 
 ---
 

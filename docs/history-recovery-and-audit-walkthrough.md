@@ -267,7 +267,8 @@ Conducted an audit across 5 health vectors and resolved all identified items:
 
 ```powershell
 # 1. Switch to the target commit or branch
-git switch <target-branch-or-commit>
+git switch <target-branch>
+# For a commit instead: git switch --detach <target-commit>
 
 # 2. Recompile production bundle
 npm run build
