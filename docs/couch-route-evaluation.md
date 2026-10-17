@@ -1,6 +1,11 @@
 # Couch Route Runtime Evaluation
 
-This note describes what executes when a user visits `/couch`.
+> [!WARNING]
+> **HISTORICAL / ARCHIVED REFERENCE ONLY**:
+> Couch Mode, the `/couch` bootstrap route, TV sync hooks, and the CAF v3 Cast receiver were **fully decommissioned in commit `a737843`** in favor of the mobile/desktop Web PWA.
+> Agents MUST NOT reintroduce TV casting, Chromecast CAF SDK scripts, or Couch mode routing. This document is retained solely for historical forensic context.
+
+This note describes what executed when a user visited `/couch` prior to decommissioning.
 
 ## Route entry
 

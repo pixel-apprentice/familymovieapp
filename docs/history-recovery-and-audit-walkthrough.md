@@ -1,5 +1,10 @@
 # Walkthrough: Concept A Redesign (Curated Watchlist & Inbox)
 
+> [!NOTE]
+> **FORENSIC & HISTORICAL ARCHIVE**:
+> This document records historical development waves, the Google Cloud database deletion incident of September 2026, LevelDB forensic recovery, and subsequent audit remediation.
+> Operating instructions here reflect historical recovery state. For current production operating instructions, database safeguards, and deployment commands, refer to [`AGENTS.md`](file:///c:/Antigravity/familymovienight/AGENTS.md).
+
 We redesigned Family Movie Night around your true weekly workflow: **quick capture**, **queue triage**, and **fast post-movie rating logging**, eliminating screen-dominating clutter.
 
 ---
@@ -227,6 +232,9 @@ Extracted and restored historical ratings that were cached on disk prior to the 
 - Added 3 previously missing user-created movies (*Happy Gilmore*, *The Mitchells vs. the Machines*, *Ocean's 8*) with their full TMDB posters, dates, and summaries.
 - Re-synchronized `backup_movies.json` in the git repository with the 100-movie live catalog and committed the updated snapshot.
 
+> [!IMPORTANT]
+> **Baseline Catalog Note**: The 100-movie catalog count (90 watched history, 10 queue) represents a dated point-in-time recovery baseline as of Wave 7 (September 2026). As the family adds or archives movies, this count will evolve naturally. Agents must NEVER mutate or overwrite live Firestore records simply to force the catalog back to 100 movies.
+
 ---
 
 ## Wave 8: Codebase Audit & Hygiene Remediation
@@ -251,14 +259,27 @@ Conducted an audit across 5 health vectors and resolved all identified items:
 
 ---
 
-## Instant Rollback Instructions
+## Rollback Instructions
 
-All changes are committed safely to the dedicated branch `redesign/curated-watchlist`. If you ever want to revert completely to the exact previous design:
+> [!WARNING]
+> **Rebuild Required**: Switching git branches (`git switch` or `git checkout`) alone **does not rebuild the compiled `dist/` directory**.
+> You must run `npm run build` after checking out an older branch/commit before executing any deployment commands.
 
 ```powershell
-git switch main
+# 1. Switch to the target commit or branch
+git switch <target-branch-or-commit>
+
+# 2. Recompile production bundle
+npm run build
+
+# 3. Deploy rebuilt dist/ to target environment
+# Cloudflare Pages (Production):
+npx wrangler pages deploy dist --project-name family-movie-night
+
+# Firebase Hosting (Legacy Preview):
 npx firebase deploy --only hosting --project gen-lang-client-0712399561
 ```
+
 
 
 

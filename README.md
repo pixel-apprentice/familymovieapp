@@ -1,33 +1,39 @@
 # 🎬 Family Movie Night
 
-A real-time Progressive Web App (PWA) and living dashboard for organizing family movie nights, tracking watchlists, capturing individual family member ratings, and synchronizing live watch parties.
+A real-time Progressive Web App (PWA) and living dashboard for organizing family movie nights, tracking watchlists, logging family member ratings, and staying synchronized across personal devices.
 
 ---
 
 ## ✨ Features
 
-- **Curated Watchlist & History**: Track upcoming picks, watched films, and date history.
-- **Family Member Ratings**: Individual ratings and turn rotation (Mom, Dad, Jack, Simone).
-- **Couch Watch Party & Pulse Sync**: Real-time multi-tab and multi-device state synchronization via Firebase Firestore.
-- **TMDB & Poster Integration**: Automatic high-resolution movie poster, genre, and synopsis lookup.
-- **Progressive Web App (PWA)**: Installable on iOS, Android, and desktop with offline persistence via Workbox.
-- **Chromecast & TV Support**: Google Cast CAF sender integration for big-screen streaming.
+- **Curated Watchlist & History**: Track upcoming queue picks, watched archive, theatrical release years, and high-resolution poster art.
+- **Family Member Ratings**: Half-star precision (1.0 to 5.0) ratings for Jack, Simone, Mom, and Dad, with quick-rate shelves for recent movie nights.
+- **Real-Time Pulse Sync**: Instant multi-device updates across phones, tablets, and desktops using Cloud Firestore.
+- **TMDB & Poster Integration**: Automatic metadata, synopsis, genre categorization, and YouTube theatrical trailer embeds via The Movie Database (TMDB).
+- **Progressive Web App (PWA)**: Installable standalone app on iOS, Android, and macOS/Windows with offline asset caching via Workbox (`vite-plugin-pwa`).
+- **iOS Safari Polish**: Tailored edge-to-edge support with safe-area insets (`viewport-fit=cover`), touch highlight resets, and 16px input font sizing to prevent unwanted mobile zoom.
+- **Dual-Layer Security**: Protected at the edge by Cloudflare Zero Trust Access on `movies.guiditta.net` (family Google OAuth / OTP whitelist) and in-app passkey gateway (`SecurityGateway`).
+
+> [!NOTE]
+> **Decommissioned TV / Couch Mode**: Legacy Google Cast (CAF) sender integrations and the experimental `/couch` route were decommissioned in commit `a737843` in favor of the unified Web PWA experience.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS 4, Motion
-- **Backend & Database**: Firebase Firestore (multi-tab persistent local cache), Firebase Authentication, Cloud Functions
-- **Data & APIs**: The Movie Database (TMDB) API, EmailJS
-- **Testing**: Playwright end-to-end test suite
+- **Frontend**: React 19, TypeScript 5.8, Vite 6, Tailwind CSS 4, Motion (`motion/react`), Lucide React, Sonner
+- **Backend & Database**: Cloud Firestore (Native instance `movienight` in project `family-movie-night-a0ee5`), Cloud Functions (Node.js 22)
+- **Deployment & Hosting**:
+  - **Production Web**: Cloudflare Pages (`family-movie-night` &rarr; [`https://movies.guiditta.net`](https://movies.guiditta.net)) behind Cloudflare Zero Trust Access
+  - **Legacy CDN / Preview**: Firebase Hosting (`gen-lang-client-0712399561` &rarr; `https://gen-lang-client-0712399561.web.app`)
+- **Data & APIs**: TMDB API, Google Gemini API (`@google/genai`), EmailJS
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (v20+ recommended)
+- Node.js (v20+ or v22 recommended)
 - npm or pnpm
 
 ### 1. Installation
@@ -36,15 +42,15 @@ npm install
 ```
 
 ### 2. Environment Setup
-Copy `.env.example` to `.env` and fill in your credentials:
+Copy `.env.example` to `.env` and fill in necessary configuration keys:
 ```bash
 cp .env.example .env
 ```
-Key configuration values:
-- `VITE_FIREBASE_*`: Firebase project credentials
+Key configuration variables:
+- `VITE_FIREBASE_*`: Firebase project credentials (`family-movie-night-a0ee5`)
+- `VITE_FAMILY_INVITE_CODE`: Passkey for device authorization (defaults to `familypizza`)
 - `TMDB_API_KEY`: The Movie Database API key
-- `GEMINI_API_KEY`: Google Gemini API key (optional AI suggestions)
-- `EMAILJS_*`: Notification service keys
+- `GEMINI_API_KEY`: Google Gemini API key (for AI suggestions and annual Wrapped)
 
 ### 3. Development Server
 ```bash
@@ -58,16 +64,33 @@ Open `http://localhost:5173` in your browser.
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Starts Vite development server with hot reload |
-| `npm run build` | Compiles production bundle with PWA service worker generation |
-| `npm run lint` | Runs TypeScript compiler checks (`tsc --noEmit`) |
-| `npm run preview` | Locally previews the production build |
+| `npm run dev` | Starts Vite development server with hot module replacement (`localhost:5173`) |
+| `npx tsc --noEmit` *(or `npm run lint`)* | **Typechecks** the frontend codebase with TypeScript compiler checks |
+| `npm run build` | **Compiles** production bundle into `dist/` with PWA service worker generation (*Note: does not run `tsc`*) |
+| `npm run preview` | Locally serves the compiled production build from `dist/` |
+
+> [!WARNING]
+> **Build vs. Typecheck**: `npm run build` executes `vite build` directly without running `tsc`. Always run `npx tsc --noEmit` before building or committing to verify type safety.
 
 ---
 
-## 💾 Database Backups & Scripts
+## 🔒 Access Gateway & Passkey Behavior
 
-Live Firestore utilities are located in `scripts/`:
-- `backup_live_database.mjs`: Exports full Firestore movie database to JSON.
-- `restore_to_firestore.mjs`: Restores and backfills movies and configuration from backup.
+- **Component**: [`src/App.tsx`](file:///c:/Antigravity/familymovienight/src/App.tsx) (`SecurityGateway`)
+- **Storage Key**: `fmn_invite_code` in `localStorage`
+- **Hostname Auto-Bypass**: Devices accessing `https://movies.guiditta.net` automatically authorize and persist `fmn_invite_code` without a PIN challenge (relying on Cloudflare Zero Trust at the edge).
+- **Magic Link**: URL parameter `?invite=familypizza` authorizes the client, saves the code, and quietly strips the parameter using `history.replaceState`.
+- **Manual Form**: If visited on other origins without a query parameter, displays an access PIN prompt.
 
+---
+
+## 💾 Database Safeguards & Scripts
+
+Maintenance scripts reside in `scripts/`:
+- `backup_live_database.mjs`: Exports Firestore movie catalog to JSON (`backup_movies.json`).
+- `restore_to_firestore.mjs`: Restores catalog data to Firestore.
+
+> [!CAUTION]
+> - Always target database instance `movienight` (never default, which was deleted).
+> - Family star ratings support half-stars (3.5, 4.5). REST scripts must handle both `doubleValue` and `integerValue`.
+> - Never execute restore or mutating test scripts against the live production database during routine checks.
