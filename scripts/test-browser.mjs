@@ -70,6 +70,7 @@ try{
  await page.getByLabel('Device name').press('Tab');await labeled;
  await page.screenshot({path:'.test-build/device-access.png',fullPage:true});
  await page.getByRole('button',{name:'Forget this device'}).click();
+ await page.waitForURL(url => url.searchParams.has('signedOut'));
  await page.getByRole('button',{name:'Verify family email',exact:true}).waitFor();
  assert.ok(new URL(page.url()).search.includes('signedOut'));
  // External posters/fonts are intentionally blocked; no production Auth/Firestore/API calls are allowed.
