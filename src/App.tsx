@@ -19,7 +19,7 @@ import { MovieDetailPage } from './pages/MovieDetailPage';
 
 function AppContent() {
   const { loading: authLoading } = useAuth();
-  const { isInitializing, pushPulseEvent } = useData();
+  const { isInitializing, initializationError, pushPulseEvent } = useData();
   const location = useLocation();
 
   // PWA Update Notification
@@ -41,6 +41,15 @@ function AppContent() {
   }, [pushPulseEvent]);
 
   const isBooting = authLoading || isInitializing;
+
+  if (initializationError) return <main className="min-h-screen flex items-center justify-center bg-theme-base text-theme-text px-6">
+    <section className="max-w-sm space-y-5 text-center">
+      <div className="text-5xl" aria-hidden="true">🍕</div>
+      <h1 className="text-2xl font-bold">Your movie list is taking too long</h1>
+      <p role="alert">{initializationError}</p>
+      <button className="w-full rounded-xl p-3 bg-theme-primary text-theme-base font-bold" onClick={() => window.location.reload()}>Reload movie list</button>
+    </section>
+  </main>;
 
   if (isBooting) {
     return (

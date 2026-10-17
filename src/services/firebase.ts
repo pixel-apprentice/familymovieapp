@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
+import { initializeFirestore, memoryLocalCache, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 import { initializeAuth, inMemoryPersistence, connectAuthEmulator } from 'firebase/auth';
 import { connectFirestoreEmulator } from 'firebase/firestore';
 
@@ -15,6 +15,10 @@ const firebaseConfig = {
 let db: any = null;
 let auth: any = null;
 let isFirebaseInitialized = false;
+// Safari can leave IndexedDB operations pending after a sign-in navigation.
+// Device trust lives in the HttpOnly cookie and does not need a disk movie cache.
+const isSafari = typeof navigator !== 'undefined' && /AppleWebKit/.test(navigator.userAgent)
+  && !/(Chrome|Chromium|Edg|OPR)\//.test(navigator.userAgent);
 
 try {
   if (
@@ -29,9 +33,10 @@ try {
     console.log("[Firebase] Configuration found, initializing...");
     const app = initializeApp(firebaseConfig);
 
-    // Enable offline persistence with multi-tab support (Option 1 + 2 combo)
+    // Keep Safari off its fragile IndexedDB startup path; other browsers retain
+    // the existing persistent cache and multi-tab behavior.
     db = initializeFirestore(app, {
-      localCache: persistentLocalCache({
+      localCache: isSafari ? memoryLocalCache() : persistentLocalCache({
         tabManager: persistentMultipleTabManager()
       })
     }, 'movienight');
@@ -42,7 +47,7 @@ try {
       connectFirestoreEmulator(db, '127.0.0.1', 8180);
     }
     isFirebaseInitialized = true;
-    console.log("[Firebase] Initialized with offline persistence.");
+    console.log(`[Firebase] Initialized with ${isSafari ? 'memory' : 'persistent'} movie cache.`);
   } else {
     console.warn("[Firebase] Configuration incomplete. Device authorization is unavailable.");
   }

@@ -10,7 +10,7 @@ export interface Device {
 }
 interface Flow { hash: string; createdAt: number; remember: boolean; owner: boolean; consumed: boolean }
 interface Owner { hash: string; expiresAt: number }
-export interface Home { ipv4?: string; ipv6?: string; paused: boolean; updatedAt?: number }
+export interface Home { ipv4?: string; ipv6?: string; ipv6Subnet?: string | null; paused: boolean; updatedAt?: number }
 export interface Dependencies {
   store: Store;
   mint(uid: string): Promise<string>;
@@ -39,6 +39,16 @@ export function clientIp(request: Request) {
     if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(value) || value.split('.').some(v => Number(v) > 255 || (v.length > 1 && v[0] === '0'))) throw new Error();
     return value;
   } catch { throw new HttpError(403, 'Could not verify this network.'); }
+}
+// A single LAN /64, explicitly approved by the owner; never infer an ISP range.
+function ipv6Subnet(ip: string): string | null {
+  if (!/^[23][0-9a-f]{0,3}:/i.test(ip)) return null;
+  const [left, right] = ip.toLowerCase().split('::');
+  const first = left ? left.split(':') : [];
+  const last = right ? right.split(':') : [];
+  const parts = ip.includes('::') ? [...first, ...Array(8 - first.length - last.length).fill('0'), ...last] : first;
+  if (parts.length !== 8 || parts.some(part => !/^[0-9a-f]{1,4}$/.test(part))) return null;
+  return parts.slice(0, 4).map(part => parseInt(part, 16).toString(16)).join(':') + '::/64';
 }
 export function checkConfig(request: Request, env: Env) {
   if (!env.APP_ORIGIN || !env.APP_ORIGIN.startsWith('https://') || new URL(request.url).origin !== env.APP_ORIGIN) throw new HttpError(403, 'Use the approved Movie Night address.');
@@ -121,7 +131,7 @@ export async function authRoute(request: Request, env: Env, deps: Dependencies):
     if (cookie(request, DEVICE) && path === '/auth/bootstrap') device = await renew(request, deps);
     else {
       const home = await deps.store.get<Home>('_authConfig/home');
-      if (!home || home.data.paused || (home.data.ipv4 !== ip && home.data.ipv6 !== ip)) return json({ authorized: false }, 401);
+      if (!home || home.data.paused || (home.data.ipv4 !== ip && home.data.ipv6 !== ip && (!home.data.ipv6Subnet || home.data.ipv6Subnet !== ipv6Subnet(ip)))) return json({ authorized: false }, 401);
       await throttle(deps, 'enroll', ip, 12, 3600000);
       device = await newDevice(deps, true, 'home');
       await audit(deps, 'home-enrollment', { deviceId: device.id });
@@ -169,8 +179,10 @@ export async function authRoute(request: Request, env: Env, deps: Dependencies):
       return json({ devices: devices.map(d => ({ id: d.id, label: d.data.label, createdAt: d.data.createdAt, lastSeen: d.data.lastSeen, method: d.data.method, revoked: d.data.revoked, pendingFirebaseRevoke: d.data.pendingFirebaseRevoke || false })), home: home?.data || { paused: true }, currentIp: clientIp(request) });
     }
     if (path === '/api/admin/home-network/current' && request.method === 'POST') {
+      const input = await body(request);
       const ip = clientIp(request); const entry = await deps.store.get<Home>('_authConfig/home');
       const home: Home = { ...(entry?.data || { paused: true }), [ip.includes(':') ? 'ipv6' : 'ipv4']: ip, updatedAt: now };
+      if (ip.includes(':')) home.ipv6Subnet = input.trustIpv6Subnet === true ? ipv6Subnet(ip) : null;
       await deps.store.set('_authConfig/home', home, entry?.version || 'new');
       await audit(deps, 'home-address-set', { address: ip }); return json({ home });
     }

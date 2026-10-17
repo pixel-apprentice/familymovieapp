@@ -13,6 +13,7 @@ export function useFirebaseData() {
   const { user, loading: authLoading, error: authError } = useAuth();
   const [movies, setMovies] = useState<Movie[]>([]);
   const [isInitializing, setIsInitializing] = useState(true);
+  const [initializationError, setInitializationError] = useState<string | null>(null);
   
   const [profiles, setProfiles] = usePersistence<FamilyProfile[]>(
     CACHE_KEYS.PROFILES, 
@@ -59,13 +60,20 @@ export function useFirebaseData() {
 
     setIsLocalMode(false);
     setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+    setInitializationError(null);
+    const loadingTimeout = window.setTimeout(() => {
+      setInitializationError('You are signed in, but the movie list could not finish loading. Check your connection and reload.');
+    }, 15000);
 
     const unsubscribeMovies = onSnapshot(collection(db, 'movies'), (snapshot) => {
       const moviesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Movie));
       setMovies(moviesData);
+      clearTimeout(loadingTimeout);
+      setInitializationError(null);
       setSyncStatus(navigator.onLine ? 'synced' : 'offline');
       setIsInitializing(false);
     }, (error) => {
+      clearTimeout(loadingTimeout);
       logger.error('Firestore movies sync failed:', error);
       if (error.code === 'permission-denied' || error.code === 'unauthenticated') {
         setMovies([]);
@@ -102,6 +110,7 @@ export function useFirebaseData() {
     });
 
     return () => {
+      clearTimeout(loadingTimeout);
       unsubscribeMovies();
       unsubscribeConfig();
       unsubPulse();
@@ -312,6 +321,7 @@ export function useFirebaseData() {
     pushPulseEvent,
     clearData,
     isInitializing,
+    initializationError,
     authError
   };
 }

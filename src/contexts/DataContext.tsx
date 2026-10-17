@@ -10,6 +10,7 @@ interface DataContextType {
   currentTurnIndex: number;
   isLocalMode: boolean;
   isInitializing: boolean;
+  initializationError: string | null;
   syncStatus: 'synced' | 'syncing' | 'offline' | 'local-only';
   authError: Error | null;
   addMovie: (movie: Omit<Movie, 'id'> & { id?: string }) => Promise<void>;
@@ -46,6 +47,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     pushPulseEvent,
     clearData,
     isInitializing,
+    initializationError,
     authError
   } = useFirebaseData();
 
@@ -55,6 +57,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     currentTurnIndex,
     isLocalMode,
     isInitializing,
+    initializationError,
     syncStatus,
     pulseEvent,
     addMovie,
@@ -67,7 +70,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     updateProfiles,
     clearData,
     authError
-  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, syncStatus, pulseEvent, addMovie, updateMovie, removeMovie, markWatched, skipTurn, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
+  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, initializationError, syncStatus, pulseEvent, addMovie, updateMovie, removeMovie, markWatched, skipTurn, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
 
   return (
     <DataContext.Provider value={value}>

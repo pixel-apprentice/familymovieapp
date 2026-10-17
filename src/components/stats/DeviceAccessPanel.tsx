@@ -3,16 +3,18 @@ import { apiFetch, authRequest } from '../../services/apiClient';
 import { useAuth } from '../../contexts/AuthContext';
 
 interface DeviceSummary { id: string; label: string; createdAt: number; lastSeen: number; method: string; revoked: boolean; pendingFirebaseRevoke: boolean }
-interface DeviceList { devices: DeviceSummary[]; home: { ipv4?: string; ipv6?: string; paused: boolean }; currentIp: string }
+interface DeviceList { devices: DeviceSummary[]; home: { ipv4?: string; ipv6?: string; ipv6Subnet?: string | null; paused: boolean }; currentIp: string }
 export function DeviceAccessPanel() {
   const { logout } = useAuth();
   const [data, setData] = useState<DeviceList | null>(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [trustIpv6Subnet, setTrustIpv6Subnet] = useState(false);
   const load = async () => {
     const response = await apiFetch('/api/admin/devices'); const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Owner verification is required.');
     setData(result);
+    setTrustIpv6Subnet(Boolean(result.home.ipv6Subnet));
   };
   const run = async (action: () => Promise<void>) => {
     setBusy(true); setMessage('');
@@ -42,9 +44,10 @@ export function DeviceAccessPanel() {
     {data && <>
       <div className="space-y-3 rounded-xl bg-theme-surface p-4">
         <p>Current connection: <strong>{data.currentIp}</strong></p>
-        <p className="text-sm">Trusted home: {[data.home.ipv4, data.home.ipv6].filter(Boolean).join(' / ') || 'Not set'}</p>
+        <p className="text-sm">Trusted home: {[data.home.ipv4, data.home.ipv6Subnet || data.home.ipv6].filter(Boolean).join(' / ') || 'Not set'}</p>
+        {data.currentIp.includes(':') && <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="text-base mt-1" checked={trustIpv6Subnet} disabled={busy} onChange={e => setTrustIpv6Subnet(e.target.checked)}/>Trust other devices on this home IPv6 network (one /64 Wi-Fi subnet). Enable only on your home connection.</label>}
         <button className={button} disabled={busy} onClick={() => void run(async () => {
-          await authRequest('/api/admin/home-network/current'); await load(); setMessage('This connection is saved as home. No deployment needed.');
+          await authRequest('/api/admin/home-network/current', data.currentIp.includes(':') ? { trustIpv6Subnet } : {}); await load(); setMessage('This connection is saved as home. No deployment needed.');
         })}>Set Current IP as Trusted Home Network</button>
         <label className="flex items-center gap-3"><input type="checkbox" className="text-base" checked={data.home.paused} disabled={busy} onChange={e => {
           const paused = e.target.checked;

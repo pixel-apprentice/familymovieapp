@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium, webkit } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { exportPKCS8 } from 'jose';
 import { build } from 'esbuild';
@@ -18,8 +18,12 @@ let serverOutput='';server.stdout.on('data',d=>{serverOutput+=d;});server.stderr
 let browser;
 try{
  for(let i=0;i<100;i++){if(server.exitCode!==null)throw new Error('Test server failed: '+serverOutput);try{if((await fetch(origin)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));if(i===99)throw new Error('Test server did not start.');}
- browser=await chromium.launch({headless:true});
- const context=await browser.newContext();
+ const browserType=process.env.FMN_TEST_BROWSER==='webkit'?webkit:chromium;
+ browser=await browserType.launch({headless:true});
+ const context=await browser.newContext(process.env.FMN_TEST_BROWSER==='webkit'?{
+   viewport:{width:390,height:844},
+   userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+ }:{});
  const forbidden=[];const requests=[];let trusted=false,owner=false;
  const admin={devices:[{id:'synthetic-device',label:'Synthetic Phone',method:'home',createdAt:Date.now(),lastSeen:Date.now(),revoked:false,pendingFirebaseRevoke:false}],home:{paused:true},currentIp:'203.0.113.7'};
  await context.route('**/*',async route=>{
@@ -46,13 +50,27 @@ try{
    return route.continue();
  });
  const page=await context.newPage();
+ if(process.env.FMN_TEST_STALLED_IDB==='true') await page.addInitScript(()=>{
+   const open=indexedDB.open.bind(indexedDB);
+   indexedDB.open=(name,...args)=>String(name).includes('firestore')?new EventTarget():open(name,...args);
+ });
  await page.addInitScript(()=>localStorage.setItem('fmn_invite_code','familypizza'));
  await page.goto(origin+'/?invite=familypizza');
  await page.getByRole('button',{name:'Verify family email',exact:true}).waitFor();
  assert.equal(await page.getByText('Browser Synthetic Film',{exact:true}).count(),0);
  await page.getByRole('button',{name:'Use my home connection'}).click();
+ if(process.env.FMN_TEST_EXPECT_LOAD_ERROR==='true') {
+   await page.getByRole('button',{name:'Reload movie list',exact:true}).waitFor({timeout:20000});
+   assert.equal(await page.getByText('Browser Synthetic Film',{exact:true}).count(),0);
+   console.log('Passed bounded movie-load failure: a stalled Firestore cache shows a retry screen instead of an endless pizza spinner.');
+ } else {
  await page.getByText('Browser Synthetic Film',{exact:true}).first().waitFor({timeout:20000});
  assert.equal(new URL(page.url()).search,'');
+ if(process.env.FMN_TEST_BROWSER==='webkit' && process.env.FMN_TEST_STALLED_IDB==='true') {
+   await page.reload();
+   await page.getByText('Browser Synthetic Film',{exact:true}).first().waitFor({timeout:20000});
+   console.log('Passed iPhone WebKit sign-in, real emulator movie sync and reload with Firestore IndexedDB permanently stalled.');
+ } else {
  await page.goto(origin+'/stats');await page.getByRole('heading',{name:'Device access',exact:true}).waitFor();
  await page.getByRole('button',{name:'Show trusted devices'}).click();
  await page.getByText('Verify the owner email to manage devices.',{exact:true}).waitFor();
@@ -80,6 +98,8 @@ try{
  const checkbox=page.getByRole('checkbox',{name:'Remember this device'});
  assert.equal(await checkbox.evaluate(el=>getComputedStyle(el).fontSize),'16px');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
- console.log('Passed isolated Chromium gate, real emulator custom-token sign-in and named-database sync, legacy-invite rejection, owner UI, home-IP action, logout, and mobile layout checks. Email/owner endpoints were mocked; no Cloudflare/physical-device validation is claimed.');
+ console.log(`Passed isolated ${browserType.name()} gate, real emulator custom-token sign-in and named-database sync, legacy-invite rejection, owner UI, home-IP action, logout, and mobile layout checks. Stalled Firestore IndexedDB: ${process.env.FMN_TEST_STALLED_IDB==='true'}. Email/owner endpoints were mocked; no physical-device validation is claimed.`);
+ }
+ }
  await context.close();
 }finally{await browser?.close();server.kill();}

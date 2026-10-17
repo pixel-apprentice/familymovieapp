@@ -127,6 +127,24 @@ test('network canonicalization rejects ambiguous IPv4 and recognizes equivalent 
   assert.equal(clientIp(new Request(origin, { headers: { 'CF-Connecting-IP': '2001:0db8:0:0::1' } })), '2001:db8::1');
   assert.throws(() => clientIp(new Request(origin, { headers: { 'CF-Connecting-IP': '127.1' } })));
 });
+
+test('a verified home IPv6 subnet admits another device but not a neighbouring subnet', async () => {
+  const s=setup();
+  await s.store.set('_authConfig/home',{paused:false,ipv6:'2001:db8:abcd:1234::11',ipv6Subnet:'2001:db8:abcd:1234::/64'});
+  assert.equal((await s.request('/auth/bootstrap',{headers:{'CF-Connecting-IP':'2001:db8:abcd:1234::22'}})).status,200);
+  assert.equal((await s.request('/auth/bootstrap',{headers:{'CF-Connecting-IP':'2001:db8:abcd:1235::22'}})).status,401);
+  await s.store.set('_authConfig/home',{paused:false,ipv6Subnet:'2001:db8::/32'});
+  assert.equal((await s.request('/auth/bootstrap',{headers:{'CF-Connecting-IP':'2001:db8:abcd:1234::22'}})).status,401);
+});
+
+test('owner must explicitly choose subnet trust and replacing IPv6 clears an old subnet', async () => {
+  const s=setup();const ownerCookies=await owner(s);
+  const request={cookies:ownerCookies,headers:{'CF-Connecting-IP':'2001:db8:abcd:1234::11'}};
+  assert.equal((await s.request('/api/admin/home-network/current',{...request,body:{trustIpv6Subnet:true}})).status,200);
+  assert.equal((await s.store.get('_authConfig/home')).data.ipv6Subnet,'2001:db8:abcd:1234::/64');
+  await s.request('/api/admin/home-network/current',request);
+  assert.equal((await s.store.get('_authConfig/home')).data.ipv6Subnet,null);
+});
 test('provider calls are throttled before external work', async () => {
   const s = setup(); const device = await home(s); let last;
   for (let i = 0; i < 11; i++) last = await s.request('/api/gemini/test', { method: 'GET', cookies: cookies(device) });
