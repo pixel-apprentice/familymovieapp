@@ -77,8 +77,9 @@ export default defineConfig(({ mode }) => {
           // SPA routing — serve index.html for all navigation requests
           navigateFallback: 'index.html',
 
-          // Don't intercept Vercel API routes or Firebase WebSocket connections
-          navigateFallbackDenylist: [/^\/api\//, /^\/__\//, /^\/firestore\//],
+          // Email/owner completions must reach Access and the edge, even after
+          // the PWA service worker takes control of an installed app.
+          navigateFallbackDenylist: [/^\/auth(?:\/|$)/, /^\/api(?:\/|$)/, /^\/cdn-cgi(?:\/|$)/, /^\/__\//, /^\/firestore\//],
 
           runtimeCaching: [
             // ── TMDB poster images ──────────────────────────────────────────
@@ -131,10 +132,9 @@ export default defineConfig(({ mode }) => {
               },
             },
 
-            // ── Vercel API routes ───────────────────────────────────────────
-            // Never cache — these are server-side functions (email, etc.)
+            // Authentication and provider responses must never enter a cache.
             {
-              urlPattern: /^https?:\/\/[^/]+\/api\/.*/i,
+              urlPattern: /^https?:\/\/[^/]+\/(?:auth|api|cdn-cgi)(?:\/|$)/i,
               handler: 'NetworkOnly',
             },
 

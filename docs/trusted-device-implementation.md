@@ -44,7 +44,7 @@ Use the checked-in `.dev.vars.example` for binding names only. Never put a servi
 
 Verify the service account can perform the required Firestore reads/writes and Firebase Auth user update/import operations only in the intended project. Prefer a custom least-privilege IAM role; do not grant project Owner. Server OAuth bypasses client Firestore rules, so credential containment and handler authorization are essential. Rotate keys with a new key ID, validate the replacement in staging, then remove old keys after overlap. Missing bindings fail closed.
 
-Configure Access completion paths before use, review existing bypass path precedence, and keep the main site gate until rules and legacy API retirement are ready. Enable Pages fail-closed behavior for dynamic-runtime exhaustion. The Wrangler observability settings request logs/traces with query redaction; confirm platform support and retention in staging. Application logs omit credentials, assertions, movie payloads, and provider error bodies.
+Configure Access completion paths before use, review existing bypass path precedence, and keep the main site gate until rules and legacy API retirement are ready. Enable Pages fail-closed behavior for dynamic-runtime exhaustion in both production and preview. Wrangler Pages rejects the Workers `observability` field; inspect redacted application events with Pages Functions logs/tail instead. Persistent log/trace integration is not configured. Application logs omit credentials, assertions, movie payloads, and provider error bodies. The PWA excludes `/auth`, `/api`, and `/cdn-cgi` from SPA navigation caching so email and Cloudflare authorization callbacks reach the network.
 
 Firestore `_authRate`, `_authFlows`, and `_authOwner` records carry expiry information. Plan administrative TTL/cleanup for expired records; client rules never allow this cleanup. Device verifiers are not removed on an inactivity schedule. Rate limits are persisted server-side rather than relying on an isolate-local counter.
 
@@ -58,6 +58,7 @@ npm run typecheck:edge
 npm run build
 npm run test:auth
 npm run test:runtime
+npm run test:pwa
 npm run test:rules:isolated
 npm run test:browser:isolated
 ```

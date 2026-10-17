@@ -16,7 +16,8 @@
     "test:runtime": "node scripts/test-runtime.mjs",
     "test:rules:isolated": "firebase emulators:exec --only firestore --project demo-fmn --config firebase.test.json \"node scripts/test-rules.mjs\"",
     "test:browser:isolated": "firebase emulators:exec --only auth,firestore --project demo-fmn --config firebase.test.json \"node scripts/test-browser.mjs\"",
-    "types:edge": "wrangler types edge/worker-configuration.d.ts --env-file .dev.vars.example --include-runtime=false --strict-vars=false"
+    "types:edge": "wrangler types edge/worker-configuration.d.ts --env-file .dev.vars.example --include-runtime=false --strict-vars=false",
+    "test:pwa": "node scripts/test-pwa.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
