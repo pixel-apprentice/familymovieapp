@@ -23,3 +23,4 @@ scratch/
 !.dev.vars.example
 firestore-debug.log
 ui-debug.log
+backups/
