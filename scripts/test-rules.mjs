@@ -12,7 +12,17 @@ function client(name, claims) {
   return db;
 }
 const movie = { title: 'Synthetic Fixture', pickedBy: 'Mom', status: 'watched', ratings: { Mom: 3.5, Dad: 0, Jack: 0.5 }, date: 'Unknown' };
-const value = v => typeof v === 'string' ? {stringValue:v} : typeof v === 'number' ? {doubleValue:v} : typeof v === 'boolean' ? {booleanValue:v} : Array.isArray(v) ? {arrayValue:{values:v.map(value)}} : {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,value(x)]))}};
+const value = v => (v && typeof v === 'object' && ('integerValue' in v || 'doubleValue' in v || 'stringValue' in v || 'booleanValue' in v || 'nullValue' in v))
+  ? v
+  : typeof v === 'string'
+  ? {stringValue:v}
+  : typeof v === 'number'
+  ? (Number.isInteger(v) ? {integerValue:String(v)} : {doubleValue:v})
+  : typeof v === 'boolean'
+  ? {booleanValue:v}
+  : Array.isArray(v)
+  ? {arrayValue:{values:v.map(value)}}
+  : {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,value(x)]))}};
 async function seed(path, data) {
   const response = await fetch(`http://127.0.0.1:8180/v1/projects/${projectId}/databases/movienight/documents/${path}`, { method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},body:JSON.stringify({fields:value(data).mapValue.fields}) });
   assert.equal(response.status,200,await response.text());
@@ -20,6 +30,7 @@ async function seed(path, data) {
 try {
   await seed('movies/fixture',movie);
   await seed('movies/legacy',{...movie, legacyNote:'Preserve this field'});
+  await seed('movies/legacy-int-tmdb',{title:'The Sheep Detectives',pickedBy:'Jack',status:'wishlist',ratings:{},tmdbId:1301421,releaseYear:'1987'});
   await seed('metadata/config',{isSeeded:true,currentTurnIndex:0,profiles:[{id:'Mom',name:'Mom',color:'#000'}]});
   await seed('_authConfig/home',{paused:false,ipv4:'203.0.113.7'});
   const guest=client('guest'); const anonymous=client('anonymous',{}); const falseClaim=client('falseClaim',{family_device:false}); const family=client('family',{family_device:true});
@@ -43,6 +54,37 @@ try {
   await denied(updateDoc(doc(family,'movies/new'),{secret:'injected'}));
   await allowed(updateDoc(doc(family,'movies/legacy'),{ratings:{Dad:4.5}}));
   await denied(updateDoc(doc(family,'movies/legacy'),{legacyNote:'changed'}));
+
+  // Existing movies with int tmdbId and string releaseYear:
+  // 1. Updating ratings
+  await allowed(updateDoc(doc(family,'movies/legacy-int-tmdb'),{ratings:{Mom:4.5,Dad:4}}));
+  // 2. Marking watched (status and date)
+  await allowed(updateDoc(doc(family,'movies/legacy-int-tmdb'),{status:'watched',date:'2026-10-25'}));
+  // 3. Setting with merge
+  await allowed(setDoc(doc(family,'movies/legacy-int-tmdb'),{ratings:{Jack:5}},{merge:true}));
+  await allowed(deleteDoc(doc(family,'movies/legacy-int-tmdb')));
+
+  // Direct create and set with int tmdbId and string releaseYear
+  await allowed(setDoc(doc(family,'movies/created-int-tmdb'),{...movie,tmdbId:9614,releaseYear:'1996'}));
+  await allowed(updateDoc(doc(family,'movies/created-int-tmdb'),{status:'watched',date:'2026-10-25'}));
+  await allowed(setDoc(doc(family,'movies/created-int-tmdb'),{ratings:{Dad:5}},{merge:true}));
+  await allowed(deleteDoc(doc(family,'movies/created-int-tmdb')));
+
+  // Direct create with string tmdbId and int releaseYear
+  await allowed(setDoc(doc(family,'movies/created-str-tmdb'),{...movie,tmdbId:'1301421',releaseYear:1987}));
+  await allowed(deleteDoc(doc(family,'movies/created-str-tmdb')));
+
+  // Invalid tmdbId tests
+  await denied(setDoc(doc(family,'movies/invalid-tmdb-zero'),{...movie,tmdbId:0}));
+  await denied(setDoc(doc(family,'movies/invalid-tmdb-neg'),{...movie,tmdbId:-1}));
+  await denied(setDoc(doc(family,'movies/invalid-tmdb-toolong'),{...movie,tmdbId:'a'.repeat(101)}));
+
+  // Invalid releaseYear tests
+  await denied(setDoc(doc(family,'movies/invalid-year-low'),{...movie,releaseYear:1799}));
+  await denied(setDoc(doc(family,'movies/invalid-year-high'),{...movie,releaseYear:2201}));
+  await denied(setDoc(doc(family,'movies/invalid-year-toolong'),{...movie,releaseYear:'12345678901'}));
+  await denied(setDoc(doc(family,'movies/invalid-year-float'),{...movie,releaseYear:1995.5}));
+
   await allowed(getDoc(doc(family,'metadata/config')));
   await allowed(updateDoc(doc(family,'metadata/config'),{currentTurnIndex:0}));
   await denied(updateDoc(doc(family,'metadata/config'),{isSeeded:false}));

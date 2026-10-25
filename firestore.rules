@@ -12,10 +12,11 @@ service cloud.firestore {
         && data.pickedBy is string && data.pickedBy.size() <= 100
         && data.ratings is map && data.ratings.size() <= 20
         && data.ratings.values().hasOnly([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5])
-        && optionalString(data, 'date', 100) && optionalString(data, 'tmdbId', 100)
+        && optionalString(data, 'date', 100)
+        && (data.get('tmdbId', null) == null || (data.tmdbId is string && data.tmdbId.size() <= 100) || (data.tmdbId is int && data.tmdbId > 0))
         && optionalString(data, 'poster_url', 2048) && optionalString(data, 'trailerKey', 200)
         && optionalString(data, 'summary', 20000)
-        && (data.get('releaseYear', null) == null || (data.releaseYear is int && data.releaseYear >= 1800 && data.releaseYear <= 2200))
+        && (data.get('releaseYear', null) == null || (data.releaseYear is int && data.releaseYear >= 1800 && data.releaseYear <= 2200) || (data.releaseYear is string && data.releaseYear.size() <= 10))
         && (data.get('genres', null) == null || (data.genres is list && data.genres.size() <= 30));
     }
     function movieKeys() { return ['id', 'tmdbId', 'title', 'poster_url', 'trailerKey', 'summary', 'status', 'pickedBy', 'date', 'releaseYear', 'genres', 'ratings']; }
