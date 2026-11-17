@@ -85,3 +85,10 @@ When handing off work to another agent or recording session completion, copy and
 
 - Historical handoff notes or unrelated dormant branches do NOT block authorized, scoped work.
 - If a previous handoff is outdated, inspect the current source of truth in the checkout, verify with the user if ambiguity exists, and proceed.
+
+## 2026-11-17 -- Handoff kit (Claude Opus 5.5)
+- Added `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `scripts/test-logic.mjs` (6 tests: average rating with half stars and cleared zeros, history order, watched list, poster URLs) and the `test:logic` npm script.
+- `CLAUDE.md` was an untracked file from another agent; committed now with mis-encoded characters and dead `c:/Antigravity` links repaired, the worktree advice overridden by the workspace no-branch rule, and a section 10 added.
+- Verified (offline, against a tree that included another agent's uncommitted auth/rules edits): `npx tsc --noEmit`, `npm run typecheck:edge`, `npm run build`, `test:auth` 23 passed, `test:runtime` passed, `test:pwa` passed, `test:logic` 6 passed.
+- Not verified: `test:rules:isolated`, `test:browser:isolated` (need emulators); anything live. Nothing deployed.
+- Left uncommitted (not mine): `AGENTS.md`, `edge/auth.ts`, `edge/crypto.ts`, `firestore.rules`, `index.html`, `public/robots.txt`, `public/_headers`, `scripts/test-auth.mjs`, `scripts/test-rules.mjs`, `.migration-doc-backup/`, and the other agent's own edits to this file (this entry was committed on top of the last committed version of HANDOFF.md only).
