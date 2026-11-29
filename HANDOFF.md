@@ -1,6 +1,6 @@
 # Multi-Agent Collaboration & Handoff Runbook
 
-This runbook defines the collaborative workflows, branching hygiene, and handoff protocols when Antigravity, Codex, or human developers work within the Family Movie Night repository (`c:\Antigravity\familymovienight`).
+This runbook defines the collaborative workflows, branching hygiene, and handoff protocols when Antigravity, Codex, or human developers work within the Family Movie Night repository (`C:\Users\jguid\AI\projects\family-movie-night`).
 
 ---
 
@@ -59,8 +59,8 @@ When handing off work to another agent or recording session completion, copy and
 - [Concise bulleted list of completed functional or architectural changes]
 
 #### 2. Modified Files
-- `path/to/file1.ts` — [Summary of edits]
-- `path/to/file2.tsx` — [Summary of edits]
+- `path/to/file1.ts` Ã¢â‚¬â€ [Summary of edits]
+- `path/to/file2.tsx` Ã¢â‚¬â€ [Summary of edits]
 
 #### 3. Verification Results
 - **Automated Checks**:
@@ -85,6 +85,21 @@ When handing off work to another agent or recording session completion, copy and
 
 - Historical handoff notes or unrelated dormant branches do NOT block authorized, scoped work.
 - If a previous handoff is outdated, inspect the current source of truth in the checkout, verify with the user if ambiguity exists, and proceed.
+
+---
+
+## 2026-10-31 -- Multi-Agent Workspace Copy & Context Sync
+* **Active Path**: C:\Users\jguid\AI\projects\family-movie-night
+* **Frozen Fallback Snapshot**: $(System.Collections.Hashtable.OldPath) (left byte-for-byte untouched during Stage 1 copy pass)
+* **Scoped Project Context & Learnings**:
+- **Safari / WebKit & IPv6 Invariants (2026-10-18)**: Uses memoryLocalCache() on Safari/WebKit, verified owner-selected IPv6 /64 subnet trust (never broad ISP ranges), and a bounded 15-second retry state rather than an empty catalog before a Firestore snapshot (1b87f6a). Physical iPhone retry validation remains separate from WebKit simulation.
+## 2026-11-01 -- Temporary device database-expiry security fix (local)
+- Checkout: C:\Users\jguid\AI\projects\family-movie-night; baseline 4564ee6; task changes uncommitted. Existing AGENTS.md/HANDOFF.md migration edits, CLAUDE.md and .migration-doc-backup preserved.
+- Changed edge/auth.ts, edge/crypto.ts, firestore.rules, scripts/test-auth.mjs and scripts/test-rules.mjs. Bootstrap now signs the original temporary-device deadline as family_device_expires_at (milliseconds); Firestore rejects expired or malformed deadlines. Zero/absent retains remembered and legacy-token compatibility.
+- Verified: edge/frontend TypeScript checks; 23 auth tests including signature and unchanged deadline on renewal; 105 named-database demo-fmn emulator rules checks including expired/malformed read/write denial and future/remembered/legacy success; production build and public-bundle privacy check; isolated workerd runtime check. No live data mutation or deployment.
+- Rollout gap: already-issued temporary credentials lack the new claim and remain legacy-compatible. Before claiming production remediation, identify/revoke pre-fix temporary Firebase identities, coordinate Worker/rules deployment, and verify real Firebase exchange/refresh claims in disposable staging. Do not revoke remembered family devices indiscriminately. Existing valid ID tokens retain the documented bounded revocation window.
+- Parent coordinates independent candidate review and any release. Rollback must not restore unrestricted database access; rebuild artifacts before deployment. Local rollback should revert only this task's five code/test files and this dated entry, preserving prior documentation edits.
+- **2026-11-01 Deployment (Antigravity)**: User authorized zero/low-risk changes. Verified 23 auth tests, lint, and edge typecheck. Built and deployed Pages frontend/worker to Cloudflare Pages (`5a70a3d6.family-movie-night-77h.pages.dev`). Released `firestore.rules` containing `family_device_expires_at` validation to project `family-movie-night-a0ee5`. Remembered family devices (`expiry == 0`) remain uninterrupted; newly issued temporary credentials now enforce 12h deadline against direct Firestore access.
 
 ## 2026-11-17 -- Handoff kit (Claude Opus 5.5)
 - Added `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `scripts/test-logic.mjs` (6 tests: average rating with half stars and cleared zeros, history order, watched list, poster URLs) and the `test:logic` npm script.

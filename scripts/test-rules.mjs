@@ -44,6 +44,24 @@ try {
     await denied(updateDoc(doc(db,'movies/fixture'),{ratings:{Mom:5}}));
     await denied(deleteDoc(doc(db,'movies/fixture')));
   }
+  // The database boundary must reject expired credentials even if Firebase
+  // issued a fresh ID token from an earlier session's refresh credential.
+  for (const [name, expiry] of [['expired', Date.now() - 1000], ['negative', -1], ['string', '0'], ['null', null], ['float', 1.5]]) {
+    const expired = client(name, { family_device: true, family_device_expires_at: expiry });
+    await denied(getDoc(doc(expired, 'movies/fixture')));
+    await denied(getDocs(collection(expired, 'movies')));
+    await denied(setDoc(doc(expired, 'movies/expiry-write'), movie));
+    await denied(updateDoc(doc(expired, 'movies/fixture'), { ratings: { Mom: 5 } }));
+    await denied(deleteDoc(doc(expired, 'movies/fixture')));
+    await denied(getDoc(doc(expired, 'metadata/config')));
+    await denied(setDoc(doc(expired, 'metadata/pulse'), { type: 'rating', timestamp: Date.now() }));
+  }
+  for (const [name, expiry] of [['temporary', Date.now() + 3600000], ['remembered', 0]]) {
+    const valid = client(name, { family_device: true, family_device_expires_at: expiry });
+    await allowed(getDoc(doc(valid, 'movies/fixture')));
+    await allowed(setDoc(doc(valid, 'movies/' + name), movie));
+    await allowed(deleteDoc(doc(valid, 'movies/' + name)));
+  }
   await allowed(getDocs(collection(family,'movies')));
   await allowed(setDoc(doc(family,'movies/new'),movie));
   await allowed(updateDoc(doc(family,'movies/new'),{ratings:{Mom:4.5,Dad:0,Simone:0.5}}));
@@ -84,6 +102,15 @@ try {
   await denied(setDoc(doc(family,'movies/invalid-year-high'),{...movie,releaseYear:2201}));
   await denied(setDoc(doc(family,'movies/invalid-year-toolong'),{...movie,releaseYear:'12345678901'}));
   await denied(setDoc(doc(family,'movies/invalid-year-float'),{...movie,releaseYear:1995.5}));
+
+  // watchHistory tests (rewatches)
+  await allowed(setDoc(doc(family,'movies/with-watch-history'),{...movie,watchHistory:['2024-12-20','2026-11-21']}));
+  await allowed(updateDoc(doc(family,'movies/with-watch-history'),{watchHistory:['2024-12-20','2026-11-21']}));
+  await denied(setDoc(doc(family,'movies/invalid-watch-history-str'),{...movie,watchHistory:'2024-12-20'}));
+  await denied(updateDoc(doc(family,'movies/with-watch-history'),{watchHistory:'2024-12-20'}));
+  await denied(setDoc(doc(family,'movies/invalid-watch-history-size'),{...movie,watchHistory:Array.from({length:101},(_,i)=>`2024-01-${String(i).padStart(2,'0')}`)}));
+  await denied(updateDoc(doc(family,'movies/with-watch-history'),{watchHistory:Array.from({length:101},(_,i)=>`2024-01-${String(i).padStart(2,'0')}`)}));
+  await allowed(deleteDoc(doc(family,'movies/with-watch-history')));
 
   await allowed(getDoc(doc(family,'metadata/config')));
   await allowed(updateDoc(doc(family,'metadata/config'),{currentTurnIndex:0}));

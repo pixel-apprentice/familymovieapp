@@ -41,13 +41,13 @@ export function UserStatsPanel() {
       {/* Advanced Stats Section */}
       <section className="space-y-8">
         <div className="flex items-center gap-4">
-          <h2 className={`text-xl md:text-2xl font-black uppercase tracking-widest text-theme-primary ${theme === 'vintage-ticket' ? 'font-serif italic' : ''}`}>
+          <h2 className={`text-lg font-black tracking-tight text-theme-text ${theme === 'vintage-ticket' ? 'font-serif italic' : ''}`}>
             {theme === 'mooooovies' ? 'Herd Stats' :
              theme === 'drive-in' ? 'Crew Stats' :
              theme === 'blockbuster' ? 'Member Stats' :
              theme === 'sci-fi-hologram' ? 'Crew Metrics' :
              theme === 'golden-age' ? 'Cast Stats' :
-             'Advanced Family Stats'}
+             'Family Stats'}
           </h2>
           <div className="h-px flex-1 bg-theme-border/30" />
         </div>

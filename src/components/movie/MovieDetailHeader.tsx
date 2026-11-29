@@ -1,9 +1,9 @@
 import React from 'react';
 import { Movie, FamilyProfile } from '../../types/movie';
 import { motion } from 'motion/react';
-import { RefreshCw, Edit2, Star } from 'lucide-react';
+import { RefreshCw, Edit2, Star, RotateCcw, X } from 'lucide-react';
 import { MovieEditForm } from './MovieEditForm';
-import { getPosterUrl } from '../../constants/movies';
+import { getPosterUrl, getWatchHistory } from '../../constants/movies';
 
 interface MovieDetailHeaderProps {
   movie: Movie;
@@ -18,6 +18,7 @@ interface MovieDetailHeaderProps {
   generateWatchPartyPack: () => Promise<void>;
   isGeneratingPack: boolean;
   Sparkles: React.ElementType;
+  onRemoveWatchDate?: (date: string) => Promise<void>;
 }
 
 export function MovieDetailHeader({
@@ -32,9 +33,11 @@ export function MovieDetailHeader({
   isRefreshing,
   generateWatchPartyPack,
   isGeneratingPack,
-  Sparkles
+  Sparkles,
+  onRemoveWatchDate
 }: MovieDetailHeaderProps) {
   const pickedByProfile = profiles.find(p => p.id === movie.pickedBy);
+  const watchHistory = getWatchHistory(movie);
 
   const avgRating = (() => {
     const values = Object.values(movie.ratings || {}).filter((r): r is number => typeof r === 'number' && r > 0);
@@ -97,11 +100,11 @@ export function MovieDetailHeader({
                   <Sparkles size={14} className={isGeneratingPack ? 'animate-spin' : 'group-hover:rotate-12 transition-transform'} />
                   {isGeneratingPack ? 'Thinking...' : 'Party Pack'}
                 </button>
-                <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
-                <span className="text-xs font-mono text-theme-muted uppercase tracking-widest">
-                  {movie.releaseYear || (movie.date && movie.date !== 'Unknown' ? movie.date.split('-')[0] : '')}
-                </span>
-                <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
+                {(movie.releaseYear || (movie.date && movie.date !== 'Unknown')) && (
+                  <span className="text-xs font-mono text-theme-muted px-1">
+                    {movie.releaseYear || (movie.date && movie.date !== 'Unknown' ? movie.date.split('-')[0] : '')}
+                  </span>
+                )}
                 <span 
                   className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-black uppercase tracking-wider" 
                   style={{ 
@@ -113,7 +116,6 @@ export function MovieDetailHeader({
                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: pickedByProfile?.color || 'currentColor' }} />
                   {pickedByProfile?.name || movie.pickedBy}
                 </span>
-                <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
                 <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md border transition-all ${
                   movie.status === 'watched' 
                     ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10' 
@@ -122,14 +124,18 @@ export function MovieDetailHeader({
                   {movie.status === 'watched' ? 'Watched' : 'In Queue'}
                 </span>
 
+                {watchHistory.length > 1 && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black uppercase text-sky-400 bg-sky-500/10 border border-sky-500/30">
+                    <RotateCcw size={10} />
+                    {watchHistory.length}× Watched
+                  </span>
+                )}
+
                 {avgRating && (
-                  <>
-                    <span className="w-1 h-1 rounded-full bg-theme-border mx-1" />
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30">
-                      <Star size={10} className="text-amber-400 fill-amber-400" />
-                      {avgRating} / 5
-                    </span>
-                  </>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30">
+                    <Star size={10} className="text-amber-400 fill-amber-400" />
+                    {avgRating} / 5
+                  </span>
                 )}
 
                 <button 
@@ -143,6 +149,31 @@ export function MovieDetailHeader({
             )}
           </div>
           {movie.summary && <p className="text-sm text-theme-muted leading-relaxed mt-2 max-w-2xl">{movie.summary}</p>}
+          {movie.status === 'watched' && watchHistory.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[10px] font-black uppercase tracking-widest text-theme-muted mr-1">
+                {watchHistory.length > 1 ? 'Watch Log:' : 'Watched:'}
+              </span>
+              {watchHistory.map((d, idx) => (
+                <span
+                  key={`${d}-${idx}`}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-theme-surface/70 border border-theme-border/60 text-[10px] font-mono text-theme-text"
+                >
+                  {d}
+                  {isEditing && watchHistory.length > 1 && onRemoveWatchDate && (
+                    <button
+                      type="button"
+                      onClick={() => onRemoveWatchDate(d)}
+                      className="text-red-400 hover:text-red-300 ml-0.5"
+                      title={`Remove watch date ${d}`}
+                    >
+                      <X size={10} />
+                    </button>
+                  )}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </motion.div>
     </div>

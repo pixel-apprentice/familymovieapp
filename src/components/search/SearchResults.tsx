@@ -1,9 +1,12 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import { RotateCcw } from 'lucide-react';
 import { TMDBMovie } from '../../services/tmdb';
 import { hapticFeedback } from '../../utils/haptics';
 import { useTheme } from '../../contexts/ThemeContext';
-import { FamilyProfile } from '../../types/movie';
+import { FamilyProfile, Movie } from '../../types/movie';
+import { getWatchCount } from '../../constants/movies';
 import { toast } from 'sonner';
 
 interface SearchResultsProps {
@@ -11,12 +14,23 @@ interface SearchResultsProps {
   setResults: (results: TMDBMovie[]) => void;
   handleAdd: (movie: TMDBMovie) => void;
   handleQuickAdd: (movie: TMDBMovie, targetPickerId?: string) => void;
+  handleQuickRewatch?: (movie: Movie) => Promise<void>;
+  movies?: Movie[];
   profiles?: FamilyProfile[];
 }
 
-export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, profiles = [] }: SearchResultsProps) {
+export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, handleQuickRewatch, movies = [], profiles = [] }: SearchResultsProps) {
   const { theme } = useTheme();
+  const navigate = useNavigate();
   if (results.length === 0) return null;
+
+  const findExistingMovie = (tmdbMovie: TMDBMovie): Movie | undefined => {
+    const tmdbIdStr = String(tmdbMovie.id);
+    const titleNorm = tmdbMovie.title?.toLowerCase().trim();
+    return movies.find(
+      m => (m.tmdbId && String(m.tmdbId) === tmdbIdStr) || (m.title && titleNorm && m.title.toLowerCase().trim() === titleNorm)
+    );
+  };
 
   return (
     <AnimatePresence mode="popLayout">
@@ -37,13 +51,21 @@ export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, 
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[55vh] overflow-y-auto pr-2 custom-scrollbar"
         >
-          {results.map((movie, idx) => (
+          {results.map((movie, idx) => {
+            const existingMovie = movie.isExisting ? findExistingMovie(movie) : undefined;
+            const watchCount = existingMovie ? getWatchCount(existingMovie) : 0;
+            return (
             <motion.div
               key={movie.id}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: idx * 0.04 }}
               onClick={() => {
+                if (existingMovie) {
+                  hapticFeedback.light();
+                  navigate(`/movie/${existingMovie.id}`);
+                  return;
+                }
                 if (movie.isExisting) {
                   toast.info(`"${movie.title}" is already in your library!`);
                   return;
@@ -52,12 +74,16 @@ export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, 
                 handleAdd(movie);
               }}
               className={`flex gap-3 p-3 bg-theme-base/90 rounded-2xl border transition-all group relative cursor-pointer ${
-                movie.isExisting ? 'grayscale-[0.6] opacity-75 border-theme-border/40' : 'border-theme-border/60 hover:border-theme-primary/60 shadow-sm'
+                movie.isExisting ? 'border-emerald-500/30 hover:border-emerald-400/60' : 'border-theme-border/60 hover:border-theme-primary/60 shadow-sm'
               }`}
             >
               {movie.isExisting && (
                 <div className="absolute top-2 right-2 px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-[8px] font-black uppercase tracking-wider z-10">
-                  In Library
+                  {existingMovie?.status === 'wishlist'
+                    ? 'In Queue'
+                    : watchCount > 1
+                      ? `Watched ${watchCount}×`
+                      : 'In Library'}
                 </div>
               )}
               {movie.poster_path ? (
@@ -87,7 +113,7 @@ export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, 
                   )}
                 </div>
 
-                {!movie.isExisting && (
+                {!movie.isExisting ? (
                   <div className="mt-2 pt-1 border-t border-theme-border/30 flex items-center justify-between gap-1">
                     <span className="text-[8px] font-black uppercase tracking-wider text-theme-muted shrink-0">
                       Add to:
@@ -109,10 +135,28 @@ export function SearchResults({ results, setResults, handleAdd, handleQuickAdd, 
                       ))}
                     </div>
                   </div>
-                )}
+                ) : existingMovie?.status === 'watched' && handleQuickRewatch ? (
+                  <div className="mt-2 pt-1 border-t border-theme-border/30 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleQuickRewatch(existingMovie);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-theme-primary/15 hover:bg-theme-primary text-theme-primary hover:text-theme-base border border-theme-primary/30 text-[9px] font-black uppercase tracking-wider transition-all"
+                    >
+                      <RotateCcw size={10} />
+                      <span>Record Rewatch</span>
+                    </button>
+                    <span className="text-[8px] font-bold uppercase tracking-wider text-theme-muted">
+                      Tap card to open
+                    </span>
+                  </div>
+                ) : null}
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
     </AnimatePresence>

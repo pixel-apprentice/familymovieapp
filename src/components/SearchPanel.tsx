@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { AddMovieModal } from './AddMovieModal';
 
@@ -6,7 +7,12 @@ import { useSearch } from './search/useSearch';
 import { SearchForms } from './search/SearchForms';
 import { SearchResults } from './search/SearchResults';
 
-export function SearchPanel() {
+interface SearchPanelProps {
+  initialQuery?: string;
+  onClose?: () => void;
+}
+
+export function SearchPanel({ initialQuery, onClose }: SearchPanelProps) {
   const { theme } = useTheme();
 
   const {
@@ -23,22 +29,43 @@ export function SearchPanel() {
     handleAdd,
     handleMovieAdded,
     handleQuickAdd,
+    handleQuickRewatch,
+    movies,
     profiles
   } = useSearch();
 
+  useEffect(() => {
+    if (initialQuery && initialQuery.trim()) {
+      setQuery(initialQuery);
+    }
+  }, [initialQuery, setQuery]);
+
   return (
-    <div className={`w-full max-w-6xl mx-auto p-1.5 sm:p-2 bg-theme-surface/60 backdrop-blur-md rounded-2xl border border-theme-border/50 shadow-sm relative overflow-hidden ${theme === 'modern-pinnacle' ? 'border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl bg-white/[0.02]' : ''
-      } ${theme === 'modern-luminous' ? 'border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl bg-black/[0.02]' : ''
+    <div className={`w-full max-w-3xl mx-auto p-4 sm:p-5 bg-theme-surface rounded-3xl border border-theme-border shadow-2xl relative overflow-hidden ${theme === 'modern-pinnacle' ? 'border-white/15 bg-theme-surface/95 backdrop-blur-2xl' : ''
+      } ${theme === 'modern-luminous' ? 'border-black/10 bg-theme-surface/95 backdrop-blur-2xl' : ''
       }`}>
-      {theme === 'neon-cyberpunk' && (
-        <>
-          <div className="absolute top-0 left-0 w-full h-1 bg-theme-primary animate-pulse" />
-          <div className="absolute bottom-0 right-0 w-1 h-full bg-theme-primary opacity-20" />
-        </>
-      )}
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 className="text-base sm:text-lg font-black text-theme-text tracking-tight">
+            Add or Discover a Movie
+          </h2>
+          <p className="text-xs text-theme-muted">
+            Search TMDB to add to a family member&apos;s queue, or tap the sparkles for AI ideas
+          </p>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-2 rounded-xl text-theme-muted hover:text-theme-text hover:bg-theme-base/80 transition-colors"
+            aria-label="Close Add Movie modal"
+          >
+            <X size={18} />
+          </button>
+        )}
+      </div>
 
-      <div className="flex flex-col gap-2">
-
+      <div className="flex flex-col gap-3">
         <SearchForms
           query={query}
           setQuery={setQuery}
@@ -48,9 +75,9 @@ export function SearchPanel() {
         />
 
         {loading && (
-          <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <span className="text-[10px] font-mono text-theme-primary animate-pulse uppercase tracking-[0.5em] text-center px-4">{loadingMessage}</span>
-            <div className="w-12 h-12 border-4 border-theme-border border-t-theme-primary rounded-full animate-spin" />
+          <div className="flex flex-col items-center justify-center py-14 gap-4">
+            <span className="text-xs font-mono text-theme-primary animate-pulse uppercase tracking-widest text-center px-4">{loadingMessage}</span>
+            <div className="w-10 h-10 border-4 border-theme-border border-t-theme-primary rounded-full animate-spin" />
           </div>
         )}
 
@@ -59,6 +86,8 @@ export function SearchPanel() {
           setResults={setResults}
           handleAdd={handleAdd}
           handleQuickAdd={handleQuickAdd}
+          handleQuickRewatch={handleQuickRewatch}
+          movies={movies}
           profiles={profiles}
         />
       </div>

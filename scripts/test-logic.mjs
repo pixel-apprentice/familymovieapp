@@ -5,7 +5,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 await build({ entryPoints: ['src/constants/movies.ts'], bundle: true, platform: 'neutral', format: 'esm', target: 'es2022', outfile: '.test-build/movies-logic.mjs', logLevel: 'error' });
-const { calculateAverageRating, sortMoviesByDate, getWatchedMovies, getPosterUrl, POSTER_BASE_URL, POSTER_HD_URL } = await import('../.test-build/movies-logic.mjs?' + Date.now());
+const {
+  calculateAverageRating,
+  sortMoviesByDate,
+  getWatchedMovies,
+  getPosterUrl,
+  getWatchHistory,
+  getWatchCount,
+  buildRewatchUpdate,
+  removeWatchDateFromHistory,
+  POSTER_BASE_URL,
+  POSTER_HD_URL,
+} = await import('../.test-build/movies-logic.mjs?' + Date.now());
 
 const movie = (over) => ({ id: over.title, title: 'x', status: 'watched', pickedBy: 'Mom', ratings: {}, ...over });
 
@@ -55,4 +66,31 @@ test('poster URLs: TMDB paths get the CDN prefix, full URLs and blanks pass thro
   assert.equal(getPosterUrl('https://example.org/p.jpg', true), 'https://example.org/p.jpg');
   assert.equal(getPosterUrl(undefined), '');
   assert.equal(getPosterUrl(''), '');
+});
+
+test('rewatch helpers preserve original watch date, sort newest first, and prevent same-day duplicates', () => {
+  const legacyWatched = movie({ title: 'Red One', status: 'watched', date: '2024-12-20' });
+  assert.deepEqual(getWatchHistory(legacyWatched), ['2024-12-20']);
+  assert.equal(getWatchCount(legacyWatched), 1);
+
+  const firstRewatch = buildRewatchUpdate(legacyWatched, '2026-11-21');
+  assert.equal(firstRewatch.alreadyRecorded, false);
+  assert.equal(firstRewatch.date, '2026-11-21');
+  assert.deepEqual(firstRewatch.watchHistory, ['2026-11-21', '2024-12-20']);
+
+  const rewatchedMovie = { ...legacyWatched, ...firstRewatch };
+  assert.equal(getWatchCount(rewatchedMovie), 2);
+
+  const duplicateSameDay = buildRewatchUpdate(rewatchedMovie, '2026-11-21');
+  assert.equal(duplicateSameDay.alreadyRecorded, true);
+  assert.deepEqual(duplicateSameDay.watchHistory, ['2026-11-21', '2024-12-20']);
+
+  const backdated = buildRewatchUpdate(rewatchedMovie, '2025-12-24');
+  assert.equal(backdated.alreadyRecorded, false);
+  assert.equal(backdated.date, '2026-11-21');
+  assert.deepEqual(backdated.watchHistory, ['2026-11-21', '2025-12-24', '2024-12-20']);
+
+  const afterRemove = removeWatchDateFromHistory({ ...rewatchedMovie, ...backdated }, '2026-11-21');
+  assert.equal(afterRemove.date, '2025-12-24');
+  assert.deepEqual(afterRemove.watchHistory, ['2025-12-24', '2024-12-20']);
 });

@@ -1,7 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function familyDevice() { return request.auth != null && request.auth.token.get('family_device', false) == true; }
+    function familyDevice() {
+      let expiry = request.auth != null ? request.auth.token.get('family_device_expires_at', 0) : 0;
+      return request.auth != null && request.auth.token.get('family_device', false) == true
+        && expiry is int && (expiry == 0 || (expiry > 0 && request.time < timestamp.value(expiry)));
+    }
     function optionalString(data, key, maximum) {
       return data.get(key, null) == null || (data[key] is string && data[key].size() <= maximum);
     }
@@ -17,9 +21,10 @@ service cloud.firestore {
         && optionalString(data, 'poster_url', 2048) && optionalString(data, 'trailerKey', 200)
         && optionalString(data, 'summary', 20000)
         && (data.get('releaseYear', null) == null || (data.releaseYear is int && data.releaseYear >= 1800 && data.releaseYear <= 2200) || (data.releaseYear is string && data.releaseYear.size() <= 10))
-        && (data.get('genres', null) == null || (data.genres is list && data.genres.size() <= 30));
+        && (data.get('genres', null) == null || (data.genres is list && data.genres.size() <= 30))
+        && (data.get('watchHistory', null) == null || (data.watchHistory is list && data.watchHistory.size() <= 100));
     }
-    function movieKeys() { return ['id', 'tmdbId', 'title', 'poster_url', 'trailerKey', 'summary', 'status', 'pickedBy', 'date', 'releaseYear', 'genres', 'ratings']; }
+    function movieKeys() { return ['id', 'tmdbId', 'title', 'poster_url', 'trailerKey', 'summary', 'status', 'pickedBy', 'date', 'releaseYear', 'genres', 'ratings', 'watchHistory']; }
     match /movies/{movieId} {
       allow read, delete: if familyDevice();
       allow create: if familyDevice() && validMovie() && request.resource.data.keys().hasOnly(movieKeys());

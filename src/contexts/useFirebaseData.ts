@@ -8,6 +8,7 @@ import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { useAuth } from './AuthContext';
 import { searchMovies, getMovieDetails, pickBestMovieMatch, GENRE_MAP } from '../services/tmdb';
 import { logger } from '../utils/logger';
+import { buildRewatchUpdate } from '../constants/movies';
 
 export function useFirebaseData() {
   const { user, loading: authLoading, error: authError } = useAuth();
@@ -179,7 +180,14 @@ export function useFirebaseData() {
   }, [isLocalMode]);
 
   const markWatched = useCallback(async (id: string) => {
-    const updates = { status: 'watched' as const, date: new Date().toISOString().split('T')[0] };
+    const todayStr = new Date().toISOString().split('T')[0];
+    const existingMovie = moviesRef.current.find(m => m.id === id);
+    const updates = existingMovie?.watchHistory && existingMovie.watchHistory.length > 0
+      ? (() => {
+          const { status, date, watchHistory } = buildRewatchUpdate(existingMovie, todayStr);
+          return { status, date, watchHistory };
+        })()
+      : { status: 'watched' as const, date: todayStr, watchHistory: [todayStr] };
     if (isLocalMode) {
       setMovies(prev => {
         const updated = prev.map(m => m.id === id ? { ...m, ...updates } : m);
@@ -190,6 +198,30 @@ export function useFirebaseData() {
     }
     setSyncStatus('syncing');
     await setDoc(doc(db, 'movies', id), updates, { merge: true });
+  }, [isLocalMode]);
+
+  const recordRewatch = useCallback(async (id: string, rewatchDate?: string): Promise<{ alreadyRecorded: boolean }> => {
+    const targetDate = rewatchDate || new Date().toISOString().split('T')[0];
+    const existingMovie = moviesRef.current.find(m => m.id === id);
+    if (!existingMovie) {
+      throw new Error('Movie not found');
+    }
+    const { status, date, watchHistory, alreadyRecorded } = buildRewatchUpdate(existingMovie, targetDate);
+    if (alreadyRecorded) {
+      return { alreadyRecorded: true };
+    }
+    const updates = { status, date, watchHistory };
+    if (isLocalMode) {
+      setMovies(prev => {
+        const updated = prev.map(m => m.id === id ? { ...m, ...updates } : m);
+        localStorage.setItem('localMovies', JSON.stringify(updated));
+        return updated;
+      });
+      return { alreadyRecorded: false };
+    }
+    setSyncStatus('syncing');
+    await setDoc(doc(db, 'movies', id), updates, { merge: true });
+    return { alreadyRecorded: false };
   }, [isLocalMode]);
 
   const skipTurn = useCallback(async () => {
@@ -313,6 +345,7 @@ export function useFirebaseData() {
     updateMovie,
     removeMovie,
     markWatched,
+    recordRewatch,
     skipTurn,
     setTurn,
     updateProfiles,

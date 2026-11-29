@@ -21,7 +21,7 @@ const env = { APP_ORIGIN: origin, GOOGLE_PROJECT_ID: 'demo-fmn', GOOGLE_CLIENT_E
 function setup() {
   let time = 1800000000000; let email = 'owner@example.test'; let failing = false; let calls = 0;
   const store = new MemoryStore();
-  const deps = { store, now: () => time, mint: async uid => 'custom-' + uid, disable: async () => { if (failing) throw new Error('offline'); }, identity: async () => ({ email, issuedAt: time }) };
+  const deps = { store, now: () => time, mint: async (uid, expiresAt) => { store.lastMint = { uid, expiresAt }; return 'custom-' + uid; }, disable: async () => { if (failing) throw new Error('offline'); }, identity: async () => ({ email, issuedAt: time }) };
   const handler = createHandler(() => deps, async () => { calls++; return Response.json({ success: true }); });
   const request = (path, { method = 'POST', cookies = '', body = {}, headers = {}, config = env } = {}) => handler(new Request(origin + path, { method, headers: { Origin: origin, 'Content-Type': 'application/json', 'X-FMN-Request': '1', 'CF-Connecting-IP': '203.0.113.7', Cookie: cookies, ...headers }, ...(method === 'GET' ? {} : { body: JSON.stringify(body) }) }), config);
   return { store, deps, request, handler, now: () => time, advance: ms => { time += ms; }, email: value => { email = value; }, fail: value => { failing = value; }, calls: () => calls };
@@ -39,7 +39,11 @@ test('native RS256 custom token has exact issuer, audience and nested family cla
   const token = await customToken('device_synthetic', { ...env, GOOGLE_PRIVATE_KEY: privateKey }, Math.floor(Date.now() / 1000));
   const { payload, protectedHeader } = await jwtVerify(token, keys.publicKey, { algorithms: ['RS256'], issuer: env.GOOGLE_CLIENT_EMAIL, audience: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit' });
   assert.equal(protectedHeader.kid, 'test-key'); assert.equal(payload.uid, 'device_synthetic'); assert.equal(payload.claims.family_device, true); assert.equal(payload.exp - payload.iat, 300);
-  assert.equal(payload.family_device, undefined);
+  assert.equal(payload.family_device, undefined); assert.equal(payload.claims.family_device_expires_at, 0);
+  const deadline = Date.now() + 12 * 3600000;
+  const temporary = await customToken('device_temporary', { ...env, GOOGLE_PRIVATE_KEY: privateKey }, undefined, deadline);
+  const verified = await jwtVerify(temporary, keys.publicKey);
+  assert.equal(verified.payload.claims.family_device_expires_at, deadline);
 });
 test('missing runtime secrets and preview origins fail closed', async () => {
   const s = setup(); assert.equal((await s.request('/auth/bootstrap', { config: { ...env, GOOGLE_PRIVATE_KEY: '' } })).status, 503);
@@ -84,6 +88,10 @@ test('temporary email sessions expire and never get persistent device cookies', 
   const s = setup(); const start = await s.request('/auth/email/start', { body: { remember: false } });
   const done = await s.request('/auth/email/complete', { method: 'GET', cookies: cookies(start) });
   const deviceCookie = done.headers.getSetCookie().find(c => c.startsWith('__Host-fmn_device=')); assert.ok(deviceCookie); assert.ok(!deviceCookie.includes('Max-Age'));
+  await s.request('/auth/bootstrap', { cookies: cookies(done) });
+  assert.equal(s.store.lastMint.expiresAt, s.now() + 12 * 3600000);
+  s.advance(3600000); await s.request('/auth/bootstrap', { cookies: cookies(done) });
+  assert.equal(s.store.lastMint.expiresAt, s.now() + 11 * 3600000);
   s.advance(13 * 3600000); assert.equal((await s.request('/auth/status', { cookies: cookies(done) })).status, 401);
 });
 test('shared-family identity cannot perform owner operations', async () => {

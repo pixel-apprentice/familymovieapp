@@ -52,7 +52,7 @@ export function useSearch() {
   const [loadingMessage, setLoadingMessage] = useState('Processing...');
   const [selectedMovie, setSelectedMovie] = useState<TMDBMovie | null>(null);
 
-  const { currentTurnIndex, movies, profiles, addMovie, pushPulseEvent } = useData();
+  const { currentTurnIndex, movies, profiles, addMovie, recordRewatch, pushPulseEvent } = useData();
   const { allowRatedR, recommendationMode, blockMatureThemes } = useSettings();
 
   useEffect(() => {
@@ -207,6 +207,28 @@ export function useSearch() {
     }
   };
 
+  const handleQuickRewatch = async (existingMovie: import('../../types/movie').Movie) => {
+    try {
+      hapticFeedback.success();
+      const { alreadyRecorded } = await recordRewatch(existingMovie.id);
+      if (alreadyRecorded) {
+        toast.info(`Already recorded a watch for "${existingMovie.title}" today!`);
+        return;
+      }
+      const profile = profiles.find(p => p.id === existingMovie.pickedBy);
+      await pushPulseEvent({
+        type: 'watched',
+        target: 'all',
+        userName: profile?.name || existingMovie.pickedBy || 'Someone',
+        movieTitle: existingMovie.title,
+      });
+      toast.success(`Recorded rewatch for "${existingMovie.title}"!`);
+    } catch (e) {
+      console.error('Quick rewatch failed:', e);
+      toast.error('Failed to record rewatch.');
+    }
+  };
+
   return {
     query, setQuery,
     results, setResults,
@@ -217,6 +239,8 @@ export function useSearch() {
     handleAdd,
     handleMovieAdded,
     handleQuickAdd,
+    handleQuickRewatch,
+    movies,
     profiles
   };
 }

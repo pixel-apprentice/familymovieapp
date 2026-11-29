@@ -20,8 +20,8 @@ export async function sign(payload: Record<string, unknown>, config: SigningConf
   const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(input));
   return `${input}.${encode(new Uint8Array(signature))}`;
 }
-export function customToken(uid: string, config: SigningConfig, now = Math.floor(Date.now() / 1000)) {
-  return sign({ iss: config.GOOGLE_CLIENT_EMAIL, sub: config.GOOGLE_CLIENT_EMAIL, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 300, uid, claims: { family_device: true } }, config);
+export function customToken(uid: string, config: SigningConfig, now = Math.floor(Date.now() / 1000), expiresAt = 0) {
+  return sign({ iss: config.GOOGLE_CLIENT_EMAIL, sub: config.GOOGLE_CLIENT_EMAIL, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 300, uid, claims: { family_device: true, family_device_expires_at: expiresAt } }, config);
 }
 const keySets = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 export async function accessIdentity(request: Request, issuer: string, audience: string) {

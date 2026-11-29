@@ -40,15 +40,27 @@ export function useMovieFilters() {
   const [pickerFilter, setPickerFilter] = useState(() => getStoredFilters().pickerFilter);
   const [genreFilter, setGenreFilter] = useState(() => getStoredFilters().genreFilter);
   const [sortMode, setSortMode] = useState<SortMode>(() => getStoredFilters().sortMode);
+  const [localQuery, setLocalQuery] = useState('');
   const [randomMovie, setRandomMovie] = useState<Movie | null>(null);
 
   const wishlistMovies = useMemo(() => movies.filter(m => m.status === 'wishlist'), [movies]);
   const watchedMoviesRaw = useMemo(() => movies.filter(m => m.status === 'watched'), [movies]);
 
+  const matchesLocalQuery = useCallback((m: Movie, q: string) => {
+    const clean = q.trim().toLowerCase();
+    if (!clean) return true;
+    if (m.title.toLowerCase().includes(clean)) return true;
+    if (m.pickedBy.toLowerCase().includes(clean)) return true;
+    if (m.genres?.some(g => g.toLowerCase().includes(clean))) return true;
+    if (m.releaseYear && String(m.releaseYear).includes(clean)) return true;
+    return false;
+  }, []);
+
   const filteredWishlist = useMemo(() => {
     let list = [...wishlistMovies];
     if (pickerFilter !== 'all') list = list.filter(m => m.pickedBy === pickerFilter);
     if (genreFilter !== 'all') list = list.filter(m => (m.genres || []).includes(genreFilter));
+    if (localQuery.trim()) list = list.filter(m => matchesLocalQuery(m, localQuery));
     if (sortMode === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
     if (sortMode === 'rating') list.sort((a, b) => calculateAverageRating(b.ratings) - calculateAverageRating(a.ratings));
     if (sortMode === 'recent') {
@@ -67,17 +79,18 @@ export function useMovieFilters() {
       });
     }
     return list;
-  }, [wishlistMovies, pickerFilter, genreFilter, sortMode]);
+  }, [wishlistMovies, pickerFilter, genreFilter, localQuery, matchesLocalQuery, sortMode]);
 
   const filteredWatched = useMemo(() => {
     let list = [...watchedMoviesRaw];
     if (pickerFilter !== 'all') list = list.filter(m => m.pickedBy === pickerFilter);
     if (genreFilter !== 'all') list = list.filter(m => (m.genres || []).includes(genreFilter));
+    if (localQuery.trim()) list = list.filter(m => matchesLocalQuery(m, localQuery));
     if (sortMode === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
     if (sortMode === 'rating') list.sort((a, b) => calculateAverageRating(b.ratings) - calculateAverageRating(a.ratings));
     if (sortMode === 'recent') list.sort(sortMoviesByDate);
     return list;
-  }, [watchedMoviesRaw, pickerFilter, genreFilter, sortMode]);
+  }, [watchedMoviesRaw, pickerFilter, genreFilter, localQuery, matchesLocalQuery, sortMode]);
 
   const togglePicker = useCallback((pickerId: string) => {
     hapticFeedback.light();
@@ -127,7 +140,6 @@ export function useMovieFilters() {
 
     if (totalWeight <= 0) {
       setRandomMovie(filteredWishlist[0]);
-      setTimeout(() => setRandomMovie(null), 5000);
       return;
     }
 
@@ -144,7 +156,6 @@ export function useMovieFilters() {
     }
 
     setRandomMovie(picked);
-    setTimeout(() => setRandomMovie(null), 5000);
   }, [filteredWishlist, watchedMoviesRaw]);
 
   // Persistence
@@ -161,6 +172,9 @@ export function useMovieFilters() {
     pickerFilter, setPickerFilter, togglePicker,
     genreFilter, setGenreFilter,
     sortMode, setSortMode,
+    localQuery, setLocalQuery,
+    wishlistCount: wishlistMovies.length,
+    watchedCount: watchedMoviesRaw.length,
     filteredWishlist, filteredWatched,
     pickRandom, randomMovie, setRandomMovie
   };

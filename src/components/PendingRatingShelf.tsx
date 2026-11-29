@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useData } from '../contexts/DataContext';
-import { Star, Sparkles, X } from 'lucide-react';
+import { Star, Sparkles, X, ChevronDown } from 'lucide-react';
 import { hapticFeedback } from '../utils/haptics';
 import { toast } from 'sonner';
 
@@ -8,6 +8,7 @@ export function PendingRatingShelf() {
   const { movies, profiles, updateMovie } = useData();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Find the most recent watched movie
   const recentWatched = React.useMemo(() => {
@@ -52,67 +53,81 @@ export function PendingRatingShelf() {
   };
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto p-3 sm:p-3.5 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
-      {/* Top right close button */}
-      <button
-        onClick={() => {
-          hapticFeedback.light();
-          localStorage.setItem(dismissedKey, 'true');
-          setIsDismissed(true);
-        }}
-        className="absolute top-2.5 right-2.5 p-1.5 rounded-lg text-theme-muted hover:text-theme-text hover:bg-theme-base/80 transition-colors z-10"
-        title="Dismiss rating banner"
-      >
-        <X size={14} />
-      </button>
-
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 pr-7 lg:pr-8">
-        <div className="flex items-center gap-3">
+    <div className="w-full max-w-6xl mx-auto px-3 py-2 bg-gradient-to-r from-amber-500/10 via-theme-surface to-amber-500/5 rounded-2xl border border-amber-500/30 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            hapticFeedback.light();
+            setIsExpanded(prev => !prev);
+          }}
+          aria-expanded={isExpanded}
+          className="flex-1 flex items-center gap-2.5 text-left min-w-0"
+        >
           {recentWatched.poster_url ? (
             <img 
               src={recentWatched.poster_url} 
               alt={recentWatched.title} 
-              className="w-10 h-14 object-cover rounded-lg shadow-sm shrink-0" 
+              className="w-7 h-10 object-cover rounded-md shadow-sm shrink-0" 
             />
           ) : (
-            <div className="w-10 h-14 bg-amber-500/20 rounded-lg flex items-center justify-center shrink-0">
-              <Star size={18} className="text-amber-400" />
+            <div className="w-7 h-10 bg-amber-500/20 rounded-md flex items-center justify-center shrink-0">
+              <Star size={14} className="text-amber-400" />
             </div>
           )}
-          <div>
-            <div className="flex items-center gap-1.5">
-              <Sparkles size={12} className="text-amber-400" />
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-500">
-                Rate Recent Movie Night
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <Sparkles size={11} className="text-amber-400 shrink-0" />
+              <span className="text-[11px] font-bold text-amber-400">
+                Rate Recent Movie Night:
+              </span>
+              <span className="text-xs font-black text-theme-text truncate">
+                {recentWatched.title}
               </span>
             </div>
-            <h3 className="text-sm font-black text-theme-text line-clamp-1">
-              {recentWatched.title}
-            </h3>
-            <p className="text-[10px] text-theme-muted">
-              Tap stars to log family ratings
+            <p className="text-[11px] text-theme-muted truncate">
+              {unratedProfiles.map(p => p.name).join(', ')} haven&apos;t rated yet
             </p>
           </div>
-        </div>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[11px] font-bold shrink-0">
+            <span>{isExpanded ? 'Hide' : 'Rate'}</span>
+            <ChevronDown size={13} className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+          </span>
+        </button>
 
-        {/* Member Star Selectors: Neat 2x2 grid on mobile, inline wrap on desktop */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
+        <button
+          type="button"
+          onClick={() => {
+            hapticFeedback.light();
+            localStorage.setItem(dismissedKey, 'true');
+            setIsDismissed(true);
+          }}
+          className="p-1.5 rounded-lg text-theme-muted hover:text-theme-text hover:bg-theme-base/80 transition-colors shrink-0"
+          title="Dismiss rating banner"
+          aria-label="Dismiss rating banner"
+        >
+          <X size={14} />
+        </button>
+      </div>
+
+      {isExpanded && (
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full pt-2.5 mt-2 border-t border-amber-500/20">
           {profiles.map(p => {
             const score = currentRatings[p.id] || 0;
             return (
               <div 
                 key={p.id} 
-                className="flex items-center justify-between sm:justify-start gap-1 px-2 py-1 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
+                className="flex items-center justify-between sm:justify-start gap-1 px-2.5 py-1.5 rounded-xl bg-theme-base/80 border border-theme-border/60 shadow-sm"
               >
                 <span 
                   className="w-1.5 h-1.5 rounded-full mr-1 shrink-0" 
                   style={{ backgroundColor: p.color }} 
                 />
                 <span 
-                  className="text-[9px] font-black uppercase tracking-wider mr-1"
+                  className="text-[11px] font-bold mr-1"
                   style={{ color: p.color }}
                 >
-                  {p.name}:
+                  {p.name}
                 </span>
                 <div className="flex items-center gap-0.5">
                   {[1, 2, 3, 4, 5].map(star => {
@@ -120,6 +135,7 @@ export function PendingRatingShelf() {
                     return (
                       <button
                         key={star}
+                        type="button"
                         disabled={isSubmitting}
                         onClick={() => handleRate(p.id, score === star ? 0 : star)}
                         className="p-1 hover:scale-125 active:scale-95 transition-all text-amber-400/30 hover:text-amber-400 touch-manipulation"
@@ -137,7 +153,7 @@ export function PendingRatingShelf() {
             );
           })}
         </div>
-      </div>
+      )}
     </div>
   );
 }

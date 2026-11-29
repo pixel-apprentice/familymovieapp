@@ -29,3 +29,57 @@ export const sortMoviesByDate = (a: { date?: string }, b: { date?: string }) => 
 export const getWatchedMovies = (movies: Movie[]) => {
   return movies.filter(m => m.status === 'watched').sort(sortMoviesByDate);
 };
+
+const sortWatchDatesDesc = (dates: string[]): string[] => {
+  return [...dates].sort((a, b) => {
+    if (a === 'Unknown' && b === 'Unknown') return 0;
+    if (a === 'Unknown') return 1;
+    if (b === 'Unknown') return -1;
+    return b.localeCompare(a);
+  });
+};
+
+export const getWatchHistory = (movie: Pick<Movie, 'status' | 'date' | 'watchHistory'>): string[] => {
+  if (Array.isArray(movie.watchHistory) && movie.watchHistory.length > 0) {
+    return sortWatchDatesDesc(movie.watchHistory.filter((d): d is string => typeof d === 'string' && d.trim().length > 0));
+  }
+  if (movie.status === 'watched' && movie.date && movie.date.trim().length > 0) {
+    return [movie.date];
+  }
+  return [];
+};
+
+export const getWatchCount = (movie: Pick<Movie, 'status' | 'date' | 'watchHistory'>): number => {
+  return getWatchHistory(movie).length;
+};
+
+export const buildRewatchUpdate = (
+  movie: Pick<Movie, 'status' | 'date' | 'watchHistory'>,
+  rewatchDate: string = new Date().toISOString().split('T')[0]
+): { status: 'watched'; date: string; watchHistory: string[]; alreadyRecorded: boolean } => {
+  const existing = getWatchHistory(movie);
+  const alreadyRecorded = rewatchDate !== 'Unknown' && existing.includes(rewatchDate);
+  const combined = alreadyRecorded ? existing : [...existing, rewatchDate];
+  const watchHistory = sortWatchDatesDesc(combined);
+  const latestDate = watchHistory.find(d => d !== 'Unknown') || watchHistory[0] || rewatchDate;
+  return {
+    status: 'watched',
+    date: latestDate,
+    watchHistory,
+    alreadyRecorded,
+  };
+};
+
+export const removeWatchDateFromHistory = (
+  movie: Pick<Movie, 'status' | 'date' | 'watchHistory'>,
+  dateToRemove: string
+): { date: string; watchHistory: string[] } => {
+  const existing = getWatchHistory(movie);
+  const idx = existing.indexOf(dateToRemove);
+  const next = idx >= 0 ? [...existing.slice(0, idx), ...existing.slice(idx + 1)] : existing;
+  const watchHistory = sortWatchDatesDesc(next);
+  return {
+    date: watchHistory[0] || 'Unknown',
+    watchHistory,
+  };
+};

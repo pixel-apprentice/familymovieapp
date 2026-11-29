@@ -17,6 +17,7 @@ interface DataContextType {
   updateMovie: (id: string, updates: Partial<Movie>) => Promise<void>;
   removeMovie: (id: string) => Promise<void>;
   markWatched: (id: string) => Promise<void>;
+  recordRewatch: (id: string, rewatchDate?: string) => Promise<{ alreadyRecorded: boolean }>;
   skipTurn: () => Promise<void>;
   setTurn: (index: number) => Promise<void>;
   updateProfiles: (profiles: FamilyProfile[]) => Promise<void>;
@@ -39,6 +40,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     updateMovie,
     removeMovie,
     markWatched,
+    recordRewatch,
     skipTurn,
     setTurn,
     updateProfiles,
@@ -64,13 +66,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     updateMovie,
     removeMovie,
     markWatched,
+    recordRewatch,
     skipTurn,
     pushPulseEvent,
     setTurn,
     updateProfiles,
     clearData,
     authError
-  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, initializationError, syncStatus, pulseEvent, addMovie, updateMovie, removeMovie, markWatched, skipTurn, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
+  }), [movies, profiles, currentTurnIndex, isLocalMode, isInitializing, initializationError, syncStatus, pulseEvent, addMovie, updateMovie, removeMovie, markWatched, recordRewatch, skipTurn, pushPulseEvent, setTurn, updateProfiles, clearData, authError]);
 
   return (
     <DataContext.Provider value={value}>

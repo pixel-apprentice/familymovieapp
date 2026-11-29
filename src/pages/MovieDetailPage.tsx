@@ -13,11 +13,12 @@ import { useMovieFilters } from '../hooks/useMovieFilters';
 import { MovieDetailHeader } from '../components/movie/MovieDetailHeader';
 import { MovieDetailRankings } from '../components/movie/MovieDetailRankings';
 import { MovieDetailPartyPack } from '../components/movie/MovieDetailPartyPack';
+import { removeWatchDateFromHistory } from '../constants/movies';
 
 export function MovieDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { movies, updateMovie, markWatched, removeMovie, profiles, pushPulseEvent } = useData();
+  const { movies, updateMovie, markWatched, recordRewatch, skipTurn, removeMovie, profiles, pushPulseEvent } = useData();
   const { showModal } = useModal();
 
   const movie = movies.find(m => m.id === id);
@@ -98,6 +99,29 @@ export function MovieDetailPage() {
     if (!movie) return;
     try {
       await markWatched(movie.id);
+      await skipTurn();
+      const profile = profiles.find(p => p.id === movie.pickedBy);
+      await pushPulseEvent({
+        type: 'watched',
+        target: 'all',
+        userName: profile?.name || movie.pickedBy || 'Someone',
+        movieTitle: movie.title,
+      });
+      toast.success(`Marked "${movie.title}" as watched & advanced turn!`);
+    } catch (error) {
+      handleError(error, "Failed to mark watched");
+    }
+  };
+
+  const handleRecordRewatch = async (rewatchDate?: string) => {
+    if (!movie) return;
+    try {
+      const { alreadyRecorded } = await recordRewatch(movie.id, rewatchDate);
+      if (alreadyRecorded) {
+        toast.info(`Already recorded a watch for ${rewatchDate || 'today'}!`);
+        return;
+      }
+      toast.success(`Recorded rewatch for "${movie.title}"!`);
       const profile = profiles.find(p => p.id === movie.pickedBy);
       await pushPulseEvent({
         type: 'watched',
@@ -106,7 +130,18 @@ export function MovieDetailPage() {
         movieTitle: movie.title,
       });
     } catch (error) {
-      handleError(error, "Failed to mark watched");
+      handleError(error, "Failed to record rewatch");
+    }
+  };
+
+  const handleRemoveWatchDate = async (dateToRemove: string) => {
+    if (!movie) return;
+    try {
+      const updates = removeWatchDateFromHistory(movie, dateToRemove);
+      await updateMovie(movie.id, updates);
+      toast.success(`Removed watch date ${dateToRemove}`);
+    } catch (error) {
+      handleError(error, "Failed to remove watch date");
     }
   };
 
@@ -224,6 +259,7 @@ export function MovieDetailPage() {
         generateWatchPartyPack={generateWatchPartyPack}
         isGeneratingPack={isGeneratingPack}
         Sparkles={Sparkles}
+        onRemoveWatchDate={handleRemoveWatchDate}
       />
 
       <MovieDetailRankings
@@ -246,6 +282,7 @@ export function MovieDetailPage() {
           isSending={isSending} 
           handlePlexRequest={handlePlexRequest} 
           markWatched={handleMarkWatched} 
+          recordRewatch={handleRecordRewatch}
           handleDelete={handleDelete} 
         />
       </div>

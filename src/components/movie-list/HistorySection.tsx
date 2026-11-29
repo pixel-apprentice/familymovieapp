@@ -11,30 +11,18 @@ interface HistorySectionProps {
   viewMode: 'grid' | 'list';
 }
 
-export function HistorySection({ watchedMovies, profiles, viewMode }: HistorySectionProps) {
-  const { theme } = useTheme();
+export function HistorySection({ watchedMovies, viewMode }: HistorySectionProps) {
   const getThemeText = useThemeText();
   return (
-    <section className="space-y-4 pt-4 sm:pt-6 border-t border-theme-border/40">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <h2 className="text-xl md:text-2xl font-black text-theme-text uppercase tracking-tight opacity-70">
-            {getThemeText('historyTitle')}
-          </h2>
-          <span className="px-2 py-0.5 rounded-full bg-theme-border/50 text-theme-muted font-mono text-xs font-black">
-            {watchedMovies.length}
-          </span>
-        </div>
-      </div>
-
+    <section className="space-y-4">
       {watchedMovies.length === 0 ? (
         <div className="text-center py-12 bg-theme-surface/50 rounded-3xl border border-theme-border border-dashed">
-          <p className="text-theme-muted font-mono text-sm uppercase tracking-widest">
+          <p className="text-theme-muted text-sm font-medium">
             {getThemeText('historyEmpty')}
           </p>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4 opacity-90 hover:opacity-100 transition-opacity duration-300">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {watchedMovies.map(movie => (
             <MovieCard key={movie.id} movie={movie} />
           ))}

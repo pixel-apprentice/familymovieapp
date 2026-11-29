@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Star, ChevronRight, Youtube } from 'lucide-react';
+import { Star, ChevronRight, Youtube, RotateCcw } from 'lucide-react';
 import { Movie, useData } from '../contexts/DataContext';
 import { hapticFeedback } from '../utils/haptics';
 import { useTrailerModal } from '../contexts/TrailerModalContext';
+import { getWatchCount } from '../constants/movies';
 
 interface MovieListRowProps {
     movie: Movie;
@@ -99,6 +100,16 @@ const MovieListRowInner = React.memo(({ movie, profiles }: MovieListRowInnerProp
                         {movie.status === 'wishlist' && (
                             <span className="text-[8px] px-1.5 py-0.5 font-black uppercase tracking-wider rounded border border-amber-500/30 text-amber-400 bg-amber-500/10">
                                 Queue
+                            </span>
+                        )}
+
+                        {movie.status === 'watched' && getWatchCount(movie) > 1 && (
+                            <span
+                                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 text-[9px] font-mono font-black"
+                                title={`Watched ${getWatchCount(movie)} times`}
+                            >
+                                <RotateCcw size={8} />
+                                {getWatchCount(movie)}×
                             </span>
                         )}
                     </div>

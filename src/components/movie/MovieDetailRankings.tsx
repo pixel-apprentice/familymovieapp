@@ -13,12 +13,12 @@ interface MovieDetailRankingsProps {
 export function MovieDetailRankings({ movie, profiles, localRatings, handleRatingToggle }: MovieDetailRankingsProps) {
   return (
     <section className="bg-theme-surface/30 border border-theme-border rounded-3xl p-4 md:p-8 space-y-4 mt-4 relative">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3 text-theme-primary">
-          <Star size={16} />
-          <h2 className="text-[10px] font-black uppercase tracking-[0.3em]">Family Rankings</h2>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-theme-primary shrink-0">
+          <Star size={15} />
+          <h2 className="text-xs font-black uppercase tracking-wider whitespace-nowrap">Family Rankings</h2>
         </div>
-        <div className="text-[10px] font-mono text-theme-muted uppercase">Tap star again to toggle half</div>
+        <div className="text-[11px] text-theme-muted whitespace-nowrap">Tap again for ½★</div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {profiles.map((profile) => (

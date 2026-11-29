@@ -2,10 +2,11 @@ import React from 'react';
 import { Movie, useData } from '../contexts/DataContext';
 import { useTheme, useThemeText } from '../contexts/ThemeContext';
 import { motion } from 'motion/react';
-import { Trash2, Youtube, ExternalLink, Star } from 'lucide-react';
+import { Trash2, Youtube, ExternalLink, Star, RotateCcw } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hapticFeedback } from '../utils/haptics';
 import { useTrailerModal } from '../contexts/TrailerModalContext';
+import { getWatchCount } from '../constants/movies';
 
 interface MovieCardInnerProps {
   movie: Movie;
@@ -33,6 +34,7 @@ const MovieCardInner = React.memo(({ movie, removeMovie, profiles, theme }: Movi
   };
 
   const familyRating = calculateAverageRating(movie.ratings);
+  const watchCount = getWatchCount(movie);
 
   return (
     <motion.div
@@ -140,6 +142,16 @@ const MovieCardInner = React.memo(({ movie, removeMovie, profiles, theme }: Movi
                     fill={Number(familyRating) % 1 !== 0 ? 'url(#halfStarDetail)' : 'currentColor'} 
                   />
                   <span className="text-[10px] font-mono font-black">{familyRating}</span>
+                </div>
+              )}
+
+              {movie.status === 'watched' && watchCount > 1 && (
+                <div
+                  className="bg-sky-500/80 backdrop-blur-md text-white border border-sky-300/30 px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xl"
+                  title={`Watched ${watchCount} times`}
+                >
+                  <RotateCcw size={9} />
+                  <span className="text-[10px] font-mono font-black">{watchCount}×</span>
                 </div>
               )}
             </div>

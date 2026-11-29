@@ -1,6 +1,6 @@
-# Family Movie Night — Agent Directives & Architecture Guide
+# Family Movie Night â€” Agent Directives & Architecture Guide
 
-This document is the **authoritative operational, architectural, and engineering reference** for Family Movie Night (`c:\Antigravity\familymovienight`).
+This document is the **authoritative operational, architectural, and engineering reference** for Family Movie Night (`C:\Users\jguid\AI\projects\family-movie-night`).
 All AI coding agents (Antigravity, Codex, etc.) and human contributors must consult this guide before modifying source code, database logic, security rules, deployment configurations, or UI layouts.
 
 ---
@@ -124,7 +124,7 @@ Treat Cloudflare ingress, device authorization, and direct database access as se
 1. **Vite PWA Configuration**:
    - Configured in [`vite.config.ts`](file:///c:/Antigravity/familymovienight/vite.config.ts) with `registerType: 'autoUpdate'`.
    - Workbox runtime caching is enabled for TMDB image CDN (`image.tmdb.org`), Google Fonts, and SPA navigation (`navigateFallback: 'index.html'`).
-   - App shortcuts configured: `Random Movie 🎲` (`/?action=random`) and `Add Movie ➕` (`/?action=add`).
+   - App shortcuts configured: `Random Movie ðŸŽ²` (`/?action=random`) and `Add Movie âž•` (`/?action=add`).
 2. **iOS Safari & Safe Area Insets**:
    - `index.html` specifies `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">`.
    - Sticky headers and bottom shelves must incorporate CSS safe area insets: `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`.

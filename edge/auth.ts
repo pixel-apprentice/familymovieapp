@@ -13,13 +13,13 @@ interface Owner { hash: string; expiresAt: number }
 export interface Home { ipv4?: string; ipv6?: string; ipv6Subnet?: string | null; paused: boolean; updatedAt?: number }
 export interface Dependencies {
   store: Store;
-  mint(uid: string): Promise<string>;
+  mint(uid: string, expiresAt?: number): Promise<string>;
   disable(uid: string): Promise<void>;
   identity(request: Request, audience: string): Promise<{ email: string; issuedAt: number }>;
   now(): number;
 }
 export function dependencies(env: Env): Dependencies {
-  return { store: new FirestoreStore(env), mint: uid => customToken(uid, env), disable: uid => disableIdentity(uid, env), identity: (request, audience) => accessIdentity(request, env.ACCESS_ISSUER, audience), now: Date.now };
+  return { store: new FirestoreStore(env), mint: (uid, expiresAt) => customToken(uid, env, undefined, expiresAt), disable: uid => disableIdentity(uid, env), identity: (request, audience) => accessIdentity(request, env.ACCESS_ISSUER, audience), now: Date.now };
 }
 const DEVICE = '__Host-fmn_device';
 const FLOW = '__Host-fmn_flow';
@@ -136,7 +136,7 @@ export async function authRoute(request: Request, env: Env, deps: Dependencies):
       device = await newDevice(deps, true, 'home');
       await audit(deps, 'home-enrollment', { deviceId: device.id });
     }
-    return json({ authorized: true, customToken: await deps.mint(device.device.uid), deviceId: device.id }, 200, [device.cookie]);
+    return json({ authorized: true, customToken: await deps.mint(device.device.uid, device.device.expiresAt), deviceId: device.id }, 200, [device.cookie]);
   }
   if (path === '/auth/status' && request.method === 'POST') {
     const device = await renew(request, deps);
