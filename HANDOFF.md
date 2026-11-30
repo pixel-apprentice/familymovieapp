@@ -15,6 +15,9 @@ _Written 2026-11-29 (format pass) from the newest log entries. The next agent to
 
 Newest first. Older entries: `HANDOFF-archive.md`.
 
+### 2026-11-29 -- Agent rules merged into one file (Claude Code)
+- `CLAUDE.md` was a near-copy of `AGENTS.md` (107 of 127 lines identical) but the better one: repaired characters, working links and the 2026-11-17 safety section (never run `tests/*.spec.ts` or the backup/restore/admin scripts without the owner). `AGENTS.md` is now that version; `CLAUDE.md` imports it. Lines only in the old `AGENTS.md` were dead `c:/Antigravity` links, garbled characters and the old worktree rule.
+
 ### 2026-11-17 -- Handoff kit (Claude Opus 5.5)
 - Added `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `scripts/test-logic.mjs` (6 tests: average rating with half stars and cleared zeros, history order, watched list, poster URLs) and the `test:logic` npm script.
 - `CLAUDE.md` was an untracked file from another agent; committed now with mis-encoded characters and dead `c:/Antigravity` links repaired, the worktree advice overridden by the workspace no-branch rule, and a section 10 added.

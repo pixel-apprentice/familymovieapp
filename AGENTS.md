@@ -1,4 +1,6 @@
-# Family Movie Night â€” Agent Directives & Architecture Guide
+> **Handoff & Current State**: Always read [HANDOFF.md](HANDOFF.md) in this directory before editing, and update HANDOFF.md when finished.
+
+# Family Movie Night - Agent Directives & Architecture Guide
 
 This document is the **authoritative operational, architectural, and engineering reference** for Family Movie Night (`C:\Users\jguid\AI\projects\family-movie-night`).
 All AI coding agents (Antigravity, Codex, etc.) and human contributors must consult this guide before modifying source code, database logic, security rules, deployment configurations, or UI layouts.
@@ -9,16 +11,16 @@ All AI coding agents (Antigravity, Codex, etc.) and human contributors must cons
 
 | Resource | Path | Description |
 | :--- | :--- | :--- |
-| **Collaboration & Handoff** | [`HANDOFF.md`](file:///c:/Antigravity/familymovienight/HANDOFF.md) | Multi-agent collaboration rules, Git worktree isolation, and handoff template |
-| **Domain Models & Glossary** | [`docs/agents/domain.md`](file:///c:/Antigravity/familymovienight/docs/agents/domain.md) | Entities (`Movie`, ratings, members), status flags, and conventions |
-| **Issue Tracking (Local)** | [`docs/agents/issue-tracker.md`](file:///c:/Antigravity/familymovienight/docs/agents/issue-tracker.md) | Local markdown conventions in `.scratch/` (No external tracker) |
+| **Collaboration & Handoff** | [`HANDOFF.md`](HANDOFF.md) | Multi-agent collaboration rules, Git worktree isolation, and handoff template |
+| **Domain Models & Glossary** | [`docs/agents/domain.md`](docs/agents/domain.md) | Entities (`Movie`, ratings, members), status flags, and conventions |
+| **Issue Tracking (Local)** | [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md) | Local markdown conventions in `.scratch/` (No external tracker) |
 | **Browser Test Isolation** | [`docs/agents/testing.md`](docs/agents/testing.md) | Read before running Playwright or interacting with test data |
 | **Proposed Trusted-Device Access** | [`docs/trusted-device-access-plan.md`](docs/trusted-device-access-plan.md) | Read when reviewing the proposed authentication migration; agreed product decisions, technical review points, and rollout criteria, not current behavior or rollout authorization |
 | **Trusted-Device Implementation** | [`docs/trusted-device-implementation.md`](docs/trusted-device-implementation.md) | Local implementation, isolated checks, required secrets and outstanding coordinated rollout |
 | **PWA Branding** | [`.agents/skills/PWA_MANAGEMENT.md`](.agents/skills/PWA_MANAGEMENT.md) | Read when changing app names, icons, manifest, or iOS branding; manual reference, not a discoverable `SKILL.md` skill |
-| **Watchlist UI Specs** | [`docs/watchlist-redesign-plan.md`](file:///c:/Antigravity/familymovienight/docs/watchlist-redesign-plan.md) | Mobile/desktop layouts, rating shelf, and poster grid architecture |
-| **Forensic Incident History** | [`docs/history-recovery-and-audit-walkthrough.md`](file:///c:/Antigravity/familymovienight/docs/history-recovery-and-audit-walkthrough.md) | Historical LevelDB recovery archive, protobuf decoding, and remediation log |
-| **Decommissioned Couch Mode** | [`docs/couch-route-evaluation.md`](file:///c:/Antigravity/familymovienight/docs/couch-route-evaluation.md) | Historical evaluation of decommissioned TV/Couch mode (Do NOT restore) |
+| **Watchlist UI Specs** | [`docs/watchlist-redesign-plan.md`](docs/watchlist-redesign-plan.md) | Mobile/desktop layouts, rating shelf, and poster grid architecture |
+| **Forensic Incident History** | [`docs/history-recovery-and-audit-walkthrough.md`](docs/history-recovery-and-audit-walkthrough.md) | Historical LevelDB recovery archive, protobuf decoding, and remediation log |
+| **Decommissioned Couch Mode** | [`docs/couch-route-evaluation.md`](docs/couch-route-evaluation.md) | Historical evaluation of decommissioned TV/Couch mode (Do NOT restore) |
 
 ---
 
@@ -122,9 +124,9 @@ Treat Cloudflare ingress, device authorization, and direct database access as se
 ## 6. Mobile & Progressive Web App (PWA) Standards
 
 1. **Vite PWA Configuration**:
-   - Configured in [`vite.config.ts`](file:///c:/Antigravity/familymovienight/vite.config.ts) with `registerType: 'autoUpdate'`.
+   - Configured in [`vite.config.ts`](vite.config.ts) with `registerType: 'autoUpdate'`.
    - Workbox runtime caching is enabled for TMDB image CDN (`image.tmdb.org`), Google Fonts, and SPA navigation (`navigateFallback: 'index.html'`).
-   - App shortcuts configured: `Random Movie ðŸŽ²` (`/?action=random`) and `Add Movie âž•` (`/?action=add`).
+   - App shortcuts configured: `Random Movie 🎲` (`/?action=random`) and `Add Movie ➕` (`/?action=add`).
 2. **iOS Safari & Safe Area Insets**:
    - `index.html` specifies `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">`.
    - Sticky headers and bottom shelves must incorporate CSS safe area insets: `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`.
@@ -149,7 +151,7 @@ The repository contains 39 engineering and productivity skills in `.agents/skill
 - Follow the workflow using tools available in the current runtime; references to a `Skill` tool or slash command do not establish that those interfaces exist. Report an unavailable required capability rather than claiming the skill ran.
 - **No External Issue Tracker**:
   - This repository does **not** use GitHub Issues, GitLab Issues, Jira, or Linear.
-  - Skills such as `to-tickets`, `triage`, and `wayfinder` must read and write local markdown files under `.scratch/` or [`HANDOFF.md`](file:///c:/Antigravity/familymovienight/HANDOFF.md), as specified in [`docs/agents/issue-tracker.md`](file:///c:/Antigravity/familymovienight/docs/agents/issue-tracker.md). Agents must never generate arbitrary external ticket numbers.
+  - Skills such as `to-tickets`, `triage`, and `wayfinder` must read and write local markdown files under `.scratch/` or [`HANDOFF.md`](HANDOFF.md), as specified in [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md). Agents must never generate arbitrary external ticket numbers.
 
 ---
 
@@ -178,6 +180,16 @@ The repository contains 39 engineering and productivity skills in `.agents/skill
 
 - **Pre-Flight Checks**: Always run `git status` and `git log -n 5 --oneline` before making modifications.
 - **Active Ownership**: Resolve ownership when another editor is actively working on overlapping files or resources. Preserve unrelated changes; their presence alone does not block scoped work.
-- **Worktree Isolation**: When parallel editing is required, create a separate git worktree (`git worktree add ..\familymovienight-<feature> -b <branch>`). Remember that worktrees do NOT isolate the live Firestore database or shared cloud deployments.
-- **Handoff Documentation**: Follow the handoff procedure and template in [`HANDOFF.md`](file:///c:/Antigravity/familymovienight/HANDOFF.md).
+- **Worktree Isolation**: Overridden by the workspace rule (workspace rules, `C:\Users\jguid\AI\AGENTS.md`): do not create branches or worktrees unless the owner asks; stay on `main` and commit only your files by name. Worktrees would not isolate the live Firestore database or cloud deployments anyway.
+- **Handoff Documentation**: Follow the handoff procedure and template in [`HANDOFF.md`](HANDOFF.md).
 - **Atomic Commits**: Commit clean, working code changes proactively using Conventional Commits (`feat(...)`, `fix(...)`, `refactor(...)`, `docs(...)`, `chore(...)`).
+
+---
+
+## 10. Handoff kit (added 2026-11-17)
+
+- **Short map and risky parts**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). **Next work**: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+- **Offline checks verified 2026-11-17** (no network, no live database): `npx tsc --noEmit`, `npm run typecheck:edge`, `npm run build`, `npm run test:auth` (23), `npm run test:runtime`, `npm run test:pwa`, `npm run test:logic` (6, rating and ordering rules). Run them after any change.
+- **Never run** `tests/*.spec.ts` (old Playwright suite; can mutate data), `scripts/backup_live_database.mjs`, `scripts/restore_*.mjs` or `scripts/admin/*` without the owner's instruction: they talk to production.
+- **Never read or print** `.env`, `.dev.vars`, service-account keys, or Pages secrets.
+- This file was untracked until 2026-11-17; it was committed then, with mis-encoded characters and dead `c:/Antigravity` links repaired.
