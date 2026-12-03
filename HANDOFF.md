@@ -4,16 +4,21 @@ This runbook defines the collaborative workflows, branching hygiene, and handoff
 
 ---
 
-## Current status (2026-11-29, Claude Code, format pass)
+## Current status (2026-12-02, Antigravity)
 
-- Family Movie Night web app (Cloudflare Pages + Firebase). The temporary-device expiry security fix (2026-11-01) is deployed; already-issued temporary credentials still lack the new claim until they're revoked (see the 2026-11-01 entry).
-- 2026-11-29: that fix, robots/headers (2026-11-05) and the 2026-11-21 UI pass were committed after weeks uncommitted. Lint, edge typecheck, 23 auth + 7 logic tests pass; the emulator rules/browser tests were not run. Whether the 2026-11-21 UI pass is deployed is not recorded.
+- Trimmed `AGENTS.md` from 195 lines to 37 lines and extracted detailed security/Firestore/PWA invariants into `docs/INVARIANTS.md` to reduce per-turn context bloat without losing any rules.
+- Prior state (2026-11-29, Claude Code): temporary-device expiry security fix deployed; lint, edge typecheck, 23 auth + 7 logic tests pass; emulator rules/browser tests not run; whether 2026-11-21 UI pass is deployed is not recorded.
 - Nothing uncommitted.
-_Written 2026-11-29 (format pass) from the newest log entries. The next agent to finish work here rewrites this block._
 
 ## Log
 
 Newest first. Older entries: `HANDOFF-archive.md`.
+
+### 2026-12-02 -- Trim AGENTS.md and extract docs/INVARIANTS.md (Antigravity)
+
+- Replaced the 195-line `AGENTS.md` (which had duplicate verification tables, generic skill-discovery boilerplate, and overridden worktree rules) with a 37-line `AGENTS.md` covering Git/scope, verified build/typecheck/offline-test/deploy commands, and production safety bans.
+- Extracted the access-control, Firestore (`movienight`, `doubleValue`/`integerValue`), and mobile/PWA invariants into `docs/INVARIANTS.md` and linked it from `AGENTS.md`.
+- Docs-only change; app build/tests were not re-run.
 
 ### 2026-11-29 -- Agent rules merged into one file (Claude Code)
 - `CLAUDE.md` was a near-copy of `AGENTS.md` (107 of 127 lines identical) but the better one: repaired characters, working links and the 2026-11-17 safety section (never run `tests/*.spec.ts` or the backup/restore/admin scripts without the owner). `AGENTS.md` is now that version; `CLAUDE.md` imports it. Lines only in the old `AGENTS.md` were dead `c:/Antigravity` links, garbled characters and the old worktree rule.
